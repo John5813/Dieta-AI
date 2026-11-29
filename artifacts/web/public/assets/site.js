@@ -8,20 +8,13 @@
   var IMG = { A: 'm1-breakfast', Y: 'm2-yogurt', C: 'm3-chicken', W: 'm4-bowl', S: 'm5-salmon' };
   var MENU = ['A', 'Y', 'C', 'W', 'S'];
   var TIMES = ['08:00', '11:00', '13:30', '16:30', '19:30'];
-  // Sample day for every calorie option (kcal per meal) and day totals — replace with the kitchen's real menu.
-  // The options match the quiz recommendation and the CRM: Ozish 1200/1400, Balans 1600/1900, Sport 2200/2500.
-  var KC = {
-    1200: [280, 120, 380, 110, 310], 1400: [320, 140, 440, 130, 370], 1600: [360, 170, 500, 160, 410],
-    1900: [430, 200, 590, 190, 490], 2200: [480, 250, 680, 240, 550], 2500: [550, 280, 770, 270, 630]
-  };
-  var TOT = {
-    1200: { p: 90, f: 40, c: 120 }, 1400: { p: 100, f: 47, c: 146 }, 1600: { p: 110, f: 53, c: 172 },
-    1900: { p: 130, f: 63, c: 205 }, 2200: { p: 150, f: 70, c: 245 }, 2500: { p: 170, f: 80, c: 280 }
-  };
+  // kcal per meal and daily macros: one shared table (i18n.js) for cards, menu and the calculator result.
+  var KC = K.KC, TOT = K.MACROS;
   var TIERS = [1200, 1400, 1600, 1900, 2200, 2500];
   var RATIONS = ['ozish', 'balans', 'sport'];
   var SKUS = K.SKUS;
-  var PLANS = ['d3', 'w1', 'w2', 'w3', 'w4', 'm1'];
+  // d1 = 1-day prepaid trial; the manager offers a week / a month the next day.
+  var PLANS = ['d1', 'w1', 'w2', 'w3', 'w4', 'm1'];
   var SW = ['#2F8A50', '#E0A100', '#FF6A3D'];
   var TABS = ['rations', 'menu', 'price', 'how', 'faq'];
   // Hash names people can share: kaloria.uz/#narxlar
@@ -42,9 +35,10 @@
     var active = $('#t-' + id), row = $('.tabs');
     if (active && row) row.scrollTo({ left: active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
     if (scroll) {
-      var bar = $('#bolimlar'), top = bar.getBoundingClientRect().top + window.pageYOffset - ($('.hdr').offsetHeight || 0);
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      var hero = $('.hero'), top = hero.getBoundingClientRect().bottom + window.pageYOffset - ($('.hdr').offsetHeight || 0);
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
+    var dk = $('.js-dock'); if (dk) dk.classList.toggle('price-mode', id === 'price');
     if (silent) return;
     if (history.replaceState) history.replaceState(null, '', '#' + HASH[id]);
     K.goal('tab_' + id);
@@ -95,10 +89,11 @@
     $('.js-kseg').innerHTML = SKUS[ration].map(function (k) { return '<button type="button" data-psku="' + k + '" aria-pressed="' + (S.sku === k) + '">' + k + ' ' + D.kcal + '</button>'; }).join('');
     $('.js-tiles').innerHTML = PLANS.map(function (p, i) {
       var disc = K.CFG.discounts[p] || 0;
-      return '<button type="button" class="tile" data-plan="' + i + '" aria-pressed="' + (S.plan === i) + '"><b>' + D.plans[p] + '</b>' + (p === 'd3' ? '<span class="tag">' + D.testTag + '</span>' : '') +
-        '<span class="ts">' + K.CFG.planDays[p] + ' ' + D.daysW + (disc ? ' · −' + disc + '%' : '') + '</span></button>';
+      var trial = p === 'd1';
+      return '<button type="button" class="tile" data-plan="' + i + '" aria-pressed="' + (S.plan === i) + '"><b>' + D.plans[p] + '</b>' + (trial ? '<span class="tag">' + D.testTag + '</span>' : '') +
+        '<span class="ts">' + (trial ? K.fmt(K.planTotal(ration, 'd1', S.meals).total) + ' ' + D.sum : K.CFG.planDays[p] + ' ' + D.daysW + (disc ? ' · −' + disc + '%' : '')) + '</span></button>';
     }).join('');
-    $('.js-rc-date').textContent = K.fdate(now);
+    $('.js-rc-date').textContent = D.start + ': ' + K.dayLabel(K.startDays(1)[0]);
     $('.js-rc-ration').textContent = D.rations[ration][0] + ' · ' + S.sku + ' ' + D.kcal;
     $('.js-rc-term').textContent = D.plans[plan];
     $('.js-rc-days').textContent = pt.days + ' ' + D.daysW;
@@ -106,8 +101,12 @@
     $('.js-rc-disc').textContent = pt.disc ? '−' + pt.disc + '% (' + K.fmt(pt.gross - pt.total) + ')' : '—';
     $('.js-rc-total').textContent = K.fmt(pt.total);
     $$('.js-sum').forEach(function (e) { e.textContent = ' ' + D.sum; });
-    $('.js-rc-perday').textContent = '≈ ' + K.fmt(pt.total / pt.days) + ' ' + D.sum + ' / ' + D.perDay;
-    var test = plan === 'd3';
+    // Per day and per meal (a meal price reads more honestly than a big total).
+    $('.js-rc-perday').textContent = '≈ ' + K.fmt(pt.total / pt.days) + ' ' + D.sum + ' / ' + D.perDay + ' · ≈ ' + K.fmt(Math.round(pt.total / pt.days / S.meals / 100) * 100) + ' ' + D.sum + ' / ' + D.perMeal;
+    $$('.js-dock-total').forEach(function (e) { e.textContent = K.fmt(pt.total) + ' ' + D.sum; });
+    // Hero "1 kunlik sinov" shows the real price of the trial day (it is not free).
+    $$('.js-test-price').forEach(function (e) { e.textContent = ' · ' + K.fmt(K.planTotal(ration, 'd1', S.meals).total) + ' ' + D.sum; });
+    var test = plan === 'd1';
     $('.js-mgr').style.display = test ? 'none' : '';
     $('.js-test-note').style.display = test ? '' : 'none';
   }
@@ -145,6 +144,12 @@
     orderTexts();
     $('.js-of-fields').style.display = ''; $('.js-of-ok').style.display = 'none'; $('.js-of-err').textContent = '';
     var ck = $('.js-of-checkout'); ck.style.display = 'none'; ck.innerHTML = '';
+    var sel = $('#ofStart'), keep = sel.value;
+    sel.innerHTML = K.startDays(7).map(function (d, i) { return '<option value="' + d + '">' + K.esc(K.dayLabel(d)) + (i === 0 ? ' — ' + K.d().nearest : '') + '</option>'; }).join('');
+    if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+    // A manager request needs only name + phone; an order also needs district, address and the first day.
+    var mgr = intent === 'manager';
+    $('.js-start-fld').hidden = mgr; $('.js-addr-opt').hidden = !mgr;
     var last = K.lastLead();
     if (last && !$('#ofName').value) { $('#ofName').value = last.name || ''; $('#ofPhone').value = K.phoneFmt(K.phoneDigits(last.phone)); }
     openModal($('.js-order-modal'));
@@ -152,19 +157,19 @@
     K.goal('order_open_' + intent);
   }
   $('#ofPhone').addEventListener('input', function (e) { e.target.value = K.phoneFmt(K.phoneDigits(e.target.value)); });
-  // We deliver only inside Tashkent: say so as soon as "Other / region" is picked.
-  $('#ofDistrict').addEventListener('change', function (e) { $('.js-other-note').hidden = e.target.value !== 'other'; });
   $('.js-order-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var D = K.d(), f = e.target, name = f.name.value.trim(), digits = K.phoneDigits(f.phone.value), btn = $('.js-of-submit');
     var district = f.district.value, address = f.address.value.trim().slice(0, 200), note = f.note.value.trim().slice(0, 500);
     var slot = (f.querySelector('input[name=deliverySlot]:checked') || {}).value || 'morning';
     if (name.length < 2 || digits.length !== 9) { $('.js-of-err').textContent = D.errContact; return; }
+    if (orderCtx.intent !== 'manager' && (!district || address.length < 3)) { $('.js-of-err').textContent = D.errAddr; (district ? f.address : f.district).focus(); return; }
+    var startDate = orderCtx.intent !== 'manager' ? f.startDate.value : undefined;
     btn.disabled = true; $('.js-of-err').textContent = '';
     var a = K.attribution(), last = K.lastLead();
     var req = last && last.phone === '+998' + digits
-      ? K.post('/api/v1/leads/' + last.id + '/intent', { key: last.key, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, district: district, address: address, note: note, deliverySlot: slot })
-      : K.post('/api/v1/leads', { name: name, phone: digits, lang: K.lang, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, district: district, address: address, note: note, deliverySlot: slot, website: f.website.value, utm: a.utm, referrer: a.referrer, landingPath: a.landingPath });
+      ? K.post('/api/v1/leads/' + last.id + '/intent', { key: last.key, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, startDate: startDate, district: district, address: address, note: note, deliverySlot: slot })
+      : K.post('/api/v1/leads', { name: name, phone: digits, lang: K.lang, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, startDate: startDate, district: district, address: address, note: note, deliverySlot: slot, website: f.website.value, utm: a.utm, referrer: a.referrer, landingPath: a.landingPath });
     req.then(function (r) {
       btn.disabled = false;
       if (!r.ok) { $('.js-of-err').textContent = (r.data && r.data.error) || D.errNet; return; }
@@ -177,7 +182,7 @@
         var ckBox = $('.js-of-checkout'); ckBox.style.display = '';
         K.checkout.create({
           leadId: lead.id, key: lead.key,
-          summary: [[D.ofChoice, D.rations[orderCtx.planRation][0] + ' · ' + orderCtx.planSku + ' ' + D.kcal + ' · ' + D.mOpt[orderCtx.meals]], [D.plans[orderCtx.plan], pt.days + ' ' + D.daysW]],
+          summary: [[D.ofChoice, D.rations[orderCtx.planRation][0] + ' · ' + orderCtx.planSku + ' ' + D.kcal + ' · ' + D.mOpt[orderCtx.meals]], [D.plans[orderCtx.plan], pt.days + ' ' + D.daysW], [D.start, K.dayLabel(startDate)]],
           total: K.fmt(pt.total) + ' ' + D.sum,
           onDone: function () { K.goal('checkout_paid'); }
         }).render(ckBox);
@@ -199,7 +204,7 @@
     if (t.dataset.meal != null) { S.meal = +t.dataset.meal; renderMenu(); return; }
     if (t.dataset.ration != null) { S.ration = +t.dataset.ration; S.sku = SKUS[RATIONS[S.ration]][0]; renderPrice(); return; }
     if (t.dataset.plan != null) { S.plan = +t.dataset.plan; renderPrice(); return; }
-    if (t.classList.contains('js-order')) { openOrder(PLANS[S.plan] === 'd3' ? 'test_drive' : 'subscription'); return; }
+    if (t.classList.contains('js-order')) { openOrder(PLANS[S.plan] === 'd1' ? 'test_drive' : 'subscription'); return; }
     if (t.classList.contains('js-mgr')) { openOrder('manager'); return; }
   });
   // arrow keys move between tabs (WAI-ARIA tabs pattern)
@@ -214,7 +219,7 @@
   // hidden while the hero buttons, the final CTA band or the footer are visible.
   var dock = $('.js-dock');
   if (dock) {
-    var watched = $$('.hero-ctas, .final, .foot'), visible = {};
+    var watched = $$('.hero-ctas, .final, .foot, .receipt .js-order'), visible = {};
     if ('IntersectionObserver' in window && watched.length) {
       dock.classList.add('away');
       var io = new IntersectionObserver(function (es) {

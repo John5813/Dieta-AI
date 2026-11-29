@@ -24,7 +24,7 @@ export const DISTRICT_LABEL: Record<string, string> = {
   sergeli: "Sergeli", shayxontohur: "Shayxontohur", uchtepa: "Uchtepa", yakkasaroy: "Yakkasaroy", yangihayot: "Yangihayot",
   yashnobod: "Yashnobod", yunusobod: "Yunusobod", other: "Boshqa / viloyat",
 };
-const PLAN_LABEL: Record<PlanKey, string> = { d3: "3 kun (sinov)", w1: "1 hafta", w2: "2 hafta", w3: "3 hafta", w4: "4 hafta", m1: "1 oy" };
+const PLAN_LABEL: Record<PlanKey, string> = { d1: "1 kun (sinov)", d3: "3 kun (sinov)", w1: "1 hafta", w2: "2 hafta", w3: "3 hafta", w4: "4 hafta", m1: "1 oy" };
 
 function chatId(): string {
   return (process.env["TELEGRAM_LEADS_CHAT_ID"] || tg.getAdminChatId() || "").trim();

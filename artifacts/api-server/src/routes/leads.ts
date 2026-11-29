@@ -2,12 +2,13 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { Router, type IRouter } from "express";
 import { and, eq } from "drizzle-orm";
 import { db, leadsTable } from "@workspace/db";
-import { ACTIVITY_LEVELS, calculateNutrition, matchRation, type Goal } from "@workspace/nutrition";
+import { ACTIVITY_LEVELS, calculateNutrition, matchRationForGoal, type Goal } from "@workspace/nutrition";
 import { rateLimit } from "../lib/guard";
 import { logger } from "../lib/logger";
 import { notifyLead } from "../lib/leadNotify";
 import { addEvent, appendCustomerNote, SKUS, upsertCustomer } from "../lib/crm";
 import { mealsOf } from "../lib/meals";
+import { addDays, defaultStartDate, isIsoDate, isSunday } from "../lib/crm";
 import { getSiteConfig, PLAN_DAYS, type PlanKey, type RationKey } from "../lib/siteConfig";
 
 /**
@@ -60,6 +61,12 @@ function skuOf(v: unknown, ration: RationKey | null): number | null {
   const ok = ration ? SKUS[ration].includes(n) : Object.values(SKUS).some((list) => list.includes(n));
   return ok ? n : null;
 }
+/** A delivery day the visitor may choose: from the first open day (18:00 rule), within 30 days, not Sunday. */
+function startOf(v: unknown): string | null {
+  if (!isIsoDate(v)) return null;
+  const first = defaultStartDate();
+  return v >= first && v <= addDays(first, 30) && !isSunday(v) ? v : null;
+}
 function rationOf(v: unknown): RationKey | null {
   return typeof v === "string" && RATIONS.has(v as RationKey) ? (v as RationKey) : null;
 }
@@ -107,7 +114,7 @@ router.post("/v1/leads", rateLimit("lead-create", 12, 60 * 60 * 1000), async (re
   const result = quiz
     ? calculateNutrition({ gender: quiz.gender, goal: quiz.goal, age: quiz.age, height: quiz.height, weight: quiz.weight, activityLevel: quiz.activity })
     : null;
-  const match = result ? matchRation(result.calories) : null;
+  const match = result && quiz ? matchRationForGoal(quiz.goal, result.calories) : null;
 
   const utm = (b["utm"] && typeof b["utm"] === "object" ? b["utm"] : {}) as Record<string, unknown>;
   const key = randomBytes(24).toString("base64url");
@@ -141,6 +148,7 @@ router.post("/v1/leads", rateLimit("lead-create", 12, 60 * 60 * 1000), async (re
         deliverySlot: slotOf(b["deliverySlot"]),
         planSku: skuOf(b["planSku"], rationOf(b["planRation"])),
         meals: mealsOf(b["meals"]),
+        startDate: startOf(b["startDate"]),
         note: str(b["note"], 500),
         utmSource: str(utm["source"], 120),
         utmMedium: str(utm["medium"], 120),
@@ -204,6 +212,7 @@ router.post("/v1/leads/:id/intent", rateLimit("lead-intent", 30, 60 * 60 * 1000)
         deliverySlot: slotOf(b["deliverySlot"]) ?? lead.deliverySlot,
         planSku: skuOf(b["planSku"], rationOf(b["planRation"]) ?? (lead.planRation as RationKey | null)) ?? lead.planSku,
         meals: mealsOf(b["meals"]) ?? lead.meals,
+        startDate: startOf(b["startDate"]) ?? lead.startDate,
         note: str(b["note"], 500) ?? lead.note,
         updatedAt: new Date(),
       })

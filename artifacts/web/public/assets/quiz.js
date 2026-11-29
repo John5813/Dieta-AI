@@ -12,16 +12,18 @@
     s4p: 'Taomlarimiz sog‘lom insonlar uchun. Javobingizga qarab sizga eng xavfsiz yo‘lni taklif qilamiz.',
     near: 'Sizning me’yoringiz {k} kkal — eng yaqin tayyor rasion {sku} kkal (farqi {d} kkal). Menejer kerak bo‘lsa porsiyani moslab beradi.',
     exact: 'Me’yoringiz rasionga to‘liq mos keladi.', result: 'Natija', q: 'Savol',
+    nearBig: 'Me’yoringiz {k} kkal, maqsadingizga mos {r} rasioni esa {sku} kkal (farqi {d} kkal). Menejer porsiyani qo‘shimchalar bilan (masalan, +Oqsil) moslab beradi.',
     s5k: 'Natija tayyor', s5: 'Kunlik me’yoringiz hisoblandi', gateHint: 'Oqsil, yog‘, uglevod, sizga mos menyu va narxni ko‘rish uchun ma’lumot qoldiring.', gateBtn: 'Menyu va narxni ko‘rish',
     name: 'Ismingiz', phone: 'Telefon raqamingiz', consent: 'Tugmani bosib, ma’lumotlarim qayta ishlanishiga rozilik beraman.', privacy: 'Maxfiylik siyosati',
-    s6: 'Sizga mos rasion tayyor', match: 'Sizga mos rasion', from: 'Narx', payTest: '3 kunlik sinov — buyurtma', subs: '1 hafta – 1 oy obuna', mgr: 'Menejer bog‘lansin',
+    s6: 'Sizga mos rasion tayyor', match: 'Sizga mos rasion', from: 'Narx', payTest: '1 kunlik sinov — buyurtma', subs: 'Uzoqroq obuna narxlari (1 hafta – 1 oy) →', mgr: 'Menejer bog‘lansin',
     riskNote: 'Siz sog‘lig‘ingiz bo‘yicha cheklov borligini belgiladingiz. Onlayn buyurtma o‘rniga menejer siz bilan bog‘lanadi va shifokoringiz tavsiyasini inobatga olgan holda maslahat beradi.',
     disc: 'Taomlar sog‘lom insonlar uchun mo‘ljallangan va tibbiy davo (qandli diabet, buyrak kasalliklari, og‘ir allergiya) o‘rnini bosmaydi.',
     contactH: 'Davom etamizmi?', contactHint: 'Ism va telefon faqat buyurtma berish yoki menyuni yuborish uchun kerak — natijani ko‘rish uchun shart emas.',
-    sendMenu: 'Menyu va maslahat olish', sendMenuSub: 'menejer telefon orqali bog‘lanadi',
+    sendMenu: 'Menejer qo‘ng‘iroq qilsin', sendMenuSub: 'menyu va narxlarni tushuntiradi',
+    slHint: 'Raqamni bosib yozing yoki surgichni suring.', needVals: 'Yosh, bo‘y va vazningizni kiriting',
+    macroL: 'Rasion bo‘yicha kunlik', startL: 'Birinchi yetkazish kuni', addrHint: 'Buyurtma uchun tuman va manzil kerak — faqat Toshkent shahri ichida yetkazamiz.',
     okMenu: 'Menejer tez orada telefon orqali bog‘lanib, sizga mos menyu va narxlarni tushuntirib beradi.',
-    district: 'Tuman', districtPick: 'Tanlang', districtOther: 'Boshqa / viloyat', address: 'Manzil', optional: '(ixtiyoriy)', addressPh: 'Ko‘cha, uy, mo‘ljal',
-    otherNote: 'Hozircha faqat Toshkent shahri bo‘ylab yetkazamiz. Viloyatda bo‘lsangiz, menejer imkoniyatni aniqlab beradi.',
+    district: 'Tuman', districtPick: 'Tanlang', address: 'Manzil', optional: '(ixtiyoriy)', addressPh: 'Ko‘cha, uy, mo‘ljal',
     noteL: 'Allergiya yoki izoh', notePh: 'Masalan: yong‘oqqa allergiya, domofon 45', thumbHint: 'Taomni bosing — nomi chiqadi',
     slotLabel: 'Yetkazish vaqti', slotM: 'Ertalab', slotE: 'Kechqurun',
     kcalDay: 'kkal / kun', empty: 'Javoblaringiz shu yerda yig‘iladi', okH: 'So‘rovingiz qabul qilindi!', okQ: 'Menejer tez orada qo‘ng‘iroq qilib buyurtmani tasdiqlaydi va Payme, Click yoki Uzum orqali to‘lov havolasini yuboradi.', home: 'Bosh sahifaga'
@@ -34,9 +36,12 @@
   var RUX = {
     near: 'Ваша норма {k} ккал — ближайший готовый рацион {sku} ккал (разница {d} ккал). При необходимости менеджер подберёт порции.',
     contactH: 'Продолжим?', contactHint: 'Имя и телефон нужны только чтобы оформить заказ или получить меню — результат виден и без них.',
-    sendMenu: 'Получить меню и консультацию', sendMenuSub: 'менеджер позвонит',
+    sendMenu: 'Пусть менеджер позвонит', sendMenuSub: 'расскажет о меню и ценах', subs: 'Цены на подписку (неделя – месяц) →',
+    slHint: 'Нажмите на число и введите или двигайте ползунок.', needVals: 'Укажите возраст, рост и вес',
+    macroL: 'По рациону в день', startL: 'Первый день доставки', addrHint: 'Для заказа нужны район и адрес — доставляем только по городу Ташкенту.',
     okMenu: 'Менеджер скоро позвонит и расскажет о подходящем меню и ценах.',
     noteL: 'Аллергия или комментарий', notePh: 'Например: аллергия на орехи, домофон 45', thumbHint: 'Нажмите на блюдо — появится название',
+    nearBig: 'Ваша норма {k} ккал, а рацион «{r}» под вашу цель — {sku} ккал (разница {d} ккал). Менеджер подгонит порции добавками (например, +Белок).',
     exact: 'Ваша норма полностью совпадает с рационом.', okQ: 'Менеджер скоро позвонит, подтвердит заказ и пришлёт ссылку на оплату через Payme, Click или Uzum.', result: 'Результат', q: 'Вопрос'
   };
   function tr(k) { return K.lang === 'ru' ? (RUX[k] != null ? RUX[k] : K.RU[k] != null ? K.RU[k] : UZ[k]) : UZ[k]; }
@@ -44,7 +49,9 @@
   var ACT = [1.2, 1.375, 1.55, 1.725];
   var GOALS = ['ozish', 'saqlash', 'oshirish'];
   var LIM = { age: [16, 80], height: [140, 210], weight: [40, 180] };
-  var S = { step: 0, gender: null, goal: null, age: 29, height: 165, weight: 72, act: null, risk: null, name: '', phone: '', district: '', address: '', note: '', slot: 'morning', meals: 5, lead: null, result: null, sending: false, err: '', done: null };
+  // Age, height and weight start empty: the visitor must enter their own (no silent defaults).
+  var DEF = { age: 30, height: 165, weight: 70 };
+  var S = { step: 0, gender: null, goal: null, age: null, height: null, weight: null, start: null, act: null, risk: null, name: '', phone: '', district: '', address: '', note: '', slot: 'morning', meals: 5, lead: null, result: null, sending: false, err: '', done: null };
 
   // Same formula as @workspace/nutrition (and the mobile app); the server recomputes it.
   function calc() {
@@ -57,13 +64,16 @@
     var p = Math.round(w * (S.goal === 0 ? 2.0 : 1.8)), f = Math.round((c * 0.25) / 9);
     return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories: c, protein: p, fat: f, carbs: Math.max(Math.round((c - p * 4 - f * 9) / 4), 0) };
   }
+  // The goal decides the ration (lose weight → Ozish, keep → Balans, gain → Sport); calories pick its nearer
+  // option. Same rule as the server (matchRationForGoal) — someone losing weight never gets a bigger ration.
   function match(k) {
-    if (k < 1500) return { ration: 'ozish', sku: k < 1300 ? 1200 : 1400 };
-    if (k < 2050) return { ration: 'balans', sku: k < 1750 ? 1600 : 1900 };
+    if (S.goal === 0) return { ration: 'ozish', sku: k < 1300 ? 1200 : 1400 };
+    if (S.goal === 1) return { ration: 'balans', sku: k < 1750 ? 1600 : 1900 };
     return { ration: 'sport', sku: k < 2350 ? 2200 : 2500 };
   }
+  function bodySet() { return S.age != null && S.height != null && S.weight != null; }
   function ready() { return S.gender != null && S.goal != null && S.step > 2 && S.act != null; }
-  function canNext() { return S.step === 0 ? S.gender != null : S.step === 1 ? S.goal != null : S.step === 3 ? S.act != null : S.step === 4 ? S.risk != null : true; }
+  function canNext() { return S.step === 0 ? S.gender != null : S.step === 1 ? S.goal != null : S.step === 2 ? bodySet() : S.step === 3 ? S.act != null : S.step === 4 ? S.risk != null : true; }
 
   var TICK = '<span class="tick" aria-hidden="true"><svg width="14" height="14"><use href="#i-check"/></svg></span>';
   function opt(group, i, on, inner, cls) { return '<button type="button" class="opt' + (cls ? ' ' + cls : '') + '" data-' + group + '="' + i + '" aria-pressed="' + on + '">' + inner + TICK + '</button>'; }
@@ -84,11 +94,11 @@
           return opt('goal', i, S.goal === i, '<span class="sign">' + g[0] + '</span><span class="tx"><b>' + g[1] + '</b><span class="od">' + g[2] + '</span></span>');
         }).join('') + '</div>';
       case 2:
-        return head('s2k', 's2') + '<div class="sls">' + ['age', 'height', 'weight'].map(function (k, i) {
-          var lo = LIM[k][0], hi = LIM[k][1], pct = Math.round((S[k] - lo) / (hi - lo) * 100);
-          return '<div class="sl"><div class="sl-top"><label for="q-' + k + '">' + D.sl[i] + '</label><span class="val"><input class="numv js-v-' + k + '" type="number" inputmode="numeric" min="' + lo + '" max="' + hi + '" value="' + S[k] + '" data-num="' + k + '" aria-label="' + D.sl[i] + ', ' + D.units[i] + '"><span class="m" style="font-size:13px"> ' + D.units[i] + '</span></span></div>' +
+        return head('s2k', 's2') + '<p class="sl-hint">' + tr('slHint') + '</p><div class="sls">' + ['age', 'height', 'weight'].map(function (k, i) {
+          var lo = LIM[k][0], hi = LIM[k][1], v = S[k] == null ? DEF[k] : S[k], pct = Math.round((v - lo) / (hi - lo) * 100), unset = S[k] == null;
+          return '<div class="sl' + (unset ? ' unset' : '') + '"><div class="sl-top"><label for="q-' + k + '">' + D.sl[i] + '</label><span class="val"><input class="numv js-v-' + k + '" type="number" inputmode="numeric" min="' + lo + '" max="' + hi + '" value="' + (unset ? '' : S[k]) + '" placeholder="' + DEF[k] + '" data-num="' + k + '" aria-label="' + D.sl[i] + ', ' + D.units[i] + '"><span class="m" style="font-size:13px"> ' + D.units[i] + '</span></span></div>' +
             '<div class="sl-row"><button type="button" class="pm" data-dec="' + k + '" aria-label="−"><svg width="16" height="16"><use href="#i-minus"/></svg></button>' +
-            '<input id="q-' + k + '" class="rng" type="range" min="' + lo + '" max="' + hi + '" value="' + S[k] + '" data-range="' + k + '" style="background:linear-gradient(90deg,#2F8A50 ' + pct + '%,#E6EAE2 0)">' +
+            '<input id="q-' + k + '" class="rng" type="range" min="' + lo + '" max="' + hi + '" value="' + v + '" data-range="' + k + '" style="background:linear-gradient(90deg,' + (unset ? '#D9DFD4' : '#2F8A50') + ' ' + pct + '%,#E6EAE2 0)">' +
             '<button type="button" class="pm" data-inc="' + k + '" aria-label="+"><svg width="16" height="16"><use href="#i-plus"/></svg></button></div></div>';
         }).join('') + '</div>';
       case 3:
@@ -104,7 +114,8 @@
         r = S.result || calc();
         var m = S.result ? { ration: S.result.ration, sku: S.result.sku } : match(r.calories);
         var price = K.CFG.prices[m.ration], rn = D.rations[m.ration][0];
-        var bars = [[D.P, r.protein, '#1E6B3A'], [D.F, r.fat, '#FF6A3D'], [D.C, r.carbs, '#8FA898']].map(function (b) {
+        var T = K.MACROS[m.sku];
+        var bars = [[D.P, T.p, '#1E6B3A'], [D.F, T.f, '#FF6A3D'], [D.C, T.c, '#8FA898']].map(function (b) {
           return '<div class="brow" style="grid-template-columns:96px minmax(0,1fr) 60px;font-size:14px"><b style="font-weight:600">' + b[0] + '</b><span class="bar" style="height:10px"><i style="width:' + Math.min(100, Math.round(b[1] / 300 * 100)) + '%;background:' + b[2] + '"></i></span><span class="m" style="text-align:right;font-weight:600">' + b[1] + ' ' + D.g + '</span></div>';
         }).join('');
         var risk = S.risk === 1
@@ -117,12 +128,13 @@
         return '<div class="result"><div style="display:flex;flex-direction:column;gap:14px">' +
           '<span class="kick">' + D.kick + (S.name ? ' · ' + K.esc(S.name) : '') + '</span><h1 class="qh s">' + tr('s6') + '</h1>' +
           '<div class="big-k" style="border-bottom:0;padding-bottom:0"><b>' + K.fmt(r.calories) + '</b><span class="m" style="font-size:14px">' + tr('kcalDay') + '</span></div>' +
-          '<div class="bars" style="gap:12px">' + bars + '</div>' + risk + '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div class="rec"><span class="mt">' + tr('match') + '</span><div class="row"><span class="nm">' + rn + '</span><span class="m" style="font-weight:600">' + m.sku + ' ' + D.kcal + '</span></div>' +
-          '<span class="near">' + (Math.abs(r.calories - m.sku) <= 20 ? tr('exact') : tr('near').replace('{k}', K.fmt(r.calories)).replace('{sku}', m.sku).replace('{d}', Math.abs(r.calories - m.sku))) + '</span>' +
+          '<span class="mt">' + tr('macroL') + ' (' + rn + ' ' + m.sku + ' ' + D.kcal + ')</span><div class="bars" style="gap:12px">' + bars + '</div>' + risk +
+          // The recommendation sits under the numbers; the contact form has the right column to itself.
+          '<div class="rec"><span class="mt">' + tr('match') + '</span><div class="row"><span class="nm">' + rn + '</span><span class="m" style="font-weight:600">' + m.sku + ' ' + D.kcal + '</span></div>' +
+          '<span class="near">' + (Math.abs(r.calories - m.sku) <= 20 ? tr('exact') : (Math.abs(r.calories - m.sku) > 300 ? tr('nearBig') : tr('near')).replace('{k}', K.fmt(r.calories)).replace('{sku}', m.sku).replace('{d}', K.fmt(Math.abs(r.calories - m.sku))).replace('{r}', rn)) + '</span>' +
           '<div class="thumbs">' + thumbs + '</div><span class="th-cap js-th-cap" aria-live="polite">' + tr('thumbHint') + '</span>' +
           '<div class="row" style="border-top:1px solid var(--line);padding-top:12px"><span style="font-size:14px">' + tr('from') + '</span><span><span class="d js-q-price" style="font-size:24px;font-weight:800">' + K.fmt(K.mealPrice(price, S.meals)) + '</span><span class="m" style="font-size:12px"> ' + D.sumDay + '</span></span></div>' +
-          '</div>' + contactHtml(m) + '</div></div>';
+          '</div></div><div style="display:flex;flex-direction:column;gap:16px;min-width:0">' + contactHtml(m) + '</div></div>';
     }
     return '';
   }
@@ -136,13 +148,14 @@
       return '<div class="rec ok-box" role="status"><span class="ok-ic"><svg width="24" height="24"><use href="#i-check"/></svg></span><b class="d" style="font-size:20px">' + tr('okH') + '</b>' +
         '<span style="font-size:14px;line-height:1.5;color:var(--muted)">' + tr(S.done === 'manager' ? 'okMenu' : 'okQ') + '</span><a class="btn btn-line btn-block" href="/">' + tr('home') + '</a></div>';
     }
-    var testTotal = K.planTotal(ration, 'd3', S.meals).total, dis = S.sending ? ' disabled' : '';
+    var testTotal = K.planTotal(ration, 'd1', S.meals).total, dis = S.sending ? ' disabled' : '';
+    var days = K.startDays(7); if (!S.start || days.indexOf(S.start) < 0) S.start = days[0];
     var btns = S.risk === 1
       ? '<button type="submit" class="btn btn-hot btn-block" data-intent="manager"' + dis + '>' + tr('mgr') + '</button>'
       : '<button type="submit" class="btn btn-hot btn-block" data-intent="test_drive" style="justify-content:space-between"' + dis + '><span>' + tr('payTest') + '</span><span class="m js-q-test" style="font-size:12px">' + K.fmt(testTotal) + ' ' + D.sum + '</span></button>' +
         '<button type="submit" class="btn btn-line btn-block" data-intent="manager"' + dis + '><span class="bl"><span>' + tr('sendMenu') + '</span><small>' + tr('sendMenuSub') + '</small></span></button>' +
-        // Carries the recommended ration, its calories and the chosen delivery time to the price calculator.
-        '<a class="btn btn-ink btn-block js-subs" href="' + subsHref(m) + '" data-ration="' + ration + '" data-sku="' + m.sku + '">' + tr('subs') + '</a>';
+        // Longer subscriptions: a quiet link to the price calculator (ration, kcal, time and meals carried over).
+        '<a class="subs-link js-subs" href="' + subsHref(m) + '" data-ration="' + ration + '" data-sku="' + m.sku + '">' + tr('subs') + '</a>';
     return '<form class="rec js-contact" novalidate style="gap:12px"><b class="d" style="font-size:20px">' + tr('contactH') + '</b>' +
       '<span style="font-size:13px;line-height:1.45;color:var(--muted)">' + tr('contactHint') + '</span>' +
       '<div class="fld"><label for="gName">' + tr('name') + '</label><input id="gName" class="inp" name="name" autocomplete="given-name" maxlength="60" value="' + K.esc(S.name) + '" placeholder="' + NAME_PH[K.lang] + '"></div>' +
@@ -155,11 +168,12 @@
         return '<label class="slot"><input type="radio" name="meals" value="' + n + '"' + (S.meals === n ? ' checked' : '') + '><span><b>' + D.mOpt[n] + '</b><small>' + D.mSub[n] + '</small></span></label>';
       }).join('') + '</fieldset>' +
       '<p class="m-note js-qm-note"' + (S.meals === 5 ? ' hidden' : '') + '>' + K.esc(K.mealNote(S.meals)) + '</p>' +
+      '<p class="fld-hint">' + tr('addrHint') + '</p>' +
       '<div class="fld"><label for="gDistrict">' + tr('district') + '</label><select id="gDistrict" class="inp" name="district"><option value="">' + tr('districtPick') + '</option>' +
-        DISTRICTS.map(function (d) { return '<option value="' + d[0] + '"' + (S.district === d[0] ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('') +
-        '<option value="other"' + (S.district === 'other' ? ' selected' : '') + '>' + tr('districtOther') + '</option></select>' +
-        '<p class="fld-note js-other-note"' + (S.district === 'other' ? '' : ' hidden') + '>' + tr('otherNote') + '</p></div>' +
-      '<div class="fld"><label for="gAddress">' + tr('address') + ' <span class="opt-l">' + tr('optional') + '</span></label><input id="gAddress" class="inp" name="address" autocomplete="street-address" maxlength="200" value="' + K.esc(S.address) + '" placeholder="' + tr('addressPh') + '"></div>' +
+        DISTRICTS.map(function (d) { return '<option value="' + d[0] + '"' + (S.district === d[0] ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="fld"><label for="gStart">' + tr('startL') + '</label><select id="gStart" class="inp" name="startDate">' +
+        days.map(function (d, i) { return '<option value="' + d + '"' + (S.start === d ? ' selected' : '') + '>' + K.esc(K.dayLabel(d)) + (i === 0 ? ' — ' + D.nearest : '') + '</option>'; }).join('') + '</select></div>' +
+      '<div class="fld"><label for="gAddress">' + tr('address') + '</label><input id="gAddress" class="inp" name="address" autocomplete="street-address" maxlength="200" value="' + K.esc(S.address) + '" placeholder="' + tr('addressPh') + '"></div>' +
       '<div class="fld"><label for="gNote">' + tr('noteL') + ' <span class="opt-l">' + tr('optional') + '</span></label><textarea id="gNote" class="inp" name="note" maxlength="500" rows="2" placeholder="' + tr('notePh') + '">' + K.esc(S.note) + '</textarea></div>' +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<span class="err js-err" role="alert">' + K.esc(S.err) + '</span>' + btns +
@@ -176,13 +190,13 @@
   }
 
   function renderLabel() {
-    var D = K.d(), r = calc(), rd = ready(), unlocked = S.step >= 5;
+    var D = K.d(), rd = ready() && bodySet(), r = rd ? calc() : null, unlocked = S.step >= 5 && rd, T = unlocked ? K.MACROS[match(r.calories).sku] : null;
     var rows = [
       S.gender == null ? null : D.genders[S.gender],
       S.goal == null ? null : D.goals[S.goal][1],
-      S.step >= 2 ? S.age + ' ' + D.units[0] : null,
-      S.step >= 2 ? S.height + ' ' + D.units[1] : null,
-      S.step >= 2 ? S.weight + ' ' + D.units[2] : null,
+      S.age != null ? S.age + ' ' + D.units[0] : null,
+      S.height != null ? S.height + ' ' + D.units[1] : null,
+      S.weight != null ? S.weight + ' ' + D.units[2] : null,
       S.act == null ? null : D.acts[S.act][0]
     ];
     $('.js-lrows').innerHTML = rows.map(function (v, i) { return '<div class="lrow"><span>' + D.rows[i] + '</span><span class="v' + (v ? '' : ' e') + '">' + (v ? K.esc(v) : '—') + '</span></div>'; }).join('');
@@ -191,7 +205,7 @@
     $('.js-tdee').textContent = rd ? K.fmt(r.tdee) : '—';
     $('.js-l-k').textContent = rd ? K.fmt(r.calories) : '—';
     var bju = $('.js-l-bju');
-    bju.innerHTML = '<span>' + D.P1 + ' ' + (unlocked ? r.protein : '··') + D.g + '</span><span>' + D.F1 + ' ' + (unlocked ? r.fat : '··') + D.g + '</span><span>' + D.C1 + ' ' + (unlocked ? r.carbs : '··') + D.g + '</span>';
+    bju.innerHTML = '<span>' + D.P1 + ' ' + (unlocked ? T.p : '··') + D.g + '</span><span>' + D.F1 + ' ' + (unlocked ? T.f : '··') + D.g + '</span><span>' + D.C1 + ' ' + (unlocked ? T.c : '··') + D.g + '</span>';
     bju.classList.toggle('blur', !unlocked);
     var strip = rows.filter(Boolean);
     $('.js-strip').textContent = strip.length ? strip.join(' · ') : tr('empty');
@@ -235,15 +249,18 @@
     var slotEl = document.querySelector('.js-contact input[name=deliverySlot]:checked');
     if (slotEl) S.slot = slotEl.value;
     if (S.name.length < 2 || S.phone.length !== 9) { S.err = D.errContact; var e = $('.js-err'); if (e) e.textContent = S.err; if (nameEl && S.name.length < 2) nameEl.focus(); else if (phoneEl) phoneEl.focus(); return; }
+    if (intent !== 'manager' && (!S.district || S.address.trim().length < 3)) {
+      S.err = D.errAddr; var e2 = $('.js-err'); if (e2) e2.textContent = S.err; var f2 = S.district ? $('#gAddress') : $('#gDistrict'); if (f2) f2.focus(); return;
+    }
     if (S.sending) return;
     S.sending = true; S.err = ''; render(false);
     var mm = S.result ? { ration: S.result.ration, sku: S.result.sku } : match(calc().calories), ration = mm.ration;
-    var plan = intent === 'test_drive' ? 'd3' : undefined;
+    var plan = intent === 'test_drive' ? 'd1' : undefined, start = intent === 'manager' ? undefined : S.start;
     var a = K.attribution(), hp = document.querySelector('.js-contact input[name=website]');
     var req = S.lead
-      ? K.post('/api/v1/leads/' + S.lead.id + '/intent', { key: S.lead.key, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, deliverySlot: S.slot, district: S.district, address: S.address, note: S.note })
+      ? K.post('/api/v1/leads/' + S.lead.id + '/intent', { key: S.lead.key, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, startDate: start, deliverySlot: S.slot, district: S.district, address: S.address, note: S.note })
       : K.post('/api/v1/leads', {
-          name: S.name, phone: S.phone, lang: K.lang, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, deliverySlot: S.slot,
+          name: S.name, phone: S.phone, lang: K.lang, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, startDate: start, deliverySlot: S.slot,
           district: S.district, address: S.address.trim().slice(0, 200), note: S.note.trim().slice(0, 500), website: hp ? hp.value : '',
           quiz: { gender: S.gender === 1 ? 'erkak' : 'ayol', goal: GOALS[S.goal], age: S.age, height: S.height, weight: S.weight, activity: ACT[S.act], healthRisk: S.risk === 1 },
           utm: a.utm, referrer: a.referrer, landingPath: a.landingPath
@@ -260,10 +277,10 @@
       }
       S.done = intent;
       if (intent === 'test_drive' && S.lead) {
-        var Dk = K.d(), pt = K.planTotal(ration, 'd3', S.meals);
+        var Dk = K.d(), pt = K.planTotal(ration, 'd1', S.meals);
         S.ck = K.checkout.create({
           leadId: S.lead.id, key: S.lead.key,
-          summary: [[tr('match'), Dk.rations[ration][0] + ' · ' + mm.sku + ' ' + Dk.kcal + ' · ' + Dk.mOpt[S.meals]], [Dk.plans.d3, pt.days + ' ' + Dk.daysW]],
+          summary: [[tr('match'), Dk.rations[ration][0] + ' · ' + mm.sku + ' ' + Dk.kcal + ' · ' + Dk.mOpt[S.meals]], [Dk.plans.d1, pt.days + ' ' + Dk.daysW], [Dk.start, K.dayLabel(S.start)]],
           total: K.fmt(pt.total) + ' ' + Dk.sum,
           onDone: function () { K.goal('checkout_paid'); }
         });
@@ -287,7 +304,7 @@
       var cap = $('.js-th-cap'); if (cap) { cap.textContent = D.types[i] + ' · ' + D.dish[DISH[i]]; cap.classList.add('on'); }
       return;
     }
-    if (ds.dec || ds.inc) { var k = ds.dec || ds.inc; S[k] = Math.max(LIM[k][0], Math.min(LIM[k][1], S[k] + (ds.dec ? -1 : 1))); render(false); return; }
+    if (ds.dec || ds.inc) { if (pmSkipClick) { pmSkipClick = false; return; } stepBody(ds.dec || ds.inc, ds.dec ? -1 : 1); return; }
     if (t.classList.contains('js-next') && canNext()) { go(S.step + 1); return; }
     if (t.classList.contains('js-back') || t.classList.contains('js-back2')) { if (S.step > 0) go(S.step - 1); return; }
   });
@@ -300,7 +317,8 @@
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (t.dataset && t.dataset.range) {
-      var k = t.dataset.range; S[k] = +t.value;
+      var k = t.dataset.range; S[k] = +t.value; var bx = t.closest('.sl'); if (bx) bx.classList.remove('unset');
+      var nb = $('.js-next'); if (nb) nb.disabled = !canNext();
       var lo = LIM[k][0], hi = LIM[k][1];
       t.style.background = 'linear-gradient(90deg,#2F8A50 ' + Math.round((S[k] - lo) / (hi - lo) * 100) + '%,#E6EAE2 0)';
       var v = $('.js-v-' + k); if (v) v.value = S[k];
@@ -309,7 +327,7 @@
     // Typed age / height / weight: applied while inside the limits, clamped when the field is left.
     if (t.dataset && t.dataset.num) {
       var nk = t.dataset.num, nv = parseInt(t.value, 10);
-      if (nv >= LIM[nk][0] && nv <= LIM[nk][1]) { S[nk] = nv; syncRange(nk); renderLabel(); }
+      if (nv >= LIM[nk][0] && nv <= LIM[nk][1]) { S[nk] = nv; syncRange(nk); renderLabel(); var bx2 = t.closest('.sl'); if (bx2) bx2.classList.remove('unset'); var nb2 = $('.js-next'); if (nb2) nb2.disabled = !canNext(); }
     }
     if (t.id === 'gPhone') { S.phone = K.phoneDigits(t.value); t.value = K.phoneFmt(S.phone); }
     if (t.id === 'gName') S.name = t.value;
@@ -321,14 +339,16 @@
     if (t.dataset && t.dataset.num) {
       var k = t.dataset.num, v = parseInt(t.value, 10);
       S[k] = isNaN(v) ? S[k] : Math.max(LIM[k][0], Math.min(LIM[k][1], v));
-      t.value = S[k]; syncRange(k); renderLabel();
+      t.value = S[k] == null ? '' : S[k]; if (S[k] != null) syncRange(k); renderLabel();
+      var nb3 = $('.js-next'); if (nb3) nb3.disabled = !canNext();
     }
-    if (t.id === 'gDistrict') { S.district = t.value; var n = $('.js-other-note'); if (n) n.hidden = t.value !== 'other'; }
+    if (t.id === 'gDistrict') S.district = t.value;
+    if (t.id === 'gStart') S.start = t.value;
     if (t.name === 'meals' && t.closest('.js-contact')) {
       S.meals = +t.value;
       var mm2 = S.result ? { ration: S.result.ration, sku: S.result.sku } : match(calc().calories), D2 = K.d();
       var pe = $('.js-q-price'); if (pe) pe.textContent = K.fmt(K.mealPrice(K.CFG.prices[mm2.ration], S.meals));
-      var te = $('.js-q-test'); if (te) te.textContent = K.fmt(K.planTotal(mm2.ration, 'd3', S.meals).total) + ' ' + D2.sum;
+      var te = $('.js-q-test'); if (te) te.textContent = K.fmt(K.planTotal(mm2.ration, 'd1', S.meals).total) + ' ' + D2.sum;
       var ne = $('.js-qm-note'); if (ne) { ne.textContent = K.mealNote(S.meals); ne.hidden = S.meals === 5; }
       var a2 = $('.js-subs'); if (a2) a2.href = subsHref({ ration: a2.dataset.ration, sku: a2.dataset.sku });
     }
@@ -338,6 +358,27 @@
     }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.num) e.target.blur(); });
+  /** Changes age / height / weight without re-rendering the step (so a held button keeps working). */
+  function stepBody(k, d) {
+    S[k] = S[k] == null ? DEF[k] : Math.max(LIM[k][0], Math.min(LIM[k][1], S[k] + d));
+    var inp = $('.js-v-' + k); if (inp) inp.value = S[k];
+    var box = inp && inp.closest('.sl'); if (box) box.classList.remove('unset');
+    syncRange(k); renderLabel();
+    var nx = $('.js-next'); if (nx) nx.disabled = !canNext();
+  }
+  var pmTimer = null, pmSkipClick = false;
+  function pmStop() { clearTimeout(pmTimer); pmTimer = null; }
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.pm'); if (!b) return;
+    var k = b.dataset.dec || b.dataset.inc, d = b.dataset.dec ? -1 : 1, n = 0;
+    pmSkipClick = true; stepBody(k, d);
+    var tick = function () { n++; stepBody(k, n > 15 ? d * 5 : d); pmTimer = setTimeout(tick, n > 6 ? 60 : 120); };
+    pmStop(); pmTimer = setTimeout(tick, 400);
+    b.addEventListener('pointerleave', pmStop, { once: true });
+  });
+  // Stop on release, cancel, or the window losing focus (not on another field blurring when the button is pressed).
+  ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, pmStop, true); });
+  window.addEventListener('blur', pmStop);
   function syncRange(k) {
     var rng = $('#q-' + k), lo = LIM[k][0], hi = LIM[k][1];
     if (!rng) return;

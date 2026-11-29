@@ -28,14 +28,15 @@ export function canPay(lead: Lead): boolean {
 }
 
 const RATIONS: RationKey[] = ["ozish", "balans", "sport"];
-const PLANS: PlanKey[] = ["d3", "w1", "w2", "w3", "w4", "m1"];
+const PLANS: PlanKey[] = ["d1", "d3", "w1", "w2", "w3", "w4", "m1"];
 
 /** What the lead chose on the website, with safe defaults. */
 export function leadChoice(lead: Lead) {
   const ration = (RATIONS.includes(lead.planRation as RationKey) ? lead.planRation : RATIONS.includes(lead.ration as RationKey) ? lead.ration : "balans") as RationKey;
   const skus = SKUS[ration];
   const sku = [lead.planSku, lead.sku].find((s) => s != null && skus.includes(s)) ?? skus[0]!;
-  const plan = (lead.intent === "test_drive" ? "d3" : PLANS.includes(lead.plan as PlanKey) ? lead.plan : "w1") as PlanKey;
+  // The website trial is 1 prepaid day; the manager offers a week / a month the next day.
+  const plan = (lead.intent === "test_drive" ? "d1" : PLANS.includes(lead.plan as PlanKey) ? lead.plan : "w1") as PlanKey;
   const meals = mealsOf(lead.meals) ?? 5;
   return { ration, sku, plan, meals };
 }
@@ -59,7 +60,8 @@ export async function orderForLead(lead: Lead): Promise<{ order: Order; customer
     customerId: customer.id, leadId: lead.id, source: "web",
     ration: c.ration, sku: c.sku, plan: c.plan, meals: c.meals,
     daysTotal: q.days, pricePerDay: q.pricePerDay, discountPct: q.discountPct, amount: q.amount, paidAmount: 0,
-    paymentStatus: "pending", crmStatus: "awaiting_payment", startDate: defaultStartDate(),
+    // The chosen first day, unless it has passed meanwhile (18:00 rule).
+    paymentStatus: "pending", crmStatus: "awaiting_payment", startDate: lead.startDate && lead.startDate >= defaultStartDate() ? lead.startDate : defaultStartDate(),
     deliverySlot: lead.deliverySlot === "evening" ? "evening" : "morning", courierType: "internal",
     district: lead.district, address: lead.address, lat: lead.lat, lng: lead.lng, note: lead.note,
   }).returning();

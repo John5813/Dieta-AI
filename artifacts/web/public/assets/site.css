@@ -475,3 +475,28 @@ textarea.inp{height:auto;min-height:72px;padding:12px 16px;resize:vertical;font-
 .ck .btn{white-space:normal;height:auto;min-height:52px;padding:12px 18px;text-align:center;line-height:1.3}
 .ck .ck-pbtn{min-height:60px;padding:8px}
 .ck.ok-box .of-sum,.ck.ok-box .ck-p{align-self:stretch}
+
+/* ── UX audit fixes ── */
+/* calculator: empty, clearly editable number fields */
+.sl-hint{margin:-4px 0 4px;font-size:14px;color:var(--muted)}
+.numv{width:3.1em;border:1.5px solid var(--line2);border-radius:12px;padding:2px 8px;background:#fff;text-align:center;font-size:26px}
+.numv:focus{border-color:var(--green2);border-bottom-width:1.5px}
+.numv::placeholder{color:#C4CBC0}
+.sl.unset .rng::-webkit-slider-thumb{background:#AEB7AA}
+.sl.unset .rng::-moz-range-thumb{background:#AEB7AA}
+.pm{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+/* result: one main action, the long subscription as a quiet link */
+.subs-link{align-self:center;font:600 14px var(--f-b);color:var(--green);text-decoration:none;padding:6px}
+.subs-link:hover{text-decoration:underline}
+.fld-hint{margin:0;font-size:13px;line-height:1.45;color:var(--muted2)}
+/* tabs land at the start of a section, below the sticky bars */
+.panel{scroll-margin-top:130px}
+/* footer links: comfortable tap targets */
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+/* bottom bar: "Kaloriyamni hisoblash" normally, total + order on the price tab */
+.dock .dock-order{display:none}
+.dock.price-mode .dock-order{display:inline-flex}
+.dock.price-mode .dock-calc{display:none}
+.icon-btn[hidden]{display:none}
+@media (max-width:640px){.numv{font-size:24px}}
+.fld[hidden]{display:none}
