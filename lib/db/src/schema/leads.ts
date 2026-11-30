@@ -52,6 +52,8 @@ export const leadsTable = pgTable(
     lng: real("lng"),
     geoAccuracy: real("geo_accuracy"),
     geoStatus: text("geo_status"),
+    /** First delivery day the visitor chose on the website (YYYY-MM-DD). */
+    startDate: text("start_date"),
     /** gps (browser location) | map (pin set by hand) */
     geoSource: text("geo_source"),
     geoAt: timestamp("geo_at"),

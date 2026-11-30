@@ -4,46 +4,46 @@
 
   // Russian texts for [data-i18n] elements. Uzbek is the HTML itself, captured on load.
   var RU = {
-    nav0: 'Рационы', nav1: 'Меню', nav2: 'Цены', nav3: 'Заморозка', nav4: 'Вопросы',
+    nav0: 'Рационы', nav1: 'Меню', nav2: 'Цены', nav3: 'Пауза', nav4: 'Вопросы',
     tab0: 'Рационы', tab1: 'Меню', tab2: 'Цены', tab3: 'Доставка', tab4: 'Вопросы',
     subShort: '5 приёмов пищи, взвешенных до грамма, — каждый день в удобное вам время.',
-    f1s: 'приёмов пищи', f2s: 'до этого — заморозка', f3s: 'Воскресенье — выходной',
-    heroTag2: 'На каждом контейнере ккал и БЖУ', heroTag: 'Рацион «Баланс» · 1 день',
+    f1s: 'приёмов пищи', f2s: 'до этого можно поставить день на паузу', f3s: 'Воскресенье — выходной',
+    heroTag2: 'На каждом контейнере ккал, белки, жиры, углеводы', heroTag: 'Рацион «Баланс» · 1 день',
     sunLine: 'Воскресенье — выходной, доставки нет.', trustH2: 'Качество', footWarn: 'Блюда для здоровых людей, не заменяют лечебное питание.',
-    ctaShort: 'Рассчитать', ctaCalc: 'Рассчитать мои калории', sec30: '30 секунд', ctaTest: 'Пробные 3 дня',
+    ctaShort: 'Рассчитать', ctaCalc: 'Рассчитать мои калории', sec30: '30 секунд', ctaTest: 'Пробный день',
     eyebrow: 'По всему Ташкенту · Пн–Сб, утром или вечером',
     h1a: 'Еда готова.', h1b: 'Калории', h1c: 'посчитаны.',
-    sub: '5 приёмов пищи, взвешенных до грамма, — на каждом контейнере этикетка с ккал и БЖУ. Вы просто едите, считаем мы.',
-    f1: 'приёмов пищи каждый день', f2: 'до этого — бесплатная заморозка', f3b: 'Вс', f3: 'воскресенье — выходной',
+    sub: '5 приёмов пищи, взвешенных до грамма, — на каждом контейнере этикетка с ккал, белками, жирами и углеводами. Вы просто едите, считаем мы.',
+    f1: 'приёмов пищи каждый день', f2: 'до этого — бесплатная пауза', f3b: 'Вс', f3: 'воскресенье — выходной',
     boxTitle: 'Бокс на сегодня', boxSub: 'Выберите калорийность', total: 'Итого за день',
-    k1: '01 — Рационы', rationsH: 'Три рациона под вашу цель', rationsSub: 'Калькулятор сам подберёт подходящую калорийность — ломать голову не нужно.',
+    k1: '01 — Рационы', rationsH: 'Три рациона под вашу цель', rationsSub: 'Рацион — набор блюд на день. Калькулятор сам подберёт подходящий под вашу цель.',
     k2: '02 — Меню', menuH: 'Меню на один день', menuSub: 'Каждый день новые блюда. В воскресенье отдыхаем.',
     k3: '03 — Распорядок', dayH: 'В 18:00 заказ фиксируется — на следующий день он у вашей двери в выбранное время',
-    st1h: 'Заказ фиксируется', st1p: 'До этого времени можно заморозить завтрашний день или сменить адрес.',
+    st1h: 'Заказ фиксируется', st1p: 'До этого времени можно пропустить завтрашний день (пауза) или сменить адрес.',
     st2t: 'Каждый день', st2h: 'Кухня готовит свежее', st2p: 'Перед доставкой кухня-партнёр взвешивает каждую порцию и клеит этикетку.',
     st3h: 'В выбранное время', st3p: 'Утром 08:00–10:00 или вечером 18:00–22:30 — курьер привозит бокс на день в термосумке.',
     slotLabel: 'Время доставки', slotM: 'Утром', slotE: 'Вечером',
     sun1: 'Воскресенье', sun2: 'выходной',
     k4: '04 — Цены', priceH: 'Выберите срок — цена посчитается сразу', rLabel: 'Рацион', dLabel: 'Срок',
-    sundayNote: 'В воскресенье доставки нет, поэтому 1 неделя = 6 дней доставки. Замороженные дни переносятся в конец подписки.',
+    sundayNote: 'В воскресенье доставки нет, поэтому 1 неделя = 6 дней доставки. Пропущенные (на паузе) дни переносятся в конец подписки.',
     rcTitle: 'Расчёт', rcRation: 'Рацион', rcTerm: 'Срок', rcDays: 'Дней доставки', rcPrice: 'Цена за день', rcDisc: 'Скидка', rcTotal: 'Итого',
-    order: 'Оставить заказ', orderHow: 'Менеджер позвонит, подтвердит заказ и пришлёт ссылку на оплату через Payme · Click · Uzum', mgr: 'Связаться с менеджером', testNote: 'Пробный бокс — по предоплате', kLabel: 'Калорийность', mLabel: 'Приёмов пищи в день',
+    order: 'Оставить заказ', orderHow: 'После заказа вы подтверждаете точку доставки и оплачиваете онлайн через Payme · Click · Uzum. Есть вопросы — «Связаться с менеджером».', mgr: 'Связаться с менеджером', testNote: 'Пробный день оплачивается заранее. На следующий день менеджер позвонит и предложит оформить неделю или месяц.', kLabel: 'Калорийность', mLabel: 'Приёмов пищи в день',
     rcThanks: '*** Спасибо! Приятного аппетита ***',
-    k5: '05 — Заморозка', freezeH: 'Планы изменились? Заморозьте день.',
-    r1: 'Заморозка бесплатна и без условий — сколько угодно дней.',
-    r2: 'Завтрашний день можно заморозить до 18:00. После 18:00 заказ на завтра фиксируется.',
-    r3: 'Замороженный день не пропадает — он переносится в конец подписки.',
-    r4: 'Замороженный день нужно использовать в течение 1 месяца. Через месяц он сгорает.',
+    k5: '05 — Пауза', freezeH: 'Планы изменились? Пропустите день (пауза).',
+    r1: 'Пауза бесплатна и без условий — сколько угодно дней.',
+    r2: 'Завтрашний день можно поставить на паузу до 18:00. После 18:00 заказ на завтра фиксируется.',
+    r3: 'Пропущенный день не пропадает — он переносится в конец подписки.',
+    r4: 'Пропущенный день нужно использовать в течение 1 месяца. Через месяц он сгорает.',
     calHint: 'Пример календаря — нажмите на день', tryTime: 'Попробуйте, время:',
     lgFrz: 'Заморожен', lgLock: 'Зафиксирован', lgSun: 'Выходной', lgToday: 'Сегодня', frozenN: 'Замороженные дни', burnFirst: 'Использовать до',
     kitchenTag: 'Временное фото', k6: '06 — Доверие', trustH: 'Кто готовит еду и кто её проверяет?',
     tr1h: 'Профессиональная кухня-партнёр', tr1p: 'Блюда каждый день свежими готовят опытные повара.',
     tr2h: 'Меню составляет диетолог', tr4h: 'Реальные боксы и отзывы клиентов', tr4p: 'В нашем Instagram',
-    tr3h: 'Этикетка на каждом контейнере', tr3p: 'Дата приготовления, срок хранения, ккал и БЖУ.',
+    tr3h: 'Этикетка на каждом контейнере', tr3p: 'Дата приготовления, срок хранения, ккал, белки, жиры и углеводы.',
     warnT: 'ВНИМАНИЕ', warn: 'Блюда предназначены для здоровых людей и не заменяют лечебное питание (сахарный диабет, болезни почек, тяжёлая аллергия). В таких случаях сначала проконсультируйтесь с врачом.',
     k7: '07 — Вопросы', faqH: 'Частые вопросы', faqAsk: 'Спросить в Telegram',
     q1: 'Когда и как доставляется еда?', a1: 'С понедельника по субботу в две смены: утром 08:00–10:00 или вечером 18:00–22:30 — удобное время вы выбираете при заказе. Бокс приезжает в термосумке. Воскресенье — выходной.',
-    q2: 'Как заморозить день?', a2: 'Напишите или позвоните менеджеру — для завтрашнего дня до 18:00. Заморозка бесплатна, день переносится в конец подписки и должен быть использован в течение 1 месяца — потом сгорает.',
+    q2: 'Как пропустить день (пауза)?', a2: 'Напишите или позвоните менеджеру — для завтрашнего дня до 18:00. Пауза бесплатна, день переносится в конец подписки и должен быть использован в течение 1 месяца — потом сгорает.',
     q3: 'Можно сменить адрес?', a3: 'Да. Адрес завтрашней доставки можно сменить до 18:00.',
     q4: 'Какой рацион мне подходит?', a4: 'Пройдите калькулятор: по полу, возрасту, росту, весу и активности посчитаем вашу норму калорий и покажем подходящий рацион.',
     heroAlt: 'Диетический боул с тофу, яйцом и свежими овощами',
@@ -51,19 +51,19 @@
     finalH: 'Узнайте свою норму калорий за 30 секунд', finalP: 'Приложение скачивать не нужно. Вместе с результатом покажем подходящий рацион и цену.',
     footTag: 'Доставка диетического питания с точно рассчитанной калорийностью по Ташкенту.', offer: 'Публичная оферта', privacy: 'Политика конфиденциальности',
     name: 'Ваше имя', phone: 'Номер телефона', consent: 'Нажимая кнопку, я соглашаюсь на обработку моих данных.', send: 'Оставить заказ',
-    district: 'Район', districtPick: 'Выберите', districtOther: 'Другой / область', address: 'Адрес', optional: '(необязательно)', addressPh: 'Улица, дом, ориентир',
+    district: 'Район', districtPick: 'Выберите', onlyTashkent: 'Доставляем только по городу Ташкенту.', startL: 'Первый день доставки', districtOther: 'Другой / область', address: 'Адрес', optional: '(необязательно)', addressPh: 'Улица, дом, ориентир',
     otherNote: 'Пока доставляем только по Ташкенту. Если вы в области — менеджер уточнит возможность.', noteL: 'Аллергия или комментарий', notePh: 'Например: аллергия на орехи, домофон 45',
     okH: 'Заявка принята!', okP: 'Что будет дальше:', ok1: 'Менеджер позвонит и подтвердит рацион, адрес и дату начала.', ok2: 'Пришлёт ссылку на оплату через Payme, Click или Uzum.', ok3: 'После оплаты первый бокс привезём в согласованный день в выбранное время.', close: 'Закрыть',
     shDate: 'Замораживаемый день', terms: 'Условия заморозки', shAdded: 'Добавится к подписке', plus1: '+1 день', shBurn: 'Использовать до', shAgree: 'Я ознакомлен(а) с условиями', shOk: 'Заморозить',
     // quiz page
     back: 'Назад', next: 'Далее', yourLabel: 'ВАША ЭТИКЕТКА', labelDef: 'Этикетка калорий', labelSub: 'Заполняется по мере ответов', daily: 'Норма в день',
-    formula: 'Расчёт по формуле Миффлина–Сан Жеора — тот же алгоритм, что и в нашем приложении. Результат не является медицинским диагнозом.',
+    formula: 'Расчёт по международной формуле Миффлина–Сан Жеора, которой пользуются диетологи. Результат не является медицинским диагнозом.', bmrL: 'Расход в покое (BMR)', tdeeL: 'Расход за день с активностью (TDEE)',
     intro: '5 вопросов, 30 секунд. Скачивать приложение не нужно.',
     s0k: 'Вопрос 1 / 5', s0: 'Ваш пол', s1k: 'Вопрос 2 / 5', s1: 'Какая у вас цель?', s2k: 'Вопрос 3 / 5', s2: 'Возраст, рост и вес',
     s3k: 'Вопрос 4 / 5', s3: 'Насколько активен ваш день?', s4k: 'Вопрос 5 / 5', s4: 'Есть ли у вас сахарный диабет, болезни почек или тяжёлая пищевая аллергия?',
     s4p: 'Наша еда для здоровых людей. По вашему ответу предложим самый безопасный вариант.',
-    s5k: 'Результат готов', s5: 'Ваша дневная норма рассчитана', gateHint: 'Оставьте контакты, чтобы увидеть БЖУ, подходящее меню и цену.', gateBtn: 'Показать меню и цену',
-    s6: 'Подходящий рацион готов', match: 'Ваш рацион', from: 'Цена', payTest: 'Пробные 3 дня — заказать', subs: 'Подписка от 1 недели до 1 месяца',
+    s5k: 'Результат готов', s5: 'Ваша дневная норма рассчитана', gateHint: 'Оставьте контакты, чтобы увидеть белки, жиры, углеводы, подходящее меню и цену.', gateBtn: 'Показать меню и цену',
+    s6: 'Подходящий рацион готов', match: 'Ваш рацион', from: 'Цена', payTest: 'Пробный день — заказать', subs: 'Подписка от 1 недели до 1 месяца',
     riskNote: 'Вы отметили ограничения по здоровью. Вместо онлайн-заказа с вами свяжется менеджер и проконсультирует с учётом рекомендаций врача.',
     disc: 'Блюда предназначены для здоровых людей и не заменяют лечебное питание (сахарный диабет, болезни почек, тяжёлая аллергия).',
     kcalDay: 'ккал / день', home: 'На главную', empty: 'Здесь соберутся ваши ответы',
@@ -73,22 +73,26 @@
   var DATA = {
     uz: {
       kcal: 'kkal', g: 'g', sum: 'so‘m', P: 'Oqsil', F: 'Yog‘', C: 'Uglevod', P1: 'O', F1: 'Y', C1: 'U',
-      types: ['Nonushta', 'Perekus', 'Tushlik', 'Perekus', 'Kechki ovqat'],
+      types: ['Nonushta', 'Tamaddi', 'Tushlik', 'Tamaddi', 'Kechki ovqat'],
       dish: { A: 'Avokado-tost va tuxum', Y: 'Yunon yogurti, qulupnay', C: 'Grilda tovuq, sabzavotlar', W: 'Tofu va guruch bouli', S: 'Losos, kinoa, yashil loviya', L: 'Mol go‘shtli iliq salat', V: 'No‘xat va avokado bouli' },
       tick: 'ERTANGI MENYU', meals5: '5 MAHAL',
-      rations: { ozish: ['Ozish', '1200–1400', 'Kaloriya defitsiti bilan vazn kamaytirish uchun'], balans: ['Balans', '1600–1900', 'Vaznni ushlab turish va tartibli ovqatlanish uchun'], sport: ['Sport', '2200–2500', 'Mashg‘ulot qiladiganlar va mushak massasi uchun'] },
+      rations: { ozish: ['Ozish', '1200–1400', 'Sarfingizdan biroz kam kaloriya — vazn sekin va xavfsiz kamayadi'], balans: ['Balans', '1600–1900', 'Vaznni ushlab turish va tartibli ovqatlanish uchun'], sport: ['Sport', '2200–2500', 'Mashg‘ulot qiladiganlar va mushak massasi uchun'] },
       dayTot: 'Jami bir kunda', rationMeta: '5 mahal · 1 kunlik qiymat', kcalWord: 'Kaloriya', choose: 'Menga mosini hisoblash',
       dows: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], off: 'dam',
-      plans: { d3: '3 kun', w1: '1 hafta', w2: '2 hafta', w3: '3 hafta', w4: '4 hafta', m1: '1 oy' }, testTag: 'Sinov', daysW: 'kun', perDay: 'kun',
+      plans: { d1: '1 kun', d3: '3 kun', w1: '1 hafta', w2: '2 hafta', w3: '3 hafta', w4: '4 hafta', m1: '1 oy' }, testTag: 'Sinov', daysW: 'kun', perDay: 'kun',
       months: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
+      wdays: ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'],
+      start: 'Boshlanish', startL: 'Birinchi yetkazish kuni', perMeal: 'mahal', tomorrow: 'ertaga', nearest: 'eng yaqin',
+      errAddr: 'Tuman va manzilni kiriting — yetkazish uchun kerak.',
+      deliveryDefault: 'Faqat Toshkent shahri ichida — barcha 12 tumanga. Toshkent viloyatiga hozircha yetkazmaymiz. Buyurtma berishda yetkazish nuqtasini xaritada belgilaysiz.',
       monthsN: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'],
       until: 'gacha',
-      ofKick: { test_drive: '3 kunlik sinov', subscription: 'Obuna', manager: 'Menejer' },
-      ofTitle: { test_drive: 'Sinov boksini buyurtma qilish', subscription: 'Obunani rasmiylashtirish', manager: 'Menejer qo‘ng‘iroq qiladi' },
+      ofKick: { test_drive: '1 kunlik sinov', subscription: 'Obuna', manager: 'Menejer' },
+      ofTitle: { test_drive: '1 kunlik sinovni buyurtma qilish', subscription: 'Obunani rasmiylashtirish', manager: 'Menejer qo‘ng‘iroq qiladi' },
       ofSend: { test_drive: 'Buyurtma qoldirish', subscription: 'Buyurtma qoldirish', manager: 'So‘rov yuborish' },
       ofChoice: 'Tanlovingiz', ofTotal: 'Jami',
-      mOpt: { 5: '5 mahal', 4: '4 mahal', 3: '3 mahal' }, mSub: { 5: 'standart', 4: '16:30 perekussiz', 3: 'perekussiz' },
-      mWhat: { 4: 'Perekus 16:30 bo‘lmaydi', 3: 'ikkala perekus (11:00 va 16:30) bo‘lmaydi' },
+      mOpt: { 5: '5 mahal', 4: '4 mahal', 3: '3 mahal' }, mSub: { 5: 'standart', 4: '16:30 tamaddisiz', 3: 'tamaddisiz' },
+      mWhat: { 4: '16:30 dagi tamaddi (perekus) bo‘lmaydi', 3: 'ikkala tamaddi — 11:00 va 16:30 (perekus) bo‘lmaydi' },
       mNote: '{n} mahal: {what}. Kunlik narx 5 mahal narxidan −{p}% arzon.', mRow: 'Mahal soni',
       errContact: 'Ism va telefon raqamini to‘g‘ri kiriting', errNet: 'Internet bilan bog‘lanib bo‘lmadi. Qaytadan urinib ko‘ring.',
       genders: ['Ayol', 'Erkak'],
@@ -103,15 +107,19 @@
       types: ['Завтрак', 'Перекус', 'Обед', 'Перекус', 'Ужин'],
       dish: { A: 'Тост с авокадо и яйцом', Y: 'Греческий йогурт с клубникой', C: 'Курица гриль с овощами', W: 'Боул с тофу и рисом', S: 'Лосось, киноа, стручковая фасоль', L: 'Тёплый салат с говядиной', V: 'Боул с нутом и авокадо' },
       tick: 'МЕНЮ НА ЗАВТРА', meals5: '5 ПРИЁМОВ',
-      rations: { ozish: ['Похудение', '1200–1400', 'Для снижения веса с дефицитом калорий'], balans: ['Баланс', '1600–1900', 'Для поддержания веса и режима питания'], sport: ['Спорт', '2200–2500', 'Для тренирующихся и набора мышечной массы'] },
+      rations: { ozish: ['Похудение', '1200–1400', 'Чуть меньше калорий, чем вы тратите, — вес снижается плавно'], balans: ['Баланс', '1600–1900', 'Для поддержания веса и режима питания'], sport: ['Спорт', '2200–2500', 'Для тренирующихся и набора мышечной массы'] },
       dayTot: 'Итого за день', rationMeta: '5 приёмов · значения за день', kcalWord: 'Калории', choose: 'Рассчитать подходящий',
       dows: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], off: 'вых',
-      plans: { d3: '3 дня', w1: '1 неделя', w2: '2 недели', w3: '3 недели', w4: '4 недели', m1: '1 месяц' }, testTag: 'Тест', daysW: 'дн.', perDay: 'день',
+      plans: { d1: '1 день', d3: '3 дня', w1: '1 неделя', w2: '2 недели', w3: '3 недели', w4: '4 недели', m1: '1 месяц' }, testTag: 'Тест', daysW: 'дн.', perDay: 'день',
       months: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+      wdays: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+      start: 'Начало', startL: 'Первый день доставки', perMeal: 'приём пищи', tomorrow: 'завтра', nearest: 'ближайший',
+      errAddr: 'Укажите район и адрес — они нужны для доставки.',
+      deliveryDefault: 'Только в пределах города Ташкента — во все 12 районов. В Ташкентскую область пока не доставляем. При заказе вы отмечаете точку доставки на карте.',
       monthsN: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
       until: '',
-      ofKick: { test_drive: 'Пробные 3 дня', subscription: 'Подписка', manager: 'Менеджер' },
-      ofTitle: { test_drive: 'Заказать пробный бокс', subscription: 'Оформить подписку', manager: 'Менеджер перезвонит' },
+      ofKick: { test_drive: 'Пробный день', subscription: 'Подписка', manager: 'Менеджер' },
+      ofTitle: { test_drive: 'Заказать пробный день', subscription: 'Оформить подписку', manager: 'Менеджер перезвонит' },
       ofSend: { test_drive: 'Оставить заказ', subscription: 'Оставить заказ', manager: 'Отправить запрос' },
       ofChoice: 'Ваш выбор', ofTotal: 'Итого',
       mOpt: { 5: '5 приёмов', 4: '4 приёма', 3: '3 приёма' }, mSub: { 5: 'стандарт', 4: 'без перекуса 16:30', 3: 'без перекусов' },
@@ -129,13 +137,34 @@
 
   var CFG = window.KALORIA || {};
   CFG.prices = CFG.prices || { ozish: 159000, balans: 179000, sport: 209000 };
-  CFG.discounts = CFG.discounts || { d3: 0, w1: 0, w2: 3, w3: 5, w4: 7, m1: 10 };
-  CFG.planDays = CFG.planDays || { d3: 3, w1: 6, w2: 12, w3: 18, w4: 24, m1: 26 };
+  CFG.discounts = CFG.discounts || { d1: 0, d3: 0, w1: 0, w2: 3, w3: 5, w4: 7, m1: 10 };
+  CFG.planDays = CFG.planDays || { d1: 1, d3: 3, w1: 6, w2: 12, w3: 18, w4: 24, m1: 26 };
   // 4 / 3 meals: percent off the 5-meal day price (−10% / −20%; set in the CRM).
   CFG.mealDiscounts = CFG.mealDiscounts || { 4: 10, 3: 20 };
   function mealPrice(base, meals) {
     var pct = (+meals === 4 || +meals === 3) ? (+CFG.mealDiscounts[meals] || 0) : 0;
     return pct ? Math.round(base * (1 - pct / 100) / 1000) * 1000 : base;
+  }
+  // One source for kcal per meal and the daily macros of every calorie option: ration cards, the menu
+  // and the calculator result all read these (sample menu until the kitchen's real one is in).
+  var KC = {
+    1200: [280, 120, 380, 110, 310], 1400: [320, 140, 440, 130, 370], 1600: [360, 170, 500, 160, 410],
+    1900: [430, 200, 590, 190, 490], 2200: [480, 250, 680, 240, 550], 2500: [550, 280, 770, 270, 630]
+  };
+  var MACROS = {
+    1200: { p: 90, f: 40, c: 120 }, 1400: { p: 100, f: 47, c: 146 }, 1600: { p: 110, f: 53, c: 172 },
+    1900: { p: 130, f: 63, c: 205 }, 2200: { p: 150, f: 70, c: 245 }, 2500: { p: 170, f: 80, c: 280 }
+  };
+  // First delivery days a customer can pick: tomorrow before 18:00 (Tashkent), else the day after; no Sundays.
+  function startDays(n) {
+    var t = new Date(Date.now() + 5 * 3600e3), d = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + (t.getUTCHours() >= 18 ? 2 : 1))), out = [];
+    while (out.length < n) { if (d.getUTCDay() !== 0) out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
+    return out;
+  }
+  /** "2026-11-30" → "30-noyabr, dushanba" / "30 ноября, понедельник" */
+  function dayLabel(iso) {
+    var D = DATA[lang], d = new Date(iso + 'T00:00:00Z');
+    return (lang === 'uz' ? d.getUTCDate() + '-' + D.months[d.getUTCMonth()] : d.getUTCDate() + ' ' + D.months[d.getUTCMonth()]) + ', ' + D.wdays[d.getUTCDay()];
   }
   // Calorie options per ration — the same list the quiz recommends from and the CRM sells.
   var SKUS = { ozish: [1200, 1400], balans: [1600, 1900], sport: [2200, 2500] };
@@ -251,8 +280,10 @@
       document.querySelectorAll(sel).forEach(function (e) { e.textContent = txt; });
       if (rowSel) document.querySelectorAll(rowSel).forEach(function (e) { e.style.display = txt ? '' : 'none'; });
     };
-    show('.js-delivery', pick(T.delivery), '.js-delivery-row');
-    show('.js-delivery2', pick(T.delivery), '.js-faq-deliv');
+    var deliv = pick(T.delivery) || DATA[lang].deliveryDefault;
+    show('.js-delivery', deliv, '.js-delivery-row');
+    show('.js-delivery2', deliv, '.js-faq-deliv');
+    if (CFG.phone) document.querySelectorAll('.js-phone-ic').forEach(function (a) { a.href = 'tel:' + CFG.phone; a.hidden = false; });
     show('.js-kitchen', pick(T.kitchen));
     show('.js-dietitian', pick(T.dietitian), '.js-diet-row');
     var hasDiet = !!pick(T.dietitian);
@@ -277,6 +308,7 @@
     get lang() { return lang; }, d: function () { return DATA[lang]; }, t: function (key) { return lang === 'ru' ? RU[key] : null; },
     onLang: function (fn) { listeners.push(fn); }, applyLang: applyLang, setLang: setLang,
     attribution: attribution, track: track, goal: goal, post: post, fmt: fmt, esc: esc, fdate: fdate, planTotal: planTotal, mealPrice: mealPrice, mealNote: mealNote,
+    KC: KC, MACROS: MACROS, startDays: startDays, dayLabel: dayLabel,
     phoneDigits: phoneDigits, phoneFmt: phoneFmt, saveLead: saveLead, lastLead: lastLead, initLinks: initLinks
   };
 })();

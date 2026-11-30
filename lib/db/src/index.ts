@@ -408,6 +408,7 @@ async function ensureCrmSchema(): Promise<void> {
   await db.execute(sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS geo_status text;`);
   await db.execute(sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS geo_at timestamp;`);
   await db.execute(sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS geo_source text;`);
+  await db.execute(sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS start_date text;`);
   await db.execute(sql`ALTER TABLE customers ADD COLUMN IF NOT EXISTS lat real;`);
   await db.execute(sql`ALTER TABLE customers ADD COLUMN IF NOT EXISTS lng real;`);
   await db.execute(sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS lat real;`);

@@ -117,7 +117,7 @@ adminApi.get("/admin/inbox", async (req, res) => {
     items: rows.map((l) => ({
       id: l.id, customerId: l.customerId, name: l.name, phone: l.phone, lang: l.lang, intent: l.intent, status: l.status,
       plan: l.plan, ration: l.planRation ?? l.ration, sku: l.planSku ?? l.sku, meals: l.meals, note: l.note,
-      lat: l.lat, lng: l.lng, geoStatus: l.geoStatus, geoSource: l.geoSource, paymentStatus: l.paymentStatus, calories: l.calories, healthRisk: l.healthRisk,
+      lat: l.lat, lng: l.lng, geoStatus: l.geoStatus, geoSource: l.geoSource, paymentStatus: l.paymentStatus, startDate: l.startDate, calories: l.calories, healthRisk: l.healthRisk,
       district: l.district, address: l.address, deliverySlot: l.deliverySlot, utmSource: l.utmSource, utmCampaign: l.utmCampaign,
       createdAt: l.createdAt,
     })),
@@ -331,7 +331,7 @@ const VALUE_LABEL: Record<string, string> = {
   unpaid: "To‘lanmagan", pending: "Kutilmoqda", paid: "To‘langan", partial: "Qisman", refunded: "Qaytarilgan",
   delivered: "Yetkazildi", failed: "O‘tkazib yuborildi", scheduled: "Rejada",
   morning: "ertalab 08:00–10:00", evening: "kechki 18:00–22:30", internal: "ichki", external: "tashqi (autsors)",
-  ozish: "Ozish", balans: "Balans", sport: "Sport", d3: "3 kun", w1: "1 hafta", w2: "2 hafta", w3: "3 hafta", w4: "4 hafta", m1: "1 oy",
+  ozish: "Ozish", balans: "Balans", sport: "Sport", d1: "1 kun (sinov)", d3: "3 kun", w1: "1 hafta", w2: "2 hafta", w3: "3 hafta", w4: "4 hafta", m1: "1 oy",
   web: "sayt", mobile_app: "ilova", phone: "telefon", telegram: "Telegram", instagram: "Instagram",
 };
 const valueLabel = (v: unknown) =>

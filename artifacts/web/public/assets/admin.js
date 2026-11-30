@@ -51,7 +51,7 @@
     order: { new: 'Yangi', contacted: 'Aloqaga chiqildi', awaiting_payment: 'To‘lov kutilmoqda', active: 'Faol', frozen: 'Muzlatilgan', ending: 'Tugamoqda', finished: 'Tugadi', cancelled: 'Bekor' },
     pay: { unpaid: 'To‘lanmagan', pending: 'Kutilmoqda', paid: 'To‘langan', partial: 'Qisman', refunded: 'Qaytarilgan' },
     ration: { ozish: 'Ozish', balans: 'Balans', sport: 'Sport' },
-    plan: { d3: '3 kun (sinov)', w1: '1 hafta (6 kun)', w2: '2 hafta', w3: '3 hafta', w4: '4 hafta', m1: '1 oy' },
+    plan: { d1: '1 kun (sinov)', d3: '3 kun (sinov)', w1: '1 hafta (6 kun)', w2: '2 hafta', w3: '3 hafta', w4: '4 hafta', m1: '1 oy' },
     slot: { morning: 'Ertalab 08:00–10:00', evening: 'Kechki 18:00–22:30' },
     courier: { internal: 'Ichki kuryer', external: 'Tashqi (autsors)' },
     source: { phone: 'Telefon', instagram: 'Instagram', telegram: 'Telegram', web: 'Sayt', mobile_app: 'Ilova' },
@@ -200,13 +200,14 @@
     if (l.calories) meta.push('me’yor ' + l.calories + ' kkal');
     if (l.plan) meta.push(lbl('plan', l.plan));
     if (l.meals) meta.push(mealsText(l.meals));
+    if (l.startDate) meta.push('Boshlanish: ' + l.startDate);
     if (l.deliverySlot) meta.push(lbl('slot', l.deliverySlot));
     if (l.district || l.address) meta.push(place(l.district, l.address));
     if (l.utmSource) meta.push('UTM: ' + [l.utmSource, l.utmCampaign].filter(Boolean).join(' / '));
     var open = l.status === 'new' || l.status === 'contacted';
     var acts = [];
     if (open) {
-      acts.push(h('button', { type: 'button', class: 'btn btn-hot btn-xs', onclick: function () { orderForm({ customerId: l.customerId, leadId: l.id, source: 'web', ration: l.ration, sku: l.sku, plan: l.plan, meals: l.meals || null, deliverySlot: l.deliverySlot, district: l.district, address: l.address }, route); }, text: 'Buyurtma yaratish' }));
+      acts.push(h('button', { type: 'button', class: 'btn btn-hot btn-xs', onclick: function () { orderForm({ customerId: l.customerId, leadId: l.id, source: 'web', ration: l.ration, sku: l.sku, plan: l.plan, meals: l.meals || null, startDate: l.startDate, deliverySlot: l.deliverySlot, district: l.district, address: l.address }, route); }, text: 'Buyurtma yaratish' }));
       acts.push(h('button', { type: 'button', class: 'btn btn-soft btn-xs', onclick: function () { callForm(l.customerId, l.id, route); }, text: '📞 Qo‘ng‘iroq natijasi' }));
     }
     if (l.customerId) acts.push(h('a', { class: 'btn btn-line btn-xs', href: '#c/' + l.customerId, text: 'Mijoz kartasi' }));
@@ -339,7 +340,7 @@
     var ration = select('ration', O.rations.map(function (r) { return [r.id, lbl('ration', r.id)]; }), pre.ration || 'balans');
     var sku = h('select', { class: 'inp', name: 'sku' });
     var plan = select('plan', O.plans.map(function (p) { return [p.id, lbl('plan', p.id)]; }), pre.plan || 'w1');
-    var start = h('input', { class: 'inp', type: 'date', name: 'startDate', value: ME.defaultStart, min: ME.today, required: true });
+    var start = h('input', { class: 'inp', type: 'date', name: 'startDate', value: pre.startDate && pre.startDate >= ME.defaultStart ? pre.startDate : ME.defaultStart, min: ME.today, required: true });
     var slot = o2.slotEl || select('deliverySlot', opts('slot', ['morning', 'evening']), pre.deliverySlot || 'morning');
     var courier = select('courierType', opts('courier', ['internal', 'external']), pre.courierType || 'internal');
     var price = h('input', { class: 'inp', type: 'number', name: 'pricePerDay', min: '1000', step: '1000' });

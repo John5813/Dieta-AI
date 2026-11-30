@@ -40,6 +40,11 @@ Oshxona va kuryerlar panelga kirmaydi — ular uchun "Yetkazish" bo'limidan CSV 
 - Haqiqiy to'lovga o'tish: `lib/checkout/providers.ts` da provayder `start()` ni merchant sahifasiga yo'naltiradigan qilib yozish va to'lov tasdiqlanganda webhook'da `markOrderPaid()` ni chaqirish; keyin `MEAL_PAYMENT_MODE=live`.
 - Yetkazish ro'yxati, CSV va delivery.xlsx'da "Xarita" (Google Maps havolasi); oshxona varaqasida manzil va koordinata yo'q.
 
+## Sinov va saytdagi buyurtma (UX audit)
+- Saytdagi sinov — **1 kunlik** (`d1`, oldindan to'lov). Ertasi kuni menejer 1 hafta / 1 oyga rasmiylashtirishni taklif qiladi. CRM'da eski `d3` (3 kun) mavjud buyurtmalar uchun qoladi.
+- Kalkulyator: rasionni **maqsad** belgilaydi (Ozish → Ozish 1200/1400, Saqlash → Balans 1600/1900, Massa → Sport 2200/2500); natijadagi oqsil/yog'/uglevod rasion kartochkasi va menyu bilan bitta jadvaldan.
+- Buyurtma formasi: birinchi yetkazish kuni (eng yaqin 7 kun, yakshanbasiz, 18:00 qoidasi), tuman va manzil buyurtma uchun majburiy, "Boshqa / viloyat" yo'q. Tanlangan kun arizada va obunada.
+
 ## Oshxona uchun (ekran, Chop etish, Telegramga nusxalash, kitchen.xlsx)
 Telefon va manzil hech qayerda chiqmaydi. Uch qism: **a) Rasionlar** (ertalab/kechki/jami + «3 ta (1 ta: 2x go'sht)»), **b) Taom va mahsulotlar yig'indisi** — o'sha kun menyusi bo'yicha har bir taom va mahsulotdan nechta porsiya va necha gramm (2x go'sht = 2 porsiya, Garnirsiz = 0), **c) Quti yorlig'i** — mijoz, rasion·kkal, smena, maxsus porsiya, allergiya/izoh. kitchen.xlsx — 3 varaq.
 

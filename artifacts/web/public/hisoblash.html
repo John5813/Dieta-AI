@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaloriya kalkulyatori — kaloria.uz</title>
 <meta name="title-ru" content="Калькулятор калорий — kaloria.uz">
-<meta name="description" content="30 soniyada kunlik kaloriya va BJU me’yoringizni bepul hisoblang. Ilova yuklash shart emas.">
+<meta name="description" content="30 soniyada kunlik kaloriya, oqsil, yog‘ va uglevod me’yoringizni bepul hisoblang. Ilova yuklash shart emas.">
 <meta name="theme-color" content="#FAFBF8">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <meta property="og:url" content="/hisoblash">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <!--KALORIA:HEAD-->
 </head>
 <body>
@@ -54,12 +54,12 @@
         <div class="sep"></div>
         <div class="js-lrows"></div>
         <div style="height:8px"></div>
-        <div class="lrow" style="font-size:14px"><span>BMR</span><span class="v js-bmr">—</span></div>
-        <div class="lrow" style="font-size:14px"><span>TDEE</span><span class="v js-tdee">—</span></div>
+        <div class="lrow" style="font-size:14px"><span data-i18n="bmrL">Tinch holatdagi sarf (BMR)</span><span class="v js-bmr">—</span></div>
+        <div class="lrow" style="font-size:14px"><span data-i18n="tdeeL">Kunlik sarf, harakat bilan (TDEE)</span><span class="v js-tdee">—</span></div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:12px"><span style="font-weight:800;font-size:18px" data-i18n="daily">Kunlik me’yor</span><span class="d js-l-k" style="font-size:40px;font-weight:800;color:var(--hot)">—</span></div>
         <div class="js-l-bju blur m" style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid var(--line);margin-top:8px;font-size:14px;color:var(--muted)"></div>
       </div>
-      <p data-i18n="formula">Hisob Mifflin–St Jeor formulasi bo‘yicha: kaloriya ilovamizdagi bilan bir xil algoritm. Natija tibbiy tashxis emas.</p>
+      <p data-i18n="formula">Hisob dietologlar ishlatadigan xalqaro Mifflin–St Jeor formulasi bo‘yicha. Natija tibbiy tashxis emas.</p>
     </aside>
     <main class="qz-main">
       <div class="js-step"></div>
@@ -70,8 +70,8 @@
     </main>
   </div>
 </div>
-<script src="/assets/i18n.js?v=7"></script>
-<script src="/assets/checkout.js?v=1"></script>
-<script src="/assets/quiz.js?v=10"></script>
+<script src="/assets/i18n.js?v=8"></script>
+<script src="/assets/checkout.js?v=2"></script>
+<script src="/assets/quiz.js?v=11"></script>
 </body>
 </html>

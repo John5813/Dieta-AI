@@ -97,6 +97,18 @@ export interface RationMatch {
  * Maps a calorie target to the nearest meal-plan SKU. Ozish 1200–1400,
  * Balans 1600–1900, Sport 2200+; anything under 1200 gets 1200.
  */
+/**
+ * Website recommendation: the goal decides the ration (ozish → Ozish, saqlash → Balans,
+ * oshirish → Sport), the calories pick the nearer of its two SKUs. Someone who wants to lose
+ * weight is never pointed to a bigger ration. `matchRation` (calories only) stays as it was.
+ */
+export function matchRationForGoal(goal: Goal | null | undefined, calories: number): RationMatch {
+  if (goal === "ozish") return { ration: "ozish", sku: calories < 1300 ? 1200 : 1400 };
+  if (goal === "saqlash") return { ration: "balans", sku: calories < 1750 ? 1600 : 1900 };
+  if (goal === "oshirish") return { ration: "sport", sku: calories < 2350 ? 2200 : 2500 };
+  return matchRation(calories);
+}
+
 export function matchRation(calories: number): RationMatch {
   if (calories < 1500) return { ration: "ozish", sku: calories < 1300 ? 1200 : 1400 };
   if (calories < 2050) return { ration: "balans", sku: calories < 1750 ? 1600 : 1900 };

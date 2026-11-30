@@ -15,13 +15,14 @@ import { paymentsForSite } from "./checkout/providers";
  */
 
 export type RationKey = "ozish" | "balans" | "sport";
-export type PlanKey = "d3" | "w1" | "w2" | "w3" | "w4" | "m1";
+/** d1 = 1-day prepaid trial (website); d3 = old 3-day trial, kept for existing orders. */
+export type PlanKey = "d1" | "d3" | "w1" | "w2" | "w3" | "w4" | "m1";
 
 /** Delivery days per plan. Sunday is a day off, so a week has 6 deliveries. */
-export const PLAN_DAYS: Record<PlanKey, number> = { d3: 3, w1: 6, w2: 12, w3: 18, w4: 24, m1: 26 };
+export const PLAN_DAYS: Record<PlanKey, number> = { d1: 1, d3: 3, w1: 6, w2: 12, w3: 18, w4: 24, m1: 26 };
 
 const DEFAULT_PRICES: Record<RationKey, number> = { ozish: 159_000, balans: 179_000, sport: 209_000 };
-const DEFAULT_DISCOUNTS: Record<PlanKey, number> = { d3: 0, w1: 0, w2: 3, w3: 5, w4: 7, m1: 10 };
+const DEFAULT_DISCOUNTS: Record<PlanKey, number> = { d1: 0, d3: 0, w1: 0, w2: 3, w3: 5, w4: 7, m1: 10 };
 
 function readJson<T extends Record<string, number>>(name: string, fallback: T, min: number, max: number): T {
   const raw = process.env[name]?.trim();

@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>kaloria.uz — kaloriyasi sanalgan tayyor parhez taomlar, Toshkent</title>
 <meta name="title-ru" content="kaloria.uz — готовое диетическое питание с подсчитанными калориями, Ташкент">
-<meta name="description" content="Toshkent bo‘ylab har kuni kaloriya va BJU aniq hisoblangan 5 mahal parhez taom yetkazib beramiz. 30 soniyada kaloriyangizni bepul hisoblang.">
+<meta name="description" content="Toshkent bo‘ylab har kuni kaloriyasi, oqsil, yog‘ va uglevodi aniq hisoblangan 5 mahal parhez taom yetkazib beramiz. 30 soniyada kaloriyangizni bepul hisoblang.">
 <meta name="theme-color" content="#FAFBF8">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="/">
 <meta property="og:title" content="kaloria.uz — Ovqat tayyor. Kaloriyasi sanalgan.">
-<meta property="og:description" content="Kaloriya va BJU aniq hisoblangan parhez taomlar Toshkent bo‘ylab har kuni. Kaloriyangizni 30 soniyada bepul hisoblang.">
+<meta property="og:description" content="Kaloriyasi aniq hisoblangan parhez taomlar Toshkent bo‘ylab har kuni. Kaloriyangizni 30 soniyada bepul hisoblang.">
 <meta property="og:image" content="/assets/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <link rel="preload" as="image" href="/assets/img/m4-bowl.webp">
 <!--KALORIA:HEAD-->
 </head>
@@ -28,6 +28,7 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="#B23A12" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17.5v.01" fill="none" stroke="#B23A12" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></symbol>
   <symbol id="i-chef" viewBox="0 0 24 24"><path d="M6 14v6h12v-6M6 14a4 4 0 0 1-1-7.9A5 5 0 0 1 12 3a5 5 0 0 1 7 3.1A4 4 0 0 1 18 14H6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
@@ -43,6 +44,7 @@
         <button type="button" data-lang="uz" aria-pressed="true">UZ</button>
         <button type="button" data-lang="ru" aria-pressed="false">RU</button>
       </div>
+      <a class="icon-btn icon-line hide-d js-phone-ic" href="#" hidden aria-label="Qo‘ng‘iroq qilish"><svg width="18" height="18"><use href="#i-phone"/></svg></a>
       <a class="icon-btn icon-line hide-d js-tg" href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg width="18" height="18"><use href="#i-tg"/></svg></a>
       <a class="btn btn-line btn-sm hide-m js-tg" href="#" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-tg"/></svg>Telegram</a>
       <a class="btn btn-hot btn-sm hide-m js-quiz" href="/hisoblash" data-i18n="ctaShort">Hisoblash</a>
@@ -58,17 +60,17 @@
     <p class="lead-p lead-hero" data-i18n="subShort">Grammigacha tortilgan 5 mahal parhez taom — har kuni siz tanlagan vaqtda eshigingizgacha.</p>
     <div class="hero-ctas">
       <a class="btn btn-hot js-quiz" href="/hisoblash"><span data-i18n="ctaCalc">Kaloriyamni hisoblash</span><span class="badge30" data-i18n="sec30">30 soniya</span></a>
-      <a class="link-arrow" href="#narxlar" data-goto="price"><span data-i18n="ctaTest">3 kunlik sinov</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      <a class="link-arrow" href="#narxlar" data-goto="price"><span data-i18n="ctaTest">1 kunlik sinov</span><span class="js-test-price" style="font-weight:500;color:var(--muted)"></span><svg width="16" height="16"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="facts">
       <span><b>5</b> <span data-i18n="f1s">mahal taom</span></span>
-      <span><b>18:00</b> <span data-i18n="f2s">gacha muzlatish</span></span>
+      <span><b>18:00</b> <span data-i18n="f2s">gacha kunni pauza qilish</span></span>
       <span data-i18n="f3s">Yakshanba — dam</span>
     </div>
   </div>
   <div class="hero-pic">
     <img src="/assets/img/m4-bowl.webp" alt="Tofu, tuxum va yangi sabzavotli parhez bouli" data-i18n-alt="heroAlt" width="720" height="720">
-    <span class="ptag2" data-i18n="heroTag2">Har idishda kkal va BJU</span>
+    <span class="ptag2" data-i18n="heroTag2">Har idishda kkal, oqsil, yog‘, uglevod</span>
     <div class="ptag"><b>1 600 <span class="js-kcal-w" style="font:600 13px var(--f-b);color:var(--muted)">kkal</span></b><span data-i18n="heroTag">Balans rasioni · 1 kun</span></div>
   </div>
 </section>
@@ -87,7 +89,7 @@
   <section class="panel" id="p-rations" role="tabpanel" aria-labelledby="t-rations">
     <div class="p-head">
       <h2 class="h2" data-i18n="rationsH">Maqsadingizga qarab uchta rasion</h2>
-      <p class="lead-p" data-i18n="rationsSub">Kalkulyator sizga mos kaloriyani o‘zi tanlab beradi — bosh qotirish shart emas.</p>
+      <p class="lead-p" data-i18n="rationsSub">Rasion — bir kunlik taomlar to‘plami. Kalkulyator maqsadingizga qarab mosini o‘zi tanlab beradi.</p>
     </div>
     <div class="hs js-rations"></div>
   </section>
@@ -127,7 +129,7 @@
           <span class="ctrl-l" data-i18n="dLabel">Muddat</span>
           <div class="tiles js-tiles" role="group" aria-label="Muddat"></div>
         </div>
-        <p class="note"><svg width="18" height="18"><use href="#i-clock"/></svg><span data-i18n="sundayNote">Yakshanba yetkazilmaydi, shuning uchun 1 hafta = 6 ta yetkazish kuni. Muzlatilgan kunlar obunangiz oxiriga qo‘shiladi.</span></p>
+        <p class="note"><svg width="18" height="18"><use href="#i-clock"/></svg><span data-i18n="sundayNote">Yakshanba yetkazilmaydi, shuning uchun 1 hafta = 6 ta yetkazish kuni. Pauza qilingan (o‘tkazib yuborilgan) kunlar obunangiz oxiriga qo‘shiladi.</span></p>
       </div>
       <div class="card receipt">
         <div class="rc">
@@ -145,8 +147,8 @@
           <span class="m-note js-m-note" hidden></span>
           <button type="button" class="btn btn-hot btn-block js-order" style="margin-top:4px" data-i18n="order">Buyurtma qoldirish</button>
           <button type="button" class="btn btn-soft btn-block js-mgr" data-i18n="mgr">Menejer bog‘lansin</button>
-          <span class="small-c" data-i18n="orderHow">Menejer qo‘ng‘iroq qilib tasdiqlaydi va Payme · Click · Uzum orqali to‘lov havolasini yuboradi</span>
-          <span class="small-c js-test-note" style="display:none" data-i18n="testNote">Sinov boksi oldindan to‘lov bilan</span>
+          <span class="small-c" data-i18n="orderHow">Buyurtmadan keyin yetkazish nuqtangizni tasdiqlaysiz va Payme · Click · Uzum orqali onlayn to‘laysiz. Savol bo‘lsa — «Menejer bog‘lansin».</span>
+          <span class="small-c js-test-note" style="display:none" data-i18n="testNote">1 kunlik sinov oldindan to‘lanadi. Ertasi kuni menejer qo‘ng‘iroq qilib, 1 hafta yoki 1 oyga rasmiylashtirishni taklif qiladi.</span>
         </div>
       </div>
     </div>
@@ -159,7 +161,7 @@
     <div class="two">
       <div>
         <div class="steps">
-          <div class="card step"><span class="t a">18:00</span><div><b data-i18n="st1h">Buyurtma qulflanadi</b><span data-i18n="st1p">Ertangi kunni shu vaqtgacha muzlatish yoki manzilni o‘zgartirish mumkin.</span></div></div>
+          <div class="card step"><span class="t a">18:00</span><div><b data-i18n="st1h">Buyurtma qulflanadi</b><span data-i18n="st1p">Ertangi kunni shu vaqtgacha o‘tkazib yuborish (pauza) yoki manzilni o‘zgartirish mumkin.</span></div></div>
           <div class="card step"><span class="t b" data-i18n="st2t">Har kuni</span><div><b data-i18n="st2h">Oshxona yangi pishiradi</b><span data-i18n="st2p">Hamkor oshxona har bir porsiyani yetkazishdan oldin tarozida tortib, yorliq yopishtiradi.</span></div></div>
           <div class="card step"><span class="t c">08–10 · 18–22:30</span><div><b data-i18n="st3h">Siz tanlagan vaqtda</b><span data-i18n="st3p">Ertalab 08:00–10:00 yoki kechqurun 18:00–22:30 — kuryer kunlik qutini termosumkada olib keladi.</span></div></div>
         </div>
@@ -167,18 +169,18 @@
         <p class="note js-delivery-row" style="display:none;margin-top:8px"><svg width="18" height="18"><use href="#i-tag"/></svg><span class="js-delivery"></span></p>
       </div>
       <div>
-        <h3 class="subh" data-i18n="freezeH">Rejalar o‘zgardimi? Kunni muzlating.</h3>
+        <h3 class="subh" data-i18n="freezeH">Rejalar o‘zgardimi? Kunni o‘tkazib yuboring (pauza).</h3>
         <ul class="rules">
-          <li><i>1</i><span data-i18n="r1">Muzlatish bepul va hech qanday shartsiz — xohlagancha kun.</span></li>
-          <li><i>2</i><span data-i18n="r2">Ertangi kunni soat 18:00 gacha muzlatish mumkin. 18:00 dan keyin ertangi buyurtma qulflanadi.</span></li>
-          <li><i>3</i><span data-i18n="r3">Muzlatilgan kun yo‘qolmaydi — u obunangiz oxiriga qo‘shiladi.</span></li>
-          <li><i>4</i><span data-i18n="r4">Muzlatilgan kunni 1 oy ichida ishlatish kerak. 1 oydan keyin u kuyadi.</span></li>
+          <li><i>1</i><span data-i18n="r1">Pauza bepul va hech qanday shartsiz — xohlagancha kun.</span></li>
+          <li><i>2</i><span data-i18n="r2">Ertangi kunni soat 18:00 gacha pauza qilish mumkin. 18:00 dan keyin ertangi buyurtma qulflanadi.</span></li>
+          <li><i>3</i><span data-i18n="r3">O‘tkazib yuborilgan kun yo‘qolmaydi — u obunangiz oxiriga qo‘shiladi.</span></li>
+          <li><i>4</i><span data-i18n="r4">O‘tkazib yuborilgan kunni 1 oy ichida ishlatish kerak. 1 oydan keyin u kuyadi.</span></li>
         </ul>
         <h3 class="subh" data-i18n="trustH2">Sifat</h3>
         <div class="trust">
           <div class="card tr"><svg width="20" height="20"><use href="#i-chef"/></svg><div><b data-i18n="tr1h">Hamkor professional oshxona</b><p><span data-i18n="tr1p">Taomlarni tajribali oshpazlar har kuni yangi pishiradi.</span> <span class="js-kitchen"></span></p></div></div>
           <div class="card tr js-diet-row" style="display:none"><svg width="20" height="20"><use href="#i-check"/></svg><div><b data-i18n="tr2h">Menyuni dietolog tuzadi</b><p class="js-dietitian"></p></div></div>
-          <div class="card tr"><svg width="20" height="20"><use href="#i-tag"/></svg><div><b data-i18n="tr3h">Har bir idishda yorliq</b><p data-i18n="tr3p">Tayyorlangan sana, saqlash muddati, kkal va BJU.</p></div></div>
+          <div class="card tr"><svg width="20" height="20"><use href="#i-tag"/></svg><div><b data-i18n="tr3h">Har bir idishda yorliq</b><p data-i18n="tr3p">Tayyorlangan sana, saqlash muddati, kkal, oqsil, yog‘ va uglevod.</p></div></div>
           <div class="card tr js-insta-row" style="display:none"><svg width="20" height="20"><use href="#i-cam"/></svg><div><b data-i18n="tr4h">Real qutilar va mijozlar fikri</b><p class="js-insta-slot"></p></div></div>
         </div>
       </div>
@@ -190,7 +192,7 @@
     <div class="faq">
       <details open><summary><span data-i18n="q1">Ovqat qachon va qanday yetkaziladi?</span><svg width="18" height="18"><use href="#i-plus"/></svg></summary><p data-i18n="a1">Dushanbadan shanbagacha ikki smenada: ertalab 08:00–10:00 yoki kechqurun 18:00–22:30 — qulay vaqtni buyurtmada o‘zingiz tanlaysiz. Quti termosumkada keladi. Yakshanba — dam olish kuni.</p></details>
       <details class="js-faq-deliv" style="display:none"><summary><span data-i18n="q6">Qaysi hududlarga yetkazasiz va narxi qancha?</span><svg width="18" height="18"><use href="#i-plus"/></svg></summary><p class="js-delivery2"></p></details>
-      <details><summary><span data-i18n="q2">Kunni qanday muzlataman?</span><svg width="18" height="18"><use href="#i-plus"/></svg></summary><p data-i18n="a2">Menejerga yozing yoki qo‘ng‘iroq qiling — ertangi kun uchun soat 18:00 gacha. Muzlatish bepul, kun obunangiz oxiriga qo‘shiladi va 1 oy ichida ishlatilishi kerak — keyin kuyadi.</p></details>
+      <details><summary><span data-i18n="q2">Kunni qanday o‘tkazib yuboraman (pauza)?</span><svg width="18" height="18"><use href="#i-plus"/></svg></summary><p data-i18n="a2">Menejerga yozing yoki qo‘ng‘iroq qiling — ertangi kun uchun soat 18:00 gacha. Pauza bepul, kun obunangiz oxiriga qo‘shiladi va 1 oy ichida ishlatilishi kerak — keyin kuyadi.</p></details>
       <details><summary><span data-i18n="q3">Manzilni o‘zgartirsam bo‘ladimi?</span><svg width="18" height="18"><use href="#i-plus"/></svg></summary><p data-i18n="a3">Ha. Ertangi yetkazish manzilini soat 18:00 gacha o‘zgartirish mumkin.</p></details>
       <details><summary><span data-i18n="q4">Qaysi rasion menga mos?</span><svg width="18" height="18"><use href="#i-plus"/></svg></summary><p data-i18n="a4">Kalkulyatordan o‘ting: jins, yosh, bo‘y, vazn va faollikka qarab kunlik kaloriyangizni hisoblaymiz va mos rasionni ko‘rsatamiz.</p></details>
       <details><summary><span data-i18n="q5">Qanday to‘lash mumkin?</span><svg width="18" height="18"><use href="#i-plus"/></svg></summary><p data-i18n="a5">Buyurtma qoldirganingizdan keyin menejer qo‘ng‘iroq qilib tasdiqlaydi va Payme, Click yoki Uzum orqali to‘lov havolasini yuboradi.</p></details>
@@ -222,14 +224,15 @@
         <a class="js-tg" href="#" target="_blank" rel="noopener">Telegram</a>
         <a class="js-phone" href="#" style="display:none"></a>
       </div>
-      <small class="js-company" style="display:none"></small>
       <small>© 2026 kaloria.uz</small>
     </div>
   </div>
 </footer>
 
 <div class="dock js-dock">
-  <a class="btn btn-hot js-quiz" href="/hisoblash"><span data-i18n="ctaCalc">Kaloriyamni hisoblash</span><span class="badge30" data-i18n="sec30">30 soniya</span></a>
+  <!-- On the Narxlar tab the bar shows the total and the order button instead (phones). -->
+  <button type="button" class="btn btn-hot js-order dock-order"><span data-i18n="order">Buyurtma qoldirish</span><span class="badge30 js-dock-total"></span></button>
+  <a class="btn btn-hot js-quiz dock-calc" href="/hisoblash"><span data-i18n="ctaCalc">Kaloriyamni hisoblash</span><span class="badge30" data-i18n="sec30">30 soniya</span></a>
   <a class="tg js-tg" href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg width="22" height="22"><use href="#i-tg"/></svg></a>
 </div>
 
@@ -254,11 +257,11 @@
             <option value="mirzo_ulugbek">Mirzo Ulug‘bek</option><option value="olmazor">Olmazor</option><option value="sergeli">Sergeli</option>
             <option value="shayxontohur">Shayxontohur</option><option value="uchtepa">Uchtepa</option><option value="yakkasaroy">Yakkasaroy</option>
             <option value="yangihayot">Yangihayot</option><option value="yashnobod">Yashnobod</option><option value="yunusobod">Yunusobod</option>
-            <option value="other" data-i18n="districtOther">Boshqa / viloyat</option>
           </select>
-          <p class="fld-note js-other-note" hidden data-i18n="otherNote">Hozircha faqat Toshkent shahri bo‘ylab yetkazamiz. Viloyatda bo‘lsangiz, menejer imkoniyatni aniqlab beradi.</p></div>
-        <div class="fld"><label for="ofAddress"><span data-i18n="address">Manzil</span> <span style="font-weight:400;color:var(--muted2)" data-i18n="optional">(ixtiyoriy)</span></label><input id="ofAddress" class="inp" name="address" autocomplete="street-address" maxlength="200" data-i18n-ph="addressPh" placeholder="Ko‘cha, uy, mo‘ljal"></div>
-                <fieldset class="slots"><legend data-i18n="slotLabel">Yetkazish vaqti</legend>
+          <p class="fld-hint" data-i18n="onlyTashkent">Faqat Toshkent shahri ichida yetkazamiz.</p></div>
+        <div class="fld"><label for="ofAddress"><span data-i18n="address">Manzil</span> <span class="js-addr-opt" style="font-weight:400;color:var(--muted2)" data-i18n="optional">(ixtiyoriy)</span></label><input id="ofAddress" class="inp" name="address" autocomplete="street-address" maxlength="200" data-i18n-ph="addressPh" placeholder="Ko‘cha, uy, mo‘ljal"></div>
+        <div class="fld js-start-fld"><label for="ofStart" data-i18n="startL">Birinchi yetkazish kuni</label><select id="ofStart" class="inp" name="startDate"></select></div>
+        <fieldset class="slots"><legend data-i18n="slotLabel">Yetkazish vaqti</legend>
           <label class="slot"><input type="radio" name="deliverySlot" value="morning" checked><span><b data-i18n="slotM">Ertalab</b><small>08:00–10:00</small></span></label>
           <label class="slot"><input type="radio" name="deliverySlot" value="evening"><span><b data-i18n="slotE">Kechqurun</b><small>18:00–22:30</small></span></label>
         </fieldset>
@@ -285,8 +288,8 @@
   </div>
 </div>
 
-<script src="/assets/i18n.js?v=7"></script>
-<script src="/assets/checkout.js?v=1"></script>
-<script src="/assets/site.js?v=8"></script>
+<script src="/assets/i18n.js?v=8"></script>
+<script src="/assets/checkout.js?v=2"></script>
+<script src="/assets/site.js?v=9"></script>
 </body>
 </html>
