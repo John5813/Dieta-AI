@@ -8,6 +8,7 @@ import privacyRouter from "./privacy";
 import { payApi } from "./pay";
 import leadsRouter from "./leads";
 import checkoutRouter from "./checkout";
+import eventsRouter from "./events";
 import { adminApi } from "./admin";
 
 const router: IRouter = Router();
@@ -20,6 +21,7 @@ router.use(backupRouter);
 router.use(payApi);
 router.use(leadsRouter);
 router.use(checkoutRouter);
+router.use(eventsRouter);
 router.use(adminApi);
 router.use("/privacy", privacyRouter);
 

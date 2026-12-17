@@ -33,10 +33,23 @@ Oshxona va kuryerlar panelga kirmaydi — ular uchun "Yetkazish" bo'limidan CSV 
 - Mahal soni: Yangi mijoz (doimiy), «+ Buyurtma», arizadan buyurtma, «Obunani tahrirlash», mijoz kartasi. Sayt (Narxlar, buyurtma oynasi, /hisoblash) tanlovi arizaga va buyurtmaga o'tadi.
 - Oshpaz uchun alohida menyu yo'q: 5 mahallik menyudan 4 mahalliklarga 16:30 perekus, 3 mahalliklarga ikkala perekus hisoblanmaydi. Obuna kartasi, yetkazish ro'yxati, CSV/Excel va quti yorliqlarida «3 mahal / 4 mahal» aniq yoziladi.
 
+## Saytda ariza: hozircha onlayn to'lovsiz (`MEAL_PAYMENT_MODE` bo'sh yoki `off`)
+- Sukut bo'yicha saytda **onlayn to'lov yo'q**. Narxlar formasi va kalkulyator faqat **ism + telefon**ni majburiy so'raydi (tuman, manzil, izoh — ixtiyoriy) va darhol "So'rovingiz qabul qilindi — menejer qo'ng'iroq qiladi" ekranini ko'rsatadi. GPS/xarita va Payme/Click/Uzum tugmalari chiqmaydi.
+- Ariza CRM'ga (`leads`) yoziladi va Telegram'ga (`TELEGRAM_LEADS_CHAT_ID`, bo'sh bo'lsa admin chat) ketadi. Yuborish 3 marta qayta urinadi; baribir yetmasa, `notified_at` bo'sh qoladi va har 3 daqiqada qayta yuboriladi ("⏰ Kechikib yetkazildi"), 3 kungacha.
+- Server ham `POST /api/v1/checkout` ni rad etadi (403 `no_payment`), shuning uchun eski keshdagi sahifa ham "to'langan" soxta buyurtma yarata olmaydi.
+- Quyidagi demo/onlayn oqim faqat `MEAL_PAYMENT_MODE=demo` (sinov) yoki `live` (haqiqiy merchant ulangach) o'rnatilganda yoqiladi.
+
+## Reklama havolalari va sayt hisoboti (Telegram bot)
+- Botga (admin chat, `ADMIN_OWNER_TELEGRAM_IDS` yoki leadlar guruhi): `/link reels-ozish-1` → `https://kaloria.uz/?k=reels-ozish-1`. Har reklamaga alohida nom; havolani reklamaning "Website URL" maydoniga qo'ying.
+- Sayt shu kodni tashrif buyuruvchiga 30 kun eslab qoladi (oxirgi bosilgan reklama hisoblanadi) va nima qilganini `site_events` ga yozadi: `visit`, `tab_price`, `quiz_step_1`, `quiz_result`, `order_open_*` va h.k. Faqat sahifani haqiqatan ochgan brauzerlar sanaladi (Facebook/Telegram havola-tekshiruvchi robotlari emas).
+- Har ariza `leads.ad_code` bilan saqlanadi, Telegram xabarida "📣 Reklama: …" qatori chiqadi.
+- `/reklama` (bugun), `/reklama kecha | 7 | 30 | hammasi` — har reklama bo'yicha: kirdi → narxlarni ko'rdi → kalkulyator → forma → **raqam qoldirdi** (noyob telefonlar) va eng ko'p ochilgan bo'limlar. `/linklar` — barcha havolalar. Admin menyuda "📈 Sayt reklama hisoboti" va "🔗 Reklama havolalari" tugmalari.
+- Facebook'dagi "Link clicks" bizdagi "Kirdi"dan odatda 10–30% ko'p (sahifa ochilguncha chiqib ketganlar). Taqqoslash uchun asosiy raqam — "Raqam qoldirdi".
+
 ## Saytda onlayn buyurtma va to'lov (demo)
 - Sinov (3 kun) yoki obuna tanlagan mijoz forma to'ldirgach **"O'zingiz joylashuvingizni ko'rsating"** bosqichi: "📍 Mening hozirgi joylashuvimni aniqlash" (brauzer GPS) yoki "🗺 xaritadan yetkazish joyini belgilang" (uy/ishxona — Leaflet + OpenStreetMap, Toshkent chegarasi chizilgan).
 - Server nuqtani **Toshkent shahri ma'muriy chegarasi** (OpenStreetMap relation 2216724, ~50 m aniqlik) bilan tekshiradi. Ichida → Payme / Click / Uzum. Tashqarida yoki GPS rad etilsa → "menejer sizga telefon qiladi", to'lov ochilmaydi, ariza va nuqta menejerga Telegram orqali yuboriladi (xaritadan Toshkent ichidagi manzilni belgilash imkoni qoladi).
-- **Demo rejim** (`MEAL_PAYMENT_MODE` bo'sh yoki `demo`): tugma bosilsa darhol to'langan; CRM'da mijoz, faol obuna (rasion, kkal, mahal, vaqt, tuman, manzil, nuqta, "💳 Payme · demo"), Yetkazish va Oshxona ro'yxatlariga tushadi, Telegram xabari "✅ Saytda to'landi (DEMO)".
+- **Demo rejim** (faqat `MEAL_PAYMENT_MODE=demo`): tugma bosilsa darhol to'langan; CRM'da mijoz, faol obuna (rasion, kkal, mahal, vaqt, tuman, manzil, nuqta, "💳 Payme · demo"), Yetkazish va Oshxona ro'yxatlariga tushadi, Telegram xabari "✅ Saytda to'landi (DEMO)".
 - Haqiqiy to'lovga o'tish: `lib/checkout/providers.ts` da provayder `start()` ni merchant sahifasiga yo'naltiradigan qilib yozish va to'lov tasdiqlanganda webhook'da `markOrderPaid()` ni chaqirish; keyin `MEAL_PAYMENT_MODE=live`.
 - Yetkazish ro'yxati, CSV va delivery.xlsx'da "Xarita" (Google Maps havolasi); oshxona varaqasida manzil va koordinata yo'q.
 

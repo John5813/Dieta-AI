@@ -29,7 +29,7 @@
     contactH: 'Davom etamizmi?', contactHint: 'Ism va telefon faqat buyurtma berish yoki menyuni yuborish uchun kerak — natijani ko‘rish uchun shart emas.',
     sendMenu: 'Menejer qo‘ng‘iroq qilsin', sendMenuSub: 'menyu va narxlarni tushuntiradi',
     slHint: 'Raqamni bosib yozing yoki surgichni suring.', needVals: 'Yosh, bo‘y va vazningizni kiriting',
-    macroL: 'Kunlik me’yoringiz', startL: 'Birinchi yetkazish kuni', addrHint: 'Buyurtma uchun tuman va manzil kerak — faqat Toshkent shahri ichida yetkazamiz.',
+    macroL: 'Kunlik me’yoringiz', startL: 'Birinchi yetkazish kuni', addrHint: 'Buyurtma uchun tuman va manzil kerak — faqat Toshkent shahri ichida yetkazamiz.', addrHintOpt: 'Tuman va manzil ixtiyoriy — menejer qo‘ng‘iroqda aniqlashtiradi. Faqat Toshkent shahri ichida yetkazamiz.',
     okMenu: 'Menejer tez orada telefon orqali bog‘lanib, sizga mos menyu va narxlarni tushuntirib beradi.',
     district: 'Tuman', districtPick: 'Tanlang', address: 'Manzil', optional: '(ixtiyoriy)', addressPh: 'Ko‘cha, uy, mo‘ljal',
     noteL: 'Allergiya yoki izoh', notePh: 'Masalan: yong‘oqqa allergiya, domofon 45', thumbHint: 'Taomni bosing — nomi chiqadi',
@@ -38,7 +38,7 @@
     kLose: 'Ozish uchun', kGain: 'Massa olish uchun', kKeep: 'Vaznni saqlash uchun kunlik me’yor',
     paceLose: 'Kuniga {d} kkal kam — haftasiga taxminan {w} kg ozasiz.', paceGain: 'Kuniga {d} kkal ko‘p — haftasiga taxminan {w} kg qo‘shasiz.',
     eta: '{a} → {b} kg: taxminan {n} hafta (~{m} oy).', noPace: 'Me’yoringiz xavfsiz minimumda, shuning uchun vazn sekin o‘zgaradi — menejer qo‘shimcha maslahat beradi.',
-    kcalDay: 'kkal / kun', empty: 'Javoblaringiz shu yerda yig‘iladi', okH: 'So‘rovingiz qabul qilindi!', okQ: 'Menejer tez orada qo‘ng‘iroq qilib buyurtmani tasdiqlaydi va Payme, Click yoki Uzum orqali to‘lov havolasini yuboradi.', home: 'Bosh sahifaga'
+    kcalDay: 'kkal / kun', empty: 'Javoblaringiz shu yerda yig‘iladi', okH: 'So‘rovingiz qabul qilindi!', okQ: 'Menejer tez orada qo‘ng‘iroq qilib, buyurtmani tasdiqlaydi hamda to‘lov va yetkazish tafsilotlarini kelishib oladi.', home: 'Bosh sahifaga'
   };
   // Neutral placeholder: the quiz is for men and women alike.
   var NAME_PH = { uz: 'Ismingiz', ru: 'Ваше имя' };
@@ -50,7 +50,7 @@
     contactH: 'Продолжим?', contactHint: 'Имя и телефон нужны только чтобы оформить заказ или получить меню — результат виден и без них.',
     sendMenu: 'Пусть менеджер позвонит', sendMenuSub: 'расскажет о меню и ценах', subs: 'Цены на подписку (неделя – месяц) →',
     slHint: 'Нажмите на число и введите или двигайте ползунок.', needVals: 'Укажите возраст, рост и вес',
-    macroL: 'Ваша норма в день', startL: 'Первый день доставки', addrHint: 'Для заказа нужны район и адрес — доставляем только по городу Ташкенту.',
+    macroL: 'Ваша норма в день', startL: 'Первый день доставки', addrHint: 'Для заказа нужны район и адрес — доставляем только по городу Ташкенту.', addrHintOpt: 'Район и адрес — по желанию, менеджер уточнит по телефону. Доставляем только по Ташкенту.',
     okMenu: 'Менеджер скоро позвонит и расскажет о подходящем меню и ценах.',
     noteL: 'Аллергия или комментарий', notePh: 'Например: аллергия на орехи, домофон 45', thumbHint: 'Нажмите на блюдо — появится название',
     nearBig: 'Ваша норма {k} ккал, а ближайший готовый рацион — {sku} ккал (разница {d} ккал). Менеджер подгонит порции добавками (например, +Белок).',
@@ -66,7 +66,7 @@
     kLose: 'Чтобы похудеть', kGain: 'Чтобы набрать массу', kKeep: 'Дневная норма, чтобы держать вес',
     paceLose: 'На {d} ккал в день меньше — примерно {w} кг в неделю.', paceGain: 'На {d} ккал в день больше — примерно +{w} кг в неделю.',
     eta: '{a} → {b} кг: примерно {n} нед. (~{m} мес.).', noPace: 'Ваша норма на безопасном минимуме, поэтому вес будет меняться медленно — менеджер подскажет, как быть.',
-    exact: 'Ваша норма полностью совпадает с рационом.', okQ: 'Менеджер скоро позвонит, подтвердит заказ и пришлёт ссылку на оплату через Payme, Click или Uzum.', result: 'Результат', q: 'Вопрос'
+    exact: 'Ваша норма полностью совпадает с рационом.', okQ: 'Менеджер скоро позвонит, подтвердит заказ и обсудит оплату и доставку.', result: 'Результат', q: 'Вопрос'
   };
   function tr(k) { return K.lang === 'ru' ? (RUX[k] != null ? RUX[k] : K.RU[k] != null ? K.RU[k] : UZ[k]) : UZ[k]; }
 
@@ -290,7 +290,7 @@
         return '<label class="slot"><input type="radio" name="meals" value="' + n + '"' + (S.meals === n ? ' checked' : '') + '><span><b>' + D.mOpt[n] + '</b><small>' + D.mSub[n] + '</small></span></label>';
       }).join('') + '</fieldset>' +
       '<p class="m-note js-qm-note"' + (S.meals === 5 ? ' hidden' : '') + '>' + K.esc(K.mealNote(S.meals)) + '</p>' +
-      '<p class="fld-hint">' + tr('addrHint') + '</p>' +
+      '<p class="fld-hint">' + tr(K.online() ? 'addrHint' : 'addrHintOpt') + '</p>' +
       '<div class="fld"><label for="gDistrict">' + tr('district') + '</label><select id="gDistrict" class="inp" name="district"><option value="">' + tr('districtPick') + '</option>' +
         DISTRICTS.map(function (d) { return '<option value="' + d[0] + '"' + (S.district === d[0] ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('') + '</select></div>' +
       '<div class="fld"><label for="gStart">' + tr('startL') + '</label><select id="gStart" class="inp" name="startDate">' +
@@ -375,7 +375,7 @@
     var slotEl = document.querySelector('.js-contact input[name=deliverySlot]:checked');
     if (slotEl) S.slot = slotEl.value;
     if (S.name.length < 2 || S.phone.length !== 9) { S.err = D.errContact; var e = $('.js-err'); if (e) e.textContent = S.err; if (nameEl && S.name.length < 2) nameEl.focus(); else if (phoneEl) phoneEl.focus(); return; }
-    if (intent !== 'manager' && (!S.district || S.address.trim().length < 3)) {
+    if (K.online() && intent !== 'manager' && (!S.district || S.address.trim().length < 3)) {
       S.err = D.errAddr; var e2 = $('.js-err'); if (e2) e2.textContent = S.err; var f2 = S.district ? $('#gAddress') : $('#gDistrict'); if (f2) f2.focus(); return;
     }
     if (S.sending) return;
@@ -389,7 +389,7 @@
           name: S.name, phone: S.phone, lang: K.lang, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, startDate: start, deliverySlot: S.slot,
           district: S.district, address: S.address.trim().slice(0, 200), note: S.note.trim().slice(0, 500), website: hp ? hp.value : '',
           quiz: { gender: S.gender === 1 ? 'erkak' : 'ayol', goal: GOALS[S.goal], age: S.age, height: S.height, weight: S.weight, targetWeight: target(), activity: ACT[S.act], healthRisk: S.risk === 1 },
-          utm: a.utm, referrer: a.referrer, landingPath: a.landingPath
+          utm: a.utm, ad: a.ad, referrer: a.referrer, landingPath: a.landingPath
         });
     req.then(function (r) {
       S.sending = false;
@@ -402,7 +402,7 @@
         K.goal('quiz_lead');
       }
       S.done = intent;
-      if (intent === 'test_drive' && S.lead) {
+      if (intent === 'test_drive' && S.lead && K.online()) {
         var Dk = K.d(), pt = K.planTotal(ration, 'd1', S.meals);
         S.ck = K.checkout.create({
           leadId: S.lead.id, key: S.lead.key,

@@ -1,6 +1,7 @@
 import { db, paymentsTable, botUsersTable, promoCodesTable, staffTable } from "@workspace/db";
 import { createLoginToken, ownerChatIds } from "./adminAuth";
 import { siteBaseUrl } from "./siteConfig";
+import { adUrl, buildAdReport, buildLinksList, createAdLink, normalizeAdCode, parsePeriod } from "./ads";
 import { eq, and, count, sum, gt, sql } from "drizzle-orm";
 import { logger } from "./logger";
 import * as tg from "./telegram";
@@ -88,8 +89,66 @@ function adminMenuKeyboard() {
         { text: "📣 Reklama yuborish", callback_data: "menu:broadcast" },
         { text: "🎟 Promokodlar", callback_data: "menu:promo" },
       ],
+      [
+        { text: "📈 Sayt reklama hisoboti", callback_data: "menu:ads" },
+        { text: "🔗 Reklama havolalari", callback_data: "menu:links" },
+      ],
     ],
   };
+}
+
+// ─── Website ad links and report (/link, /linklar, /reklama) ─────────────────
+// Work in the owner's private chat and in the sales group (TELEGRAM_LEADS_CHAT_ID).
+
+function adsChats(): Set<string> {
+  const ids = new Set(ownerChatIds());
+  const admin = tg.getAdminChatId();
+  if (admin) ids.add(admin);
+  const leads = (process.env["TELEGRAM_LEADS_CHAT_ID"] ?? "").trim();
+  if (leads) ids.add(leads);
+  return ids;
+}
+
+const ADS_HELP =
+  `<b>📣 Sayt reklamalarini kuzatish</b>\n\n` +
+  `1. Har bir reklama uchun havola yarating:\n<code>/link reels-ozish-1</code>\n` +
+  `2. Bot bergan havolani Facebook / Instagram reklamasining «Website URL» maydoniga qo‘ying.\n` +
+  `3. Natija: <code>/reklama</code> (bugun), <code>/reklama kecha</code>, <code>/reklama 7</code>, <code>/reklama 30</code>, <code>/reklama hammasi</code>\n` +
+  `4. Barcha havolalar: <code>/linklar</code>\n\n` +
+  `Nom: lotin harflari, raqamlar, «-» va «_» (2–40 belgi).`;
+
+/** "/reklama@kaloria_bot 7" → ["/reklama", "7"] */
+function splitCommand(text: string): [string, string] {
+  const m = text.trim().match(/^(\/[a-z_]+)(?:@\w+)?(?:\s+([\s\S]*))?$/i);
+  return m ? [m[1]!.toLowerCase(), (m[2] ?? "").trim()] : ["", ""];
+}
+
+async function handleAdsCommand(chatId: string, text: string): Promise<boolean> {
+  const [cmd, arg] = splitCommand(text);
+  if (cmd === "/link") {
+    if (!arg) { await tg.sendMessage(chatId, ADS_HELP); return true; }
+    const code = normalizeAdCode(arg);
+    if (!code) { await tg.sendMessage(chatId, `❌ Nom yaroqsiz.\n\n${ADS_HELP}`); return true; }
+    const r = await createAdLink(code);
+    await tg.sendMessage(chatId,
+      `${r.created ? "✅ Yangi reklama havolasi" : "ℹ️ Bu nomli havola avvaldan bor"}: <b>${code}</b>\n\n` +
+      `<code>${adUrl(code)}</code>\n\n` +
+      `Shu havolani reklamaning «Website URL» maydoniga qo‘ying. Har bir reklamaga alohida nom bering — shunda qaysi biri raqam keltirayotgani ko‘rinadi.\n\nHisobot: /reklama`);
+    return true;
+  }
+  if (cmd === "/linklar" || cmd === "/links") {
+    await tg.sendMessage(chatId, await buildLinksList());
+    return true;
+  }
+  if (cmd === "/reklama") {
+    await tg.sendMessage(chatId, await buildAdReport(parsePeriod(arg)));
+    return true;
+  }
+  if (cmd === "/reklamayordam") {
+    await tg.sendMessage(chatId, ADS_HELP);
+    return true;
+  }
+  return false;
 }
 
 function promoListKeyboard(codes: { code: string; discount: number }[]) {
@@ -672,6 +731,18 @@ async function handleCallback(cb: any) {
     return;
   }
 
+  if (data === "menu:ads") {
+    await tg.sendMessage(adminChatId, await buildAdReport("bugun"));
+    await tg.answerCallbackQuery(cb.id);
+    return;
+  }
+
+  if (data === "menu:links") {
+    await tg.sendMessage(adminChatId, await buildLinksList());
+    await tg.answerCallbackQuery(cb.id);
+    return;
+  }
+
   if (data === "menu:back") {
     await tg.sendMessage(adminChatId, `👋 <b>Admin paneli:</b>`, { replyMarkup: adminMenuKeyboard() });
     await tg.answerCallbackQuery(cb.id);
@@ -965,6 +1036,16 @@ async function processUpdate(update: any) {
       if (text === "/login" || text.startsWith("/login@")) {
         await handleLoginCommand(msg);
         return;
+      }
+
+      if (text.startsWith("/") && adsChats().has(chatId)) {
+        try {
+          if (await handleAdsCommand(chatId, text)) return;
+        } catch (err) {
+          logger.error({ err }, "ads command failed");
+          await tg.sendMessage(chatId, "❌ Buyruqni bajarib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.");
+          return;
+        }
       }
 
       if (chatId === adminChatId) {

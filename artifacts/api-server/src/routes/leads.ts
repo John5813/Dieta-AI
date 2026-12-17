@@ -6,6 +6,7 @@ import { ACTIVITY_LEVELS, calculateNutrition, matchRationForGoal, type Goal } fr
 import { rateLimit } from "../lib/guard";
 import { logger } from "../lib/logger";
 import { notifyLead } from "../lib/leadNotify";
+import { knownAdCode } from "../lib/ads";
 import { addEvent, appendCustomerNote, SKUS, upsertCustomer } from "../lib/crm";
 import { mealsOf } from "../lib/meals";
 import { addDays, defaultStartDate, isIsoDate, isSunday } from "../lib/crm";
@@ -121,6 +122,7 @@ router.post("/v1/leads", rateLimit("lead-create", 12, 60 * 60 * 1000), async (re
   const match = result && quiz ? matchRationForGoal(quiz.goal, result.calories, result.tdee) : null;
 
   const utm = (b["utm"] && typeof b["utm"] === "object" ? b["utm"] : {}) as Record<string, unknown>;
+  const adCode = await knownAdCode(b["ad"]);
   const key = randomBytes(24).toString("base64url");
   try {
     const [row] = await db
@@ -163,6 +165,7 @@ router.post("/v1/leads", rateLimit("lead-create", 12, 60 * 60 * 1000), async (re
         utmTerm: str(utm["term"], 200),
         referrer: str(b["referrer"], 300),
         landingPath: str(b["landingPath"], 300),
+        adCode,
       })
       .returning();
     // CRM: one customer per phone; the request goes into their history.

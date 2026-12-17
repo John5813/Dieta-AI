@@ -224,6 +224,36 @@ export async function ensureSchema(): Promise<void> {
   await db.execute(sql`CREATE INDEX IF NOT EXISTS leads_customer ON leads (customer_id);`);
   await ensureCrmSchema();
   await db.execute(sql`CREATE INDEX IF NOT EXISTS leads_created ON leads (created_at);`);
+  await ensureAdSchema();
+}
+
+/** Ad links, website events, and the lead columns that tie a request to an ad and to its Telegram message. */
+async function ensureAdSchema(): Promise<void> {
+  await db.execute(sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS ad_code text;`);
+  // Leads that existed before this column count as already sent (DEFAULT fills them once);
+  // new leads start empty and are marked when the Telegram message goes through.
+  await db.execute(sql`ALTER TABLE leads ADD COLUMN IF NOT EXISTS notified_at timestamp DEFAULT now();`);
+  await db.execute(sql`ALTER TABLE leads ALTER COLUMN notified_at DROP DEFAULT;`);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS leads_ad ON leads (ad_code, created_at);`);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS ad_links (
+      id serial PRIMARY KEY,
+      code text NOT NULL UNIQUE,
+      created_at timestamp NOT NULL DEFAULT now()
+    );
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS site_events (
+      id bigserial PRIMARY KEY,
+      visitor text NOT NULL,
+      ad_code text,
+      event text NOT NULL,
+      path text,
+      created_at timestamp NOT NULL DEFAULT now()
+    );
+  `);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS site_events_created ON site_events (created_at);`);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS site_events_ad ON site_events (ad_code, created_at);`);
 }
 
 /** CRM tables (customers, staff, events, orders, delivery days, app links) + lead backfill. */

@@ -55,6 +55,8 @@ router.post("/v1/leads/:id/location", rateLimit("lead-location", 30, 60 * 60 * 1
 
 router.post("/v1/checkout", rateLimit("checkout", 20, 60 * 60 * 1000), async (req, res) => {
   const b = (req.body ?? {}) as Record<string, unknown>;
+  // No online payment yet: the request is already with the manager, who calls back.
+  if (paymentMode() === "off") { bad(res, "Onlayn to‘lov hozircha yo‘q — menejer siz bilan bog‘lanadi", "no_payment", 403); return; }
   const lead = await leadByKey(Number(b["leadId"]), b["key"]);
   if (!lead) { bad(res, "Topilmadi", "not_found", 404); return; }
   if (lead.intent !== "test_drive" && lead.intent !== "subscription") { bad(res, "Bu so‘rov uchun to‘lov yo‘q — menejer bog‘lanadi", "no_payment"); return; }

@@ -147,9 +147,10 @@
     var sel = $('#ofStart'), keep = sel.value;
     sel.innerHTML = K.startDays(7).map(function (d, i) { return '<option value="' + d + '">' + K.esc(K.dayLabel(d)) + (i === 0 ? ' — ' + K.d().nearest : '') + '</option>'; }).join('');
     if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
-    // A manager request needs only name + phone; an order also needs district, address and the first day.
-    var mgr = intent === 'manager';
-    $('.js-start-fld').hidden = mgr; $('.js-addr-opt').hidden = !mgr;
+    // Name + phone are enough to leave a request. District and address are required only when the order
+    // goes straight to online payment (K.online()); otherwise the manager confirms them on the call.
+    var mgr = intent === 'manager', pay = K.online() && !mgr;
+    $('.js-start-fld').hidden = mgr; $('.js-addr-opt').hidden = pay; $('.js-dist-opt').hidden = pay;
     var last = K.lastLead();
     if (last && !$('#ofName').value) { $('#ofName').value = last.name || ''; $('#ofPhone').value = K.phoneFmt(K.phoneDigits(last.phone)); }
     openModal($('.js-order-modal'));
@@ -163,19 +164,21 @@
     var district = f.district.value, address = f.address.value.trim().slice(0, 200), note = f.note.value.trim().slice(0, 500);
     var slot = (f.querySelector('input[name=deliverySlot]:checked') || {}).value || 'morning';
     if (name.length < 2 || digits.length !== 9) { $('.js-of-err').textContent = D.errContact; return; }
-    if (orderCtx.intent !== 'manager' && (!district || address.length < 3)) { $('.js-of-err').textContent = D.errAddr; (district ? f.address : f.district).focus(); return; }
+    var pay = K.online() && orderCtx.intent !== 'manager';
+    if (pay && (!district || address.length < 3)) { $('.js-of-err').textContent = D.errAddr; (district ? f.address : f.district).focus(); return; }
     var startDate = orderCtx.intent !== 'manager' ? f.startDate.value : undefined;
     btn.disabled = true; $('.js-of-err').textContent = '';
     var a = K.attribution(), last = K.lastLead();
     var req = last && last.phone === '+998' + digits
       ? K.post('/api/v1/leads/' + last.id + '/intent', { key: last.key, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, startDate: startDate, district: district, address: address, note: note, deliverySlot: slot })
-      : K.post('/api/v1/leads', { name: name, phone: digits, lang: K.lang, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, startDate: startDate, district: district, address: address, note: note, deliverySlot: slot, website: f.website.value, utm: a.utm, referrer: a.referrer, landingPath: a.landingPath });
+      : K.post('/api/v1/leads', { name: name, phone: digits, lang: K.lang, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, startDate: startDate, district: district, address: address, note: note, deliverySlot: slot, website: f.website.value, utm: a.utm, ad: a.ad, referrer: a.referrer, landingPath: a.landingPath });
     req.then(function (r) {
       btn.disabled = false;
       if (!r.ok) { $('.js-of-err').textContent = (r.data && r.data.error) || D.errNet; return; }
       if (r.data && r.data.key) K.saveLead({ id: r.data.id, key: r.data.key, name: name, phone: '+998' + digits });
       $('.js-of-fields').style.display = 'none';
-      if (orderCtx.intent === 'manager') { $('.js-of-ok').style.display = ''; }
+      // No online payment yet: the request is with the manager, who calls back.
+      if (!pay) { $('.js-of-ok').style.display = ''; }
       else {
         // Test box / subscription: check the delivery point, then pay online (Payme / Click / Uzum).
         var lead = r.data && r.data.key ? r.data : last, pt = K.planTotal(orderCtx.planRation, orderCtx.plan, orderCtx.meals);
@@ -252,4 +255,6 @@
   if (slotIn) slotIn.checked = true;
   var initial = tabFromHash();
   showTab(initial || 'rations', !!initial, true);
+  // Opened straight on a section (kaloria.uz/#narxlar, the calculator's price link): count that section as seen.
+  if (initial) K.goal('tab_' + initial);
 })();
