@@ -12,7 +12,7 @@
     s4p: 'Taomlarimiz sog‘lom insonlar uchun. Javobingizga qarab sizga eng xavfsiz yo‘lni taklif qilamiz.',
     near: 'Sizning me’yoringiz {k} kkal — eng yaqin tayyor rasion {sku} kkal (farqi {d} kkal). Menejer kerak bo‘lsa porsiyani moslab beradi.',
     exact: 'Me’yoringiz rasionga to‘liq mos keladi.', result: 'Natija', q: 'Savol',
-    nearBig: 'Me’yoringiz {k} kkal, maqsadingizga mos {r} rasioni esa {sku} kkal (farqi {d} kkal). Menejer porsiyani qo‘shimchalar bilan (masalan, +Oqsil) moslab beradi.',
+    nearBig: 'Me’yoringiz {k} kkal, eng yaqin tayyor rasion esa {sku} kkal (farqi {d} kkal). Menejer porsiyani qo‘shimchalar bilan (masalan, +Oqsil) moslab beradi.',
     s5k: 'Natija tayyor', s5: 'Kunlik me’yoringiz hisoblandi', gateHint: 'Oqsil, yog‘, uglevod, sizga mos menyu va narxni ko‘rish uchun ma’lumot qoldiring.', gateBtn: 'Menyu va narxni ko‘rish',
     name: 'Ismingiz', phone: 'Telefon raqamingiz', consent: 'Tugmani bosib, ma’lumotlarim qayta ishlanishiga rozilik beraman.', privacy: 'Maxfiylik siyosati',
     s6: 'Sizga mos rasion tayyor', match: 'Sizga mos rasion', from: 'Narx', payTest: '1 kunlik sinov — buyurtma', subs: 'Uzoqroq obuna narxlari (1 hafta – 1 oy) →', mgr: 'Menejer bog‘lansin',
@@ -41,7 +41,7 @@
     macroL: 'По рациону в день', startL: 'Первый день доставки', addrHint: 'Для заказа нужны район и адрес — доставляем только по городу Ташкенту.',
     okMenu: 'Менеджер скоро позвонит и расскажет о подходящем меню и ценах.',
     noteL: 'Аллергия или комментарий', notePh: 'Например: аллергия на орехи, домофон 45', thumbHint: 'Нажмите на блюдо — появится название',
-    nearBig: 'Ваша норма {k} ккал, а рацион «{r}» под вашу цель — {sku} ккал (разница {d} ккал). Менеджер подгонит порции добавками (например, +Белок).',
+    nearBig: 'Ваша норма {k} ккал, а ближайший готовый рацион — {sku} ккал (разница {d} ккал). Менеджер подгонит порции добавками (например, +Белок).',
     exact: 'Ваша норма полностью совпадает с рационом.', okQ: 'Менеджер скоро позвонит, подтвердит заказ и пришлёт ссылку на оплату через Payme, Click или Uzum.', result: 'Результат', q: 'Вопрос'
   };
   function tr(k) { return K.lang === 'ru' ? (RUX[k] != null ? RUX[k] : K.RU[k] != null ? K.RU[k] : UZ[k]) : UZ[k]; }
@@ -53,23 +53,28 @@
   var DEF = { age: 30, height: 165, weight: 70 };
   var S = { step: 0, gender: null, goal: null, age: null, height: null, weight: null, start: null, act: null, risk: null, name: '', phone: '', district: '', address: '', note: '', slot: 'morning', meals: 5, lead: null, result: null, sending: false, err: '', done: null };
 
-  // Same formula as @workspace/nutrition (and the mobile app); the server recomputes it.
+  // Same formula as @workspace/nutrition (calculateNutrition); the server recomputes it.
   function calc() {
-    var w = S.weight, h = S.height, a = S.age;
-    var bmr = S.gender === 1 ? 10 * w + 6.25 * h - 5 * a + 5 : 10 * w + 6.25 * h - 5 * a - 161;
+    var w = S.weight, h = S.height, a = S.age, male = S.gender === 1;
+    var bmr = male ? 10 * w + 6.25 * h - 5 * a + 5 : 10 * w + 6.25 * h - 5 * a - 161;
     var tdee = bmr * (S.act == null ? 1.375 : ACT[S.act]);
-    var delta = (0.5 * 7700) / 7;
+    // ±0.5 kg a week, but never more than 20 % of the day's expenditure.
+    var delta = Math.min((0.5 * 7700) / 7, tdee * 0.2);
     var c = S.goal === 0 ? tdee - delta : S.goal === 2 ? tdee + delta : tdee;
-    c = Math.max(c, w * 20); c = Math.round(c / 10) * 10;
+    // Never below the resting expenditure (BMR) nor 1200 kcal (women) / 1500 kcal (men).
+    c = Math.max(c, Math.min(Math.max(bmr, male ? 1500 : 1200), tdee)); c = Math.round(c / 10) * 10;
     var p = Math.round(w * (S.goal === 0 ? 2.0 : 1.8)), f = Math.round((c * 0.25) / 9);
     return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories: c, protein: p, fat: f, carbs: Math.max(Math.round((c - p * 4 - f * 9) / 4), 0) };
   }
-  // The goal decides the ration (lose weight → Ozish, keep → Balans, gain → Sport); calories pick its nearer
-  // option. Same rule as the server (matchRationForGoal) — someone losing weight never gets a bigger ration.
+  // One menu, six portion sizes: the SKU nearest to the visitor's own calories, from all six. The goal only
+  // sets the direction (losing weight → never more than 50 kcal over, gaining → never 50 kcal under).
+  // Same rule as the server (matchRationForGoal); the ration is the price tier the SKU belongs to.
+  var ALL = [1200, 1400, 1600, 1900, 2200, 2500];
   function match(k) {
-    if (S.goal === 0) return { ration: 'ozish', sku: k < 1300 ? 1200 : 1400 };
-    if (S.goal === 1) return { ration: 'balans', sku: k < 1750 ? 1600 : 1900 };
-    return { ration: 'sport', sku: k < 2350 ? 2200 : 2500 };
+    var pool = S.goal === 0 ? ALL.filter(function (x) { return x <= k + 50; }) : S.goal === 2 ? ALL.filter(function (x) { return x >= k - 50; }) : ALL;
+    if (!pool.length) pool = [S.goal === 2 ? 2500 : 1200];
+    var sku = pool.reduce(function (b, x) { return Math.abs(x - k) < Math.abs(b - k) ? x : b; });
+    return { ration: sku <= 1400 ? 'ozish' : sku <= 1900 ? 'balans' : 'sport', sku: sku };
   }
   function bodySet() { return S.age != null && S.height != null && S.weight != null; }
   function ready() { return S.gender != null && S.goal != null && S.step > 2 && S.act != null; }
