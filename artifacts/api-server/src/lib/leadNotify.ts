@@ -47,6 +47,12 @@ export function buildLeadMessage(l: Lead, kind: "new" | "intent"): string {
     lines.push(
       `⚖️ ${l.gender === "erkak" ? "Erkak" : "Ayol"}, ${l.age} yosh, ${l.height} sm, ${l.weight} kg · ${GOAL_LABEL[l.goal ?? ""] ?? l.goal}`,
     );
+    if (l.height && l.weight) {
+      const bmi = Math.round((l.weight / (l.height / 100) ** 2) * 10) / 10;
+      const cat = bmi < 18.5 ? "ozg‘in" : bmi < 25 ? "normal" : bmi < 30 ? "ortiqcha vazn" : "semizlik";
+      lines.push(`📏 TMI ${bmi} (${cat})${l.targetWeight ? ` · maqsad: <b>${l.targetWeight} kg</b>` : ""}`);
+    }
+    if (l.maintenance) lines.push(`⚖️ Vaznni saqlash: ${l.maintenance} kkal`);
     lines.push(`🔥 <b>${l.calories} kkal</b> · B ${l.protein} / Y ${l.fat} / U ${l.carbs} g`);
     if (l.ration && l.sku) lines.push(`🍱 Mos rasion: <b>${RATION_LABEL[l.ration as RationKey] ?? l.ration} ${l.sku}</b>`);
   }
