@@ -1,7 +1,7 @@
 import { db, paymentsTable, botUsersTable, promoCodesTable, staffTable } from "@workspace/db";
 import { createLoginToken, ownerChatIds } from "./adminAuth";
 import { siteBaseUrl } from "./siteConfig";
-import { adUrl, buildAdReport, buildLinksList, createAdLink, normalizeAdCode, parsePeriod } from "./ads";
+import { adUrl, buildAdReport, buildLinksList, createAdLink, currentMetaPixel, normalizeAdCode, parsePeriod, parsePixelId, saveMetaPixel } from "./ads";
 import { eq, and, count, sum, gt, sql } from "drizzle-orm";
 import { logger } from "./logger";
 import * as tg from "./telegram";
@@ -114,7 +114,8 @@ const ADS_HELP =
   `1. Har bir reklama uchun havola yarating:\n<code>/link reels-ozish-1</code>\n` +
   `2. Bot bergan havolani Facebook / Instagram reklamasining «Website URL» maydoniga qo‘ying.\n` +
   `3. Natija: <code>/reklama</code> (bugun), <code>/reklama kecha</code>, <code>/reklama 7</code>, <code>/reklama 30</code>, <code>/reklama hammasi</code>\n` +
-  `4. Barcha havolalar: <code>/linklar</code>\n\n` +
+  `4. Barcha havolalar: <code>/linklar</code>\n` +
+  `5. Meta Pixel: <code>/pixel 1234567890123456</code> — Facebook Ads Manager arizalarni ko‘rishi uchun\n\n` +
   `Nom: lotin harflari, raqamlar, «-» va «_» (2–40 belgi).`;
 
 /** "/reklama@kaloria_bot 7" → ["/reklama", "7"] */
@@ -142,6 +143,32 @@ async function handleAdsCommand(chatId: string, text: string): Promise<boolean> 
   }
   if (cmd === "/reklama") {
     await tg.sendMessage(chatId, await buildAdReport(parsePeriod(arg)));
+    return true;
+  }
+  if (cmd === "/pixel") {
+    const owner = ownerChatIds().has(chatId) || chatId === tg.getAdminChatId();
+    if (!arg) {
+      const id = currentMetaPixel();
+      await tg.sendMessage(chatId,
+        (id ? `✅ Meta Pixel ulangan: <code>${id}</code>\n\n` : `⚠️ Meta Pixel ulanmagan — Facebook reklama nechta ariza kelganini bilmaydi.\n\n`) +
+        `<b>Ulash:</b> business.facebook.com → Events Manager → Data sources → Pixel'ingiz → Settings → «Pixel ID» (15–16 raqam). Keyin botga:\n<code>/pixel 1234567890123456</code>\n\n` +
+        `Sayt shundan keyin har sahifada PageView, kalkulyator natijasida ViewContent, forma ochilganda InitiateCheckout va «So‘rovingiz qabul qilindi» chiqqanda <b>Lead</b> yuboradi.\n` +
+        `O‘chirish: <code>/pixel ochirish</code>`);
+      return true;
+    }
+    if (!owner) { await tg.sendMessage(chatId, "Pixel'ni faqat egasi (admin) o‘zgartira oladi."); return true; }
+    if (/^(ochirish|o'chirish|o‘chirish|off|delete)$/i.test(arg)) {
+      await saveMetaPixel("");
+      await tg.sendMessage(chatId, "🗑 Meta Pixel botdan o‘chirildi.");
+      return true;
+    }
+    const id = parsePixelId(arg);
+    if (!id) { await tg.sendMessage(chatId, "❌ Pixel ID — faqat raqamlar (odatda 15–16 ta). Masalan: <code>/pixel 1234567890123456</code>"); return true; }
+    await saveMetaPixel(id);
+    await tg.sendMessage(chatId,
+      `✅ Meta Pixel ulandi: <code>${id}</code>\n\n` +
+      `Tekshirish: Events Manager → Test events → sayt manzilini oching va formadan sinov ariza qoldiring — <b>PageView</b> va <b>Lead</b> ko‘rinishi kerak.\n` +
+      `Ads Manager'da ustunlarga «Results: Leads» va «Cost per lead» qo‘shing.`);
     return true;
   }
   if (cmd === "/reklamayordam") {

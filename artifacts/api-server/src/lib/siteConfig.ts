@@ -104,8 +104,14 @@ export function getSiteConfig(): SiteConfig {
   };
 }
 
+/** Meta Pixel id set from the Telegram bot (/pixel); wins over META_PIXEL_ID. "" = removed in the bot. */
+let metaPixelOverride: string | null = null;
+export function setMetaPixelOverride(id: string | null): void {
+  metaPixelOverride = id;
+}
+
 export function pixelIds(): { meta: string; tiktok: string; metrika: string } {
-  const meta = process.env["META_PIXEL_ID"]?.trim() ?? "";
+  const meta = metaPixelOverride ?? process.env["META_PIXEL_ID"]?.trim() ?? "";
   const tiktok = process.env["TIKTOK_PIXEL_ID"]?.trim() ?? "";
   const metrika = process.env["YANDEX_METRIKA_ID"]?.trim() ?? "";
   return {

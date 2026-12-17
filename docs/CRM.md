@@ -44,6 +44,7 @@ Oshxona va kuryerlar panelga kirmaydi — ular uchun "Yetkazish" bo'limidan CSV 
 - Sayt shu kodni tashrif buyuruvchiga 30 kun eslab qoladi (oxirgi bosilgan reklama hisoblanadi) va nima qilganini `site_events` ga yozadi: `visit`, `tab_price`, `quiz_step_1`, `quiz_result`, `order_open_*` va h.k. Faqat sahifani haqiqatan ochgan brauzerlar sanaladi (Facebook/Telegram havola-tekshiruvchi robotlari emas).
 - Har ariza `leads.ad_code` bilan saqlanadi, Telegram xabarida "📣 Reklama: …" qatori chiqadi.
 - `/reklama` (bugun), `/reklama kecha | 7 | 30 | hammasi` — har reklama bo'yicha: kirdi → narxlarni ko'rdi → kalkulyator → forma → **raqam qoldirdi** (noyob telefonlar) va eng ko'p ochilgan bo'limlar. `/linklar` — barcha havolalar. Admin menyuda "📈 Sayt reklama hisoboti" va "🔗 Reklama havolalari" tugmalari.
+- **Meta Pixel**: botga `/pixel <ID>` (Events Manager → Pixel → Settings → Pixel ID), `/pixel` — holati, `/pixel ochirish`. ID `crm_settings` da saqlanadi va `META_PIXEL_ID` dan ustun turadi; o'zgartirishni faqat egasi (admin / `ADMIN_OWNER_TELEGRAM_IDS`) qila oladi. Hodisalar: PageView, ViewContent (kalkulyator natijasi), InitiateCheckout (forma ochildi) va **Lead** — faqat "So'rovingiz qabul qilindi" chiqqanda, `eventID: lead-<id>` bilan (bir ariza ikki marta sanalmaydi).
 - Facebook'dagi "Link clicks" bizdagi "Kirdi"dan odatda 10–30% ko'p (sahifa ochilguncha chiqib ketganlar). Taqqoslash uchun asosiy raqam — "Raqam qoldirdi".
 
 ## Saytda onlayn buyurtma va to'lov (demo)
@@ -55,6 +56,7 @@ Oshxona va kuryerlar panelga kirmaydi — ular uchun "Yetkazish" bo'limidan CSV 
 
 ## Sinov va saytdagi buyurtma (UX audit)
 - Saytdagi sinov — **1 kunlik** (`d1`, oldindan to'lov). Ertasi kuni menejer 1 hafta / 1 oyga rasmiylashtirishni taklif qiladi. CRM'da eski `d3` (3 kun) mavjud buyurtmalar uchun qoladi.
+- Kalkulyator oqsili (2026-12): kg boshiga 2.0 g (ozish) / 1.8 g, lekin TMI 25 dan og'ir bo'lsa TMI 25 dagi vazn bo'yicha va kunlik kaloriyaning 30% idan oshmaydi (`proteinTarget`, `lib/nutrition`; `quiz.js` dagi nusxa bilan bir xil). "To'liq mos keladi" faqat kaloriya ham, oqsil ham yaqin bo'lsa (≤ 20 kkal, ≤ 15 g); rasion oqsili 15 g dan ko'p kam bo'lsa "+Oqsil" qo'shimchasi taklif qilinadi. Mobil ilova (`artifacts/dieta-ai/lib/nutrition.ts`) hali eski formulada.
 - Kalkulyator: rasionni **maqsad** belgilaydi (Ozish → Ozish 1200/1400, Saqlash → Balans 1600/1900, Massa → Sport 2200/2500); natijadagi oqsil/yog'/uglevod rasion kartochkasi va menyu bilan bitta jadvaldan.
 - Buyurtma formasi: birinchi yetkazish kuni (eng yaqin 7 kun, yakshanbasiz, 18:00 qoidasi), tuman va manzil buyurtma uchun majburiy, "Boshqa / viloyat" yo'q. Tanlangan kun arizada va obunada.
 

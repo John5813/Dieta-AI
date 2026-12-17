@@ -261,8 +261,9 @@
 
   // Standard ad events (Meta / TikTok) plus a Yandex Metrika goal with the same name.
   var STD = { Lead: 1, InitiateCheckout: 1, ViewContent: 1, Contact: 1 };
-  function track(ev, params) {
-    try { if (window.fbq) window.fbq(STD[ev] ? 'track' : 'trackCustom', ev, params || {}); } catch (e) {}
+  // eventId (e.g. "lead-123"): the same request sent twice is counted once by Meta.
+  function track(ev, params, eventId) {
+    try { if (window.fbq) window.fbq(STD[ev] ? 'track' : 'trackCustom', ev, params || {}, eventId ? { eventID: eventId } : undefined); } catch (e) {}
     try { if (window.ttq) window.ttq.track(ev === 'Lead' ? 'SubmitForm' : ev, params || {}); } catch (e) {}
     goal(ev, params);
   }

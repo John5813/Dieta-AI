@@ -20,6 +20,8 @@
     s4p: 'Taomlarimiz sog‘lom insonlar uchun. Javobingizga qarab sizga eng xavfsiz yo‘lni taklif qilamiz.',
     near: 'Sizning me’yoringiz {k} kkal — eng yaqin tayyor rasion {sku} kkal (farqi {d} kkal). Menejer kerak bo‘lsa porsiyani moslab beradi.',
     exact: 'Me’yoringiz rasionga to‘liq mos keladi.', result: 'Natija', q: 'Savol',
+    kcalOk: 'Kaloriya bo‘yicha rasion sizga mos keladi.',
+    protLow: 'Oqsil: sizga kuniga ~{p} g kerak, rasionda {rp} g — farqni «+Oqsil» qo‘shimchasi to‘ldiradi.',
     nearBig: 'Me’yoringiz {k} kkal, eng yaqin tayyor rasion esa {sku} kkal (farqi {d} kkal). Menejer porsiyani qo‘shimchalar bilan (masalan, +Oqsil) moslab beradi.',
     s5k: 'Natija tayyor', s5: 'Kunlik me’yoringiz hisoblandi', gateHint: 'Oqsil, yog‘, uglevod, sizga mos menyu va narxni ko‘rish uchun ma’lumot qoldiring.', gateBtn: 'Menyu va narxni ko‘rish',
     name: 'Ismingiz', phone: 'Telefon raqamingiz', consent: 'Tugmani bosib, ma’lumotlarim qayta ishlanishiga rozilik beraman.', privacy: 'Maxfiylik siyosati',
@@ -66,7 +68,8 @@
     kLose: 'Чтобы похудеть', kGain: 'Чтобы набрать массу', kKeep: 'Дневная норма, чтобы держать вес',
     paceLose: 'На {d} ккал в день меньше — примерно {w} кг в неделю.', paceGain: 'На {d} ккал в день больше — примерно +{w} кг в неделю.',
     eta: '{a} → {b} кг: примерно {n} нед. (~{m} мес.).', noPace: 'Ваша норма на безопасном минимуме, поэтому вес будет меняться медленно — менеджер подскажет, как быть.',
-    exact: 'Ваша норма полностью совпадает с рационом.', okQ: 'Менеджер скоро позвонит, подтвердит заказ и обсудит оплату и доставку.', result: 'Результат', q: 'Вопрос'
+    exact: 'Ваша норма полностью совпадает с рационом.', kcalOk: 'По калориям рацион вам подходит.',
+    protLow: 'Белок: вам нужно ~{p} г в день, в рационе {rp} г — разницу восполнит добавка «+Белок».', okQ: 'Менеджер скоро позвонит, подтвердит заказ и обсудит оплату и доставку.', result: 'Результат', q: 'Вопрос'
   };
   function tr(k) { return K.lang === 'ru' ? (RUX[k] != null ? RUX[k] : K.RU[k] != null ? K.RU[k] : UZ[k]) : UZ[k]; }
 
@@ -89,7 +92,9 @@
     var c = S.goal === 0 ? tdee - delta : S.goal === 2 ? tdee + delta : tdee;
     // Never below the resting expenditure (BMR) nor 1200 kcal (women) / 1500 kcal (men).
     c = Math.max(c, Math.min(Math.max(bmr, male ? 1500 : 1200), tdee)); c = Math.round(c / 10) * 10;
-    var p = Math.round(w * (S.goal === 0 ? 2.0 : 1.8)), f = Math.round((c * 0.25) / 9);
+    // Protein: per kg of the weight at BMI 25 when heavier, at most 30 % of the calories (= proteinTarget).
+    var refW = Math.min(w, 25 * Math.pow(h / 100, 2));
+    var p = Math.round(Math.min(refW * (S.goal === 0 ? 2.0 : 1.8), c * 0.3 / 4)), f = Math.round((c * 0.25) / 9);
     // Maintenance (TDEE to 10 kcal), the real weekly pace and the weeks to the target weight.
     var maint = Math.round(tdee / 10) * 10, wk = S.goal === 1 ? 0 : Math.round(Math.abs(c - maint) * 7 / 7700 * 100) / 100;
     var tw = target(), diff = tw == null ? 0 : Math.abs(tw - w);
@@ -205,12 +210,23 @@
           '<span class="mt">' + tr('macroL') + '</span><div class="bars" style="gap:12px">' + bars + '</div>' + risk +
           // The recommendation sits under the numbers; the contact form has the right column to itself.
           '<div class="rec"><span class="mt">' + tr('match') + '</span><div class="row"><span class="nm">' + rn + '</span><span class="m" style="font-weight:600">' + m.sku + ' ' + D.kcal + '</span></div>' +
-          '<span class="near">' + (Math.abs(r.calories - m.sku) <= 20 ? tr('exact') : (Math.abs(r.calories - m.sku) > 300 ? tr('nearBig') : tr('near')).replace('{k}', K.fmt(r.calories)).replace('{sku}', m.sku).replace('{d}', K.fmt(Math.abs(r.calories - m.sku))).replace('{r}', rn)) + '</span>' +
+          '<span class="near">' + matchNote(r, m, rn) + '</span>' +
           '<div class="thumbs">' + thumbs + '</div><span class="th-cap js-th-cap" aria-live="polite">' + tr('thumbHint') + '</span>' +
           '<div class="row" style="border-top:1px solid var(--line);padding-top:12px"><span style="font-size:14px">' + tr('from') + '</span><span><span class="d js-q-price" style="font-size:24px;font-weight:800">' + K.fmt(K.mealPrice(price, S.meals)) + '</span><span class="m" style="font-size:12px"> ' + D.sumDay + '</span></span></div>' +
           '</div></div><div style="display:flex;flex-direction:column;gap:16px;min-width:0">' + contactHtml(m) + '</div></div>';
     }
     return '';
+  }
+
+  /**
+   * How well the ration fits: calories first, then protein (the ration's protein is fixed per calorie
+   * option, so a "fits fully" message must not hide a protein gap).
+   */
+  function matchNote(r, m, rn) {
+    var dk = Math.abs(r.calories - m.sku), rp = (K.MACROS[m.sku] || {}).p, gap = rp ? r.protein - rp : 0;
+    var kcal = dk <= 20 ? (gap > 15 ? tr('kcalOk') : tr('exact'))
+      : (dk > 300 ? tr('nearBig') : tr('near')).replace('{k}', K.fmt(r.calories)).replace('{sku}', m.sku).replace('{d}', K.fmt(dk)).replace('{r}', rn);
+    return kcal + (gap > 15 ? ' ' + tr('protLow').replace('{p}', r.protein).replace('{rp}', rp) : '');
   }
 
   /** One age / height / weight / target slider: typeable number, −/+ and a range. */
@@ -361,7 +377,7 @@
     if (!seen[step]) {
       seen[step] = 1;
       K.goal('quiz_step_' + (step + 1));
-      if (step === RES) { K.goal('quiz_result'); K.track('ViewContent', { content_name: 'quiz_result', value: calc().calories }); }
+      if (step === RES) { K.goal('quiz_result'); K.track('ViewContent', { content_name: 'quiz_result' }); }
     }
   }
   K.goal('quiz_step_1');
@@ -398,7 +414,7 @@
         S.lead = { id: r.data.id, key: r.data.key };
         if (r.data.result) S.result = r.data.result;
         K.saveLead({ id: r.data.id, key: r.data.key, name: S.name, phone: '+998' + S.phone });
-        K.track('Lead', { content_name: 'quiz_' + intent, value: S.result ? S.result.calories : undefined });
+        K.track('Lead', { content_name: 'quiz_' + intent }, 'lead-' + r.data.id);
         K.goal('quiz_lead');
       }
       S.done = intent;

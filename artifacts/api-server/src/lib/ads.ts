@@ -9,10 +9,10 @@
  * Only real browsers that run the page's script are counted, so link-preview robots
  * (Facebook, Telegram) never inflate the numbers.
  */
-import { sql } from "drizzle-orm";
-import { db, adLinksTable, siteEventsTable } from "@workspace/db";
+import { eq, sql } from "drizzle-orm";
+import { db, adLinksTable, siteEventsTable, crmSettingsTable } from "@workspace/db";
 import { logger } from "./logger";
-import { siteBaseUrl } from "./siteConfig";
+import { pixelIds, setMetaPixelOverride, siteBaseUrl } from "./siteConfig";
 
 const CODE_RE = /^[a-z0-9][a-z0-9_-]{1,39}$/;
 const EVENT_RE = /^[a-z0-9_]{2,48}$/;
@@ -215,4 +215,38 @@ export async function buildLinksList(): Promise<string> {
     out.push(`<code>${esc(adUrl(l.code))}</code>`);
   }
   return out.join("\n");
+}
+
+// ─── Meta Pixel id from the bot (/pixel) ───────────────────────────────────────
+// The owner pastes the id from Events Manager into the bot; no server settings needed.
+// Stored in crm_settings and applied to every page right away.
+
+const PIXEL_KEY = "meta_pixel";
+
+export async function loadMetaPixel(): Promise<void> {
+  try {
+    const [row] = await db.select().from(crmSettingsTable).where(eq(crmSettingsTable.key, PIXEL_KEY)).limit(1);
+    const v = row?.value as { id?: unknown } | undefined;
+    if (v && typeof v.id === "string") setMetaPixelOverride(v.id);
+  } catch (err) {
+    logger.error({ err }, "meta pixel load failed");
+  }
+}
+
+/** id = "" removes the bot setting (META_PIXEL_ID, if set on the server, applies again). */
+export async function saveMetaPixel(id: string): Promise<void> {
+  const value = { id };
+  await db.insert(crmSettingsTable).values({ key: PIXEL_KEY, value })
+    .onConflictDoUpdate({ target: crmSettingsTable.key, set: { value, updatedAt: new Date() } });
+  setMetaPixelOverride(id || null);
+}
+
+/** Meta Pixel ids are 15–16 digits; accept 10–20 so an unusual one still fits. */
+export function parsePixelId(v: string): string | null {
+  const d = v.replace(/\s+/g, "");
+  return /^\d{10,20}$/.test(d) ? d : null;
+}
+
+export function currentMetaPixel(): string {
+  return pixelIds().meta;
 }

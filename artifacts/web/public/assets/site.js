@@ -190,7 +190,9 @@
           onDone: function () { K.goal('checkout_paid'); }
         }).render(ckBox);
       }
-      K.track('Lead', { content_name: orderCtx.intent, content_category: orderCtx.planRation + '_' + orderCtx.plan });
+      // Shown together with "So‘rovingiz qabul qilindi": the conversion Facebook ads optimise for.
+      var leadId = r.data && r.data.key ? r.data.id : last && last.id;
+      K.track('Lead', { content_name: orderCtx.intent, content_category: orderCtx.planRation + '_' + orderCtx.plan }, leadId ? 'lead-' + leadId : undefined);
       K.goal('order_submit_' + orderCtx.intent);
     }).catch(function () { btn.disabled = false; $('.js-of-err').textContent = D.errNet; });
   });
