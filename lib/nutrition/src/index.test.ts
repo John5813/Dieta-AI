@@ -1,7 +1,7 @@
 // Run: pnpm --filter @workspace/nutrition test   (node --experimental-strip-types --test)
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SKUS, bmiCategory, bmiOf, calculateNutrition, goalMismatch, healthyWeight, matchRationForGoal, rationOfSku, type Goal, type Gender } from "./index.ts";
+import { PROTEIN_MAX_SHARE, SKUS, bmiCategory, bmiOf, calculateNutrition, goalMismatch, healthyWeight, matchRationForGoal, proteinTarget, rationOfSku, type Goal, type Gender } from "./index.ts";
 
 const ACT = [1.2, 1.375, 1.55, 1.725];
 
@@ -83,4 +83,24 @@ test("maintenance, pace and weeks to the target weight", () => {
   const keep = calculateNutrition({ gender: "ayol", goal: "saqlash", age: 30, height: 165, weight: 60, activityLevel: 1.375 });
   assert.equal(keep.calories, keep.maintenance);
   assert.equal(keep.weeksToGoal, null);
+});
+
+test("protein: weight at BMI 25 for heavier people, at most 30 % of the calories", () => {
+  // 98 kg, 165 cm, losing weight: per kg of today's weight this was 196 g.
+  const r = calculateNutrition({ gender: "ayol", goal: "ozish", age: 35, height: 165, weight: 98, activityLevel: 1.375 });
+  assert.ok(r.protein <= 140, `${r.protein} g`);
+  assert.ok(r.protein * 4 <= r.calories * PROTEIN_MAX_SHARE + 2);
+  // A healthy weight keeps the usual 2.0 g / 1.8 g per kg unless the 30 % cap is lower.
+  assert.equal(proteinTarget(2500, 70, "ozish", 180), 140);
+  assert.equal(proteinTarget(2500, 70, "saqlash", 180), 126);
+  assert.equal(proteinTarget(1200, 60, "ozish", 165), 90); // 120 g would be 40 % of 1 200 kcal
+  for (const gender of ["erkak", "ayol"] as const)
+    for (const goal of ["ozish", "saqlash", "oshirish"] as const)
+      for (let height = 140; height <= 210; height += 10)
+        for (let weight = 40; weight <= 180; weight += 10) {
+          const n = calculateNutrition({ gender, goal, age: 30, height, weight, activityLevel: 1.375 });
+          assert.ok(n.protein * 4 <= n.calories * PROTEIN_MAX_SHARE + 2, `${gender} ${goal} ${height} ${weight}`);
+          assert.ok(n.protein <= Math.max(weight, 25 * (height / 100) ** 2) * 2 + 1);
+          assert.ok(n.carbs >= 0);
+        }
 });

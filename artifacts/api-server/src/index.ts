@@ -4,6 +4,8 @@ import { ensureSchema, pool } from "@workspace/db";
 import { seedKitchen } from "./lib/kitchen";
 import { loadMealPricing } from "./lib/meals";
 import { startBotPolling, stopBotPolling } from "./lib/bot";
+import { startLeadResend } from "./lib/leadNotify";
+import { loadMetaPixel, startAdHousekeeping } from "./lib/ads";
 
 const rawPort = process.env["PORT"]?.trim();
 const port = Number(rawPort ?? "8080");
@@ -28,7 +30,10 @@ const server = app.listen(port, "0.0.0.0", async (err) => {
     await ensureSchema();
     await seedKitchen();
     await loadMealPricing();
+    await loadMetaPixel();
     logger.info("Database schema is ready");
+    startLeadResend();
+    startAdHousekeeping();
   } catch (error) {
     logger.error({ err: error }, "Database schema initialization failed");
     process.exit(1);

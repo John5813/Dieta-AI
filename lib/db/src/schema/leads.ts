@@ -73,6 +73,10 @@ export const leadsTable = pgTable(
     utmTerm: text("utm_term"),
     referrer: text("referrer"),
     landingPath: text("landing_path"),
+    /** Ad link code (/link in the bot) the visitor came from. */
+    adCode: text("ad_code"),
+    /** When the "new lead" message reached the sales Telegram chat (null = not yet, retried in the background). */
+    notifiedAt: timestamp("notified_at"),
 
     /** new → contacted → converted (order created) / lost — set by managers in /admin. */
     status: text("status").notNull().default("new"),

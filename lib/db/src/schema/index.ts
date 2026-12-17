@@ -6,3 +6,4 @@ export * from "./backups";
 export * from "./webOrders";
 export * from "./leads";
 export * from "./crm";
+export * from "./ads";

@@ -1,4 +1,5 @@
-import type { Customer, Lead, Order } from "@workspace/db";
+import { and, asc, gt, isNull, lt, eq } from "drizzle-orm";
+import { db, leadsTable, type Customer, type Lead, type Order } from "@workspace/db";
 import { mealPrice, mealsText } from "./meals";
 import { logger } from "./logger";
 import * as tg from "./telegram";
@@ -13,7 +14,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 const INTENT_LABEL: Record<string, string> = {
   quiz: "🧮 Kalkulyatordan o‘tdi",
-  test_drive: "🔥 3 kunlik SINOVNI tanladi",
+  test_drive: "🔥 1 kunlik SINOVNI tanladi",
   subscription: "📦 OBUNA tanladi",
   manager: "☎️ Menejer bog‘lansin",
 };
@@ -71,24 +72,75 @@ export function buildLeadMessage(l: Lead, kind: "new" | "intent"): string {
     lines.push(line);
   }
   if (l.note) lines.push(`📝 Izoh / allergiya: ${esc(l.note)}`);
-  const utm = [l.utmSource, l.utmMedium, l.utmCampaign, l.utmContent].filter(Boolean).map((s) => esc(String(s)));
+  if (l.adCode) lines.push(`📣 Reklama: <b>${esc(l.adCode)}</b>`);
+  // UTM tags the ad link itself adds (source "reklama") would only repeat the line above.
+  const utm = l.utmSource === "reklama" ? [] : [l.utmSource, l.utmMedium, l.utmCampaign, l.utmContent].filter(Boolean).map((s) => esc(String(s)));
   if (utm.length) lines.push(`📣 UTM: ${utm.join(" / ")}`);
-  else if (l.referrer) lines.push(`↩️ Manba: ${esc(l.referrer)}`);
+  else if (!l.adCode && l.referrer) lines.push(`↩️ Manba: ${esc(l.referrer)}`);
   if (l.customerId) lines.push(`\n👉 <a href="${siteBaseUrl()}/admin#c/${l.customerId}">CRM'da ochish</a>`);
   return lines.join("\n");
 }
 
+const configured = () => !!chatId() && !!process.env["TELEGRAM_BOT_TOKEN"]?.trim();
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Up to 3 tries (Telegram hiccups, 429s); false when every try failed. */
+async function sendWithRetry(text: string, ctx: Record<string, unknown>): Promise<boolean> {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      await tg.sendMessage(chatId(), text);
+      return true;
+    } catch (err) {
+      logger.warn({ err, attempt, ...ctx }, "lead Telegram notification failed");
+      if (attempt < 3) await sleep(attempt * 2000);
+    }
+  }
+  return false;
+}
+
 export async function notifyLead(l: Lead, kind: "new" | "intent"): Promise<void> {
-  const chat = chatId();
-  if (!chat || !process.env["TELEGRAM_BOT_TOKEN"]?.trim()) {
-    logger.info({ leadId: l.id }, "lead saved (Telegram not configured, no notification)");
+  if (!configured()) {
+    logger.warn({ leadId: l.id }, "lead saved, but Telegram is not configured (TELEGRAM_BOT_TOKEN + TELEGRAM_LEADS_CHAT_ID / TELEGRAM_ADMIN_CHAT_ID)");
     return;
   }
-  try {
-    await tg.sendMessage(chat, buildLeadMessage(l, kind));
-  } catch (err) {
-    logger.warn({ err, leadId: l.id }, "lead Telegram notification failed");
+  const ok = await sendWithRetry(buildLeadMessage(l, kind), { leadId: l.id, kind });
+  // A new lead whose message did not go through stays unmarked and is resent by resendUnnotifiedLeads().
+  if (ok && kind === "new") {
+    try { await db.update(leadsTable).set({ notifiedAt: new Date() }).where(eq(leadsTable.id, l.id)); }
+    catch (err) { logger.error({ err, leadId: l.id }, "could not mark lead as notified"); }
   }
+}
+
+/**
+ * Safety net: leads saved in the last 3 days whose Telegram message never arrived
+ * (Telegram down, a restart in the middle of sending) are sent again, oldest first.
+ */
+export async function resendUnnotifiedLeads(): Promise<number> {
+  if (!configured()) return 0;
+  const now = Date.now();
+  const rows = await db.select().from(leadsTable)
+    .where(and(isNull(leadsTable.notifiedAt), lt(leadsTable.createdAt, new Date(now - 2 * 60_000)), gt(leadsTable.createdAt, new Date(now - 3 * 864e5))))
+    .orderBy(asc(leadsTable.id)).limit(20);
+  let sent = 0;
+  for (const l of rows) {
+    if (!l.name || l.source !== "web") { await db.update(leadsTable).set({ notifiedAt: new Date() }).where(eq(leadsTable.id, l.id)); continue; }
+    const ok = await sendWithRetry(`⏰ <i>Kechikib yetkazildi</i>\n${buildLeadMessage(l, "new")}`, { leadId: l.id, resend: true });
+    if (!ok) break; // Telegram still down — try again on the next round
+    await db.update(leadsTable).set({ notifiedAt: new Date() }).where(eq(leadsTable.id, l.id));
+    sent++;
+  }
+  return sent;
+}
+
+let resendTimer: NodeJS.Timeout | null = null;
+export function startLeadResend(): void {
+  if (resendTimer) return;
+  resendTimer = setInterval(() => {
+    resendUnnotifiedLeads()
+      .then((n) => { if (n) logger.info({ n }, "resent delayed lead notifications"); })
+      .catch((err) => logger.error({ err }, "lead resend failed"));
+  }, 3 * 60_000);
+  resendTimer.unref();
 }
 
 async function send(text: string, ctx: Record<string, unknown>): Promise<void> {

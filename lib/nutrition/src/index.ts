@@ -5,6 +5,11 @@
  * multiplier, ±0.5 kg/week by default, rounding to 10 kcal, protein 2.0/1.8 g
  * per kg, fat 25 %, carbs the rest).
  *
+ * Protein (2026-12, website and API only): counted on the weight at BMI 25 when the
+ * customer is heavier (extra kilos are mostly fat, not muscle) and never more than
+ * 30 % of the calories. Per kg of today's weight a 98 kg customer got 196 g — half of
+ * a 1 600 kcal day — next to a ration with 110 g.
+ *
  * Safety rules (2026-12): the floor is the BMR, never under 1200 kcal for women /
  * 1500 for men (weight × 20 gave 1100 kcal to a 55 kg woman — below what her
  * body burns at rest); the app uses the same floor. The website and the API
@@ -82,14 +87,27 @@ export function goalMismatch(goal: Goal | null | undefined, bmi: number): GoalMi
 /** The activity choices the app and the website offer. */
 export const ACTIVITY_LEVELS = [1.2, 1.375, 1.55, 1.725] as const;
 
+/** Protein never takes more than this share of the day's calories. */
+export const PROTEIN_MAX_SHARE = 0.3;
+
+/**
+ * Grams of protein a day: 2.0 g (losing weight) / 1.8 g per kg of the reference weight —
+ * today's weight, or the weight at BMI 25 when heavier — capped at 30 % of the calories.
+ */
+export function proteinTarget(calories: number, weight: number, goal: Goal | undefined, height?: number): number {
+  const perKg = goal === "ozish" ? 2.0 : 1.8;
+  const ref = height && height > 0 ? Math.min(weight, 25 * (height / 100) ** 2) : weight;
+  return Math.round(Math.min(ref * perKg, (calories * PROTEIN_MAX_SHARE) / 4));
+}
+
 /** Splits a daily calorie target into grams of protein, carbs and fat. */
 export function macrosForCalories(
   calories: number,
   weight: number,
   goal: Goal | undefined,
+  height?: number,
 ): { protein: number; carbs: number; fat: number } {
-  const proteinPerKg = goal === "ozish" ? 2.0 : 1.8;
-  const protein = Math.round(weight * proteinPerKg);
+  const protein = proteinTarget(calories, weight, goal, height);
   const fat = Math.round((calories * 0.25) / 9);
   const carbs = Math.max(Math.round((calories - protein * 4 - fat * 9) / 4), 0);
   return { protein, carbs, fat };
@@ -119,7 +137,7 @@ export function calculateNutrition(input: NutritionInput): NutritionResult {
   calories = Math.max(calories, minCal);
   calories = Math.round(calories / 10) * 10;
 
-  const { protein, carbs, fat } = macrosForCalories(calories, weight, goal);
+  const { protein, carbs, fat } = macrosForCalories(calories, weight, goal, height);
   const maintenance = Math.round(tdee / 10) * 10;
   const weeklyKg = goal === "saqlash" ? 0 : Math.round((Math.abs(calories - maintenance) * 7 / 7700) * 100) / 100;
   const diff = input.targetWeight != null ? Math.abs(input.targetWeight - weight) : 0;

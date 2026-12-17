@@ -27,7 +27,7 @@
     k4: '04 — Цены', priceH: 'Выберите срок — цена посчитается сразу', rLabel: 'Рацион', dLabel: 'Срок',
     sundayNote: 'В воскресенье доставки нет, поэтому 1 неделя = 6 дней доставки. Пропущенные (на паузе) дни переносятся в конец подписки.',
     rcTitle: 'Расчёт', rcRation: 'Рацион', rcTerm: 'Срок', rcDays: 'Дней доставки', rcPrice: 'Цена за день', rcDisc: 'Скидка', rcTotal: 'Итого',
-    order: 'Оставить заказ', orderHow: 'После заказа вы подтверждаете точку доставки и оплачиваете онлайн через Payme · Click · Uzum. Есть вопросы — «Связаться с менеджером».', mgr: 'Связаться с менеджером', testNote: 'Пробный день оплачивается заранее. На следующий день менеджер позвонит и предложит оформить неделю или месяц.', kLabel: 'Калорийность', mLabel: 'Приёмов пищи в день',
+    order: 'Оставить заказ', orderHow: 'Оставьте имя и номер — менеджер позвонит и подтвердит рацион, адрес и дату начала. Есть вопросы — «Связаться с менеджером».', mgr: 'Связаться с менеджером', testNote: 'Пробный день оплачивается заранее. На следующий день менеджер позвонит и предложит оформить неделю или месяц.', kLabel: 'Калорийность', mLabel: 'Приёмов пищи в день',
     rcThanks: '*** Спасибо! Приятного аппетита ***',
     k5: '05 — Пауза', freezeH: 'Планы изменились? Пропустите день (пауза).',
     r1: 'Пауза бесплатна и без условий — сколько угодно дней.',
@@ -53,7 +53,7 @@
     name: 'Ваше имя', phone: 'Номер телефона', consent: 'Нажимая кнопку, я соглашаюсь на обработку моих данных.', send: 'Оставить заказ',
     district: 'Район', districtPick: 'Выберите', onlyTashkent: 'Доставляем только по городу Ташкенту.', startL: 'Первый день доставки', districtOther: 'Другой / область', address: 'Адрес', optional: '(необязательно)', addressPh: 'Улица, дом, ориентир',
     otherNote: 'Пока доставляем только по Ташкенту. Если вы в области — менеджер уточнит возможность.', noteL: 'Аллергия или комментарий', notePh: 'Например: аллергия на орехи, домофон 45',
-    okH: 'Заявка принята!', okP: 'Что будет дальше:', ok1: 'Менеджер позвонит и подтвердит рацион, адрес и дату начала.', ok2: 'Пришлёт ссылку на оплату через Payme, Click или Uzum.', ok3: 'После оплаты первый бокс привезём в согласованный день в выбранное время.', close: 'Закрыть',
+    okH: 'Заявка принята!', okP: 'Что будет дальше:', ok1: 'Менеджер позвонит и подтвердит рацион, адрес и дату начала.', ok2: 'Оплату и детали доставки обсудите по телефону.', ok3: 'После оплаты первый бокс привезём в согласованный день в выбранное время.', close: 'Закрыть',
     shDate: 'Замораживаемый день', terms: 'Условия заморозки', shAdded: 'Добавится к подписке', plus1: '+1 день', shBurn: 'Использовать до', shAgree: 'Я ознакомлен(а) с условиями', shOk: 'Заморозить',
     // quiz page
     back: 'Назад', next: 'Далее', yourLabel: 'ВАША ЭТИКЕТКА', labelDef: 'Этикетка калорий', labelSub: 'Заполняется по мере ответов', daily: 'Норма в день',
@@ -205,35 +205,72 @@
   }
   function setLang(l) { lang = l; store('k_lang', l); applyLang(); }
 
-  // ── UTM / attribution (first touch, kept 30 days) ──
+  // ── UTM / attribution (kept 30 days; a new ad link or new UTM tags replace the old ones) ──
+  // ?k=<code> is an ad link made in the Telegram bot (/link <code>): it marks the visitor for the ad report.
+  function adCodeOf(v) {
+    var s = String(v || '').trim().toLowerCase().replace(/[\s.]+/g, '-').replace(/[^a-z0-9_-]/g, '').replace(/-+/g, '-').replace(/^[-_]+|[-_]+$/g, '');
+    return /^[a-z0-9][a-z0-9_-]{1,39}$/.test(s) ? s : '';
+  }
   (function () {
     var p = new URLSearchParams(location.search);
-    var utm = {};
+    var utm = {}, ad = adCodeOf(p.get('k'));
     ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { var v = p.get('utm_' + k); if (v) utm[k] = v.slice(0, 200); });
     if (!utm.source && p.get('fbclid')) utm.source = 'facebook';
     if (!utm.source && p.get('ttclid')) utm.source = 'tiktok';
+    if (ad) { if (!utm.source || utm.source === 'facebook') utm.source = 'reklama'; if (!utm.campaign) utm.campaign = ad; }
     var prev = null;
     try { prev = JSON.parse(store('k_attr') || 'null'); } catch (e) { prev = null; }
-    var fresh = prev && prev.t > Date.now() - 30 * 864e5;
-    if (Object.keys(utm).length || !fresh) {
-      store('k_attr', JSON.stringify({ utm: Object.keys(utm).length ? utm : (fresh ? prev.utm : {}), referrer: document.referrer ? document.referrer.slice(0, 300) : (fresh ? prev.referrer : ''), landingPath: (location.pathname + location.search).slice(0, 300), t: Date.now() }));
+    var fresh = prev && prev.t > Date.now() - 30 * 864e5, tagged = Object.keys(utm).length > 0;
+    if (tagged || !fresh) {
+      store('k_attr', JSON.stringify({
+        utm: tagged ? utm : (fresh ? prev.utm : {}),
+        // Other UTM tags without ?k= are a different campaign, so the old ad no longer gets the credit.
+        ad: ad || (!tagged && fresh ? prev.ad || '' : ''),
+        referrer: document.referrer ? document.referrer.slice(0, 300) : (fresh ? prev.referrer : ''), landingPath: (location.pathname + location.search).slice(0, 300), t: Date.now()
+      }));
     }
   })();
   function attribution() {
-    try { var a = JSON.parse(store('k_attr') || 'null'); if (a) return { utm: a.utm || {}, referrer: a.referrer || '', landingPath: a.landingPath || '' }; } catch (e) {}
-    return { utm: {}, referrer: '', landingPath: location.pathname };
+    try { var a = JSON.parse(store('k_attr') || 'null'); if (a) return { utm: a.utm || {}, ad: a.ad || '', referrer: a.referrer || '', landingPath: a.landingPath || '' }; } catch (e) {}
+    return { utm: {}, ad: '', referrer: '', landingPath: location.pathname };
   }
+
+  // ── Own visit counter (for the /reklama report in the Telegram bot) ──
+  // An anonymous random id per browser, so one person is counted once; each event once per page view.
+  function visitorId() {
+    var v = store('k_vid');
+    if (v && /^[a-z0-9]{8,40}$/.test(v)) return v;
+    var a = new Uint8Array(12);
+    try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); }
+    v = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    store('k_vid', v);
+    return v;
+  }
+  var evSeen = {};
+  function ev(name) {
+    name = String(name || '').toLowerCase();
+    if (!/^[a-z0-9_]{2,48}$/.test(name) || evSeen[name]) return;
+    evSeen[name] = 1;
+    try {
+      var body = JSON.stringify({ v: visitorId(), k: attribution().ad, e: name, p: location.pathname });
+      if (navigator.sendBeacon && navigator.sendBeacon('/api/v1/ev', new Blob([body], { type: 'application/json' }))) return;
+      fetch('/api/v1/ev', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  ev('visit');
 
   // Standard ad events (Meta / TikTok) plus a Yandex Metrika goal with the same name.
   var STD = { Lead: 1, InitiateCheckout: 1, ViewContent: 1, Contact: 1 };
-  function track(ev, params) {
-    try { if (window.fbq) window.fbq(STD[ev] ? 'track' : 'trackCustom', ev, params || {}); } catch (e) {}
+  // eventId (e.g. "lead-123"): the same request sent twice is counted once by Meta.
+  function track(ev, params, eventId) {
+    try { if (window.fbq) window.fbq(STD[ev] ? 'track' : 'trackCustom', ev, params || {}, eventId ? { eventID: eventId } : undefined); } catch (e) {}
     try { if (window.ttq) window.ttq.track(ev === 'Lead' ? 'SubmitForm' : ev, params || {}); } catch (e) {}
     goal(ev, params);
   }
   // Metrika-only goal (quiz steps etc. — too noisy for ad pixels).
   function goal(name, params) {
     try { if (window.ym && window.KALORIA_YM) window.ym(window.KALORIA_YM, 'reachGoal', name, params || {}); } catch (e) {}
+    ev(name);
   }
 
   function post(url, body) {
@@ -259,6 +296,9 @@
   }
 
   // Keep the last lead (id + key) so a later plan choice updates the same CRM row.
+  // Online payment on the website only when the server has a live (or test-demo) provider; otherwise
+  // every form just leaves the request and the manager calls back.
+  function online() { var p = CFG.payments; return !!(p && (p.mode === 'live' || p.mode === 'demo') && p.providers && p.providers.length); }
   function saveLead(l) { store('k_lead', JSON.stringify({ id: l.id, key: l.key, name: l.name, phone: l.phone, t: Date.now() })); }
   function lastLead() { try { var l = JSON.parse(store('k_lead') || 'null'); return l && l.t > Date.now() - 14 * 864e5 ? l : null; } catch (e) { return null; } }
 
@@ -311,6 +351,6 @@
     onLang: function (fn) { listeners.push(fn); }, applyLang: applyLang, setLang: setLang,
     attribution: attribution, track: track, goal: goal, post: post, fmt: fmt, esc: esc, fdate: fdate, planTotal: planTotal, mealPrice: mealPrice, mealNote: mealNote,
     KC: KC, MACROS: MACROS, startDays: startDays, dayLabel: dayLabel,
-    phoneDigits: phoneDigits, phoneFmt: phoneFmt, saveLead: saveLead, lastLead: lastLead, initLinks: initLinks
+    phoneDigits: phoneDigits, phoneFmt: phoneFmt, saveLead: saveLead, lastLead: lastLead, initLinks: initLinks, online: online
   };
 })();
