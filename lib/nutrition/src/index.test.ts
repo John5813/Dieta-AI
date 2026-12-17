@@ -1,7 +1,7 @@
 // Run: pnpm --filter @workspace/nutrition test   (node --experimental-strip-types --test)
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SKUS, calculateNutrition, matchRationForGoal, rationOfSku, type Goal, type Gender } from "./index.ts";
+import { SKUS, bmiCategory, bmiOf, calculateNutrition, goalMismatch, healthyWeight, matchRationForGoal, rationOfSku, type Goal, type Gender } from "./index.ts";
 
 const ACT = [1.2, 1.375, 1.55, 1.725];
 
@@ -57,4 +57,30 @@ test("SKU follows the goal's direction", () => {
 
 test("each SKU belongs to one ration", () => {
   assert.deepEqual(SKUS.map(rationOfSku), ["ozish", "ozish", "balans", "balans", "sport", "sport", "sport"]);
+});
+
+test("BMI on the WHO scale", () => {
+  assert.equal(bmiOf(93, 180), 28.7);
+  assert.deepEqual([17, 18.5, 24.9, 25, 29.9, 30].map(bmiCategory), ["ozgin", "normal", "normal", "ortiqcha", "ortiqcha", "semizlik"]);
+  assert.deepEqual(healthyWeight(180), { min: 60, max: 80 });
+});
+
+test("goal that does not fit the body", () => {
+  assert.equal(goalMismatch("oshirish", 28.7), "gain_overweight");
+  assert.equal(goalMismatch("oshirish", 30.9), "gain_obese");
+  assert.equal(goalMismatch("ozish", 18.4), "lose_underweight");
+  assert.equal(goalMismatch("ozish", 28.7), null);
+  assert.equal(goalMismatch("saqlash", 35), null);
+});
+
+test("maintenance, pace and weeks to the target weight", () => {
+  const r = calculateNutrition({ gender: "erkak", goal: "ozish", age: 30, height: 180, weight: 93, activityLevel: 1.55, targetWeight: 80 });
+  assert.equal(r.maintenance, 2960);
+  assert.equal(r.calories, 2410);
+  assert.equal(r.weeklyKg, 0.5);
+  assert.equal(r.weeksToGoal, 26);
+  assert.equal(r.bmiCategory, "ortiqcha");
+  const keep = calculateNutrition({ gender: "ayol", goal: "saqlash", age: 30, height: 165, weight: 60, activityLevel: 1.375 });
+  assert.equal(keep.calories, keep.maintenance);
+  assert.equal(keep.weeksToGoal, null);
 });

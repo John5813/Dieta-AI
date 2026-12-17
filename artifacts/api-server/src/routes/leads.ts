@@ -96,6 +96,7 @@ router.post("/v1/leads", rateLimit("lead-create", 12, 60 * 60 * 1000), async (re
   const q = (b["quiz"] && typeof b["quiz"] === "object" ? b["quiz"] : null) as Record<string, unknown> | null;
   let quiz: {
     gender: "erkak" | "ayol"; goal: Goal; age: number; height: number; weight: number; activity: number; healthRisk: boolean;
+    targetWeight: number | null;
   } | null = null;
   if (q) {
     const gender = q["gender"] === "erkak" || q["gender"] === "ayol" ? q["gender"] : null;
@@ -109,10 +110,13 @@ router.post("/v1/leads", rateLimit("lead-create", 12, 60 * 60 * 1000), async (re
       return;
     }
     const act = ACTIVITY_LEVELS.reduce((best, a) => (Math.abs(a - activity) < Math.abs(best - activity) ? a : best), 1.375 as number);
-    quiz = { gender, goal, age: Math.round(age), height: Math.round(height), weight, activity: act, healthRisk: q["healthRisk"] === true };
+    // Target weight: only on the side the goal points to (below today's weight when losing, above when gaining).
+    const tw = num(q["targetWeight"], 30, 250);
+    const targetWeight = tw == null || goal === "saqlash" ? null : goal === "ozish" ? (tw < weight ? tw : null) : tw > weight ? tw : null;
+    quiz = { gender, goal, age: Math.round(age), height: Math.round(height), weight, activity: act, healthRisk: q["healthRisk"] === true, targetWeight };
   }
   const result = quiz
-    ? calculateNutrition({ gender: quiz.gender, goal: quiz.goal, age: quiz.age, height: quiz.height, weight: quiz.weight, activityLevel: quiz.activity })
+    ? calculateNutrition({ gender: quiz.gender, goal: quiz.goal, age: quiz.age, height: quiz.height, weight: quiz.weight, activityLevel: quiz.activity, targetWeight: quiz.targetWeight ?? undefined })
     : null;
   const match = result && quiz ? matchRationForGoal(quiz.goal, result.calories, result.tdee) : null;
 
@@ -132,9 +136,11 @@ router.post("/v1/leads", rateLimit("lead-create", 12, 60 * 60 * 1000), async (re
         age: quiz?.age ?? null,
         height: quiz?.height ?? null,
         weight: quiz?.weight ?? null,
+        targetWeight: quiz?.targetWeight ?? null,
         activity: quiz?.activity ?? null,
         healthRisk: quiz ? quiz.healthRisk : null,
         calories: result?.calories ?? null,
+        maintenance: result?.maintenance ?? null,
         protein: result?.protein ?? null,
         fat: result?.fat ?? null,
         carbs: result?.carbs ?? null,

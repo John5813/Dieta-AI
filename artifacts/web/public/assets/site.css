@@ -263,7 +263,7 @@ body.noscroll{overflow:hidden}
 /* ───────── quiz page ───────── */
 .qz{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .qz-hdr{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(250,251,248,.95);position:sticky;top:0;z-index:5}
-.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1;max-width:260px}
+.prog{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;flex:1;max-width:260px}
 .prog i{height:5px;border-radius:3px;background:var(--line);display:block;transition:background-color .3s}
 .prog i.on{background:var(--green2)}
 .qz-body{flex:1;display:grid;min-height:0}
@@ -318,6 +318,34 @@ body.noscroll{overflow:hidden}
 .thumbs img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .risk{display:flex;gap:12px;background:var(--hot-soft);border-radius:16px;padding:14px;font-size:14px;line-height:1.5;color:#5B2A17}
 .risk svg{flex:none}
+/* quiz step 4: BMI on the WHO scale, goal check, target weight */
+.bmi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.bmi-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bmi-v{display:flex;align-items:baseline;gap:10px}
+.bmi-v b{font:700 34px/1 var(--f-d);letter-spacing:-.02em;color:var(--ink)}
+.bmi-cat{font:600 13px var(--f-b);padding:3px 10px;border-radius:999px}
+.bmi-cat.c0{background:#E3EEFB;color:#1F4E86}.bmi-cat.c1{background:var(--green-soft);color:var(--green-ink)}
+.bmi-cat.c2{background:var(--ph);color:var(--ph-ink)}.bmi-cat.c3{background:var(--hot-soft);color:var(--burn)}
+.bmi-bar{position:relative;display:flex;height:10px;border-radius:999px;overflow:visible;margin:6px 0 2px}
+.bmi-bar i{display:block;height:100%}
+.bmi-bar i:first-child{border-radius:999px 0 0 999px}.bmi-bar i:nth-child(4){border-radius:0 999px 999px 0}
+.bmi-bar .c0{background:#9CC2EE}.bmi-bar .c1{background:#6DBB86}.bmi-bar .c2{background:#F3C64F}.bmi-bar .c3{background:#F28A68}
+.bmi-pin{position:absolute;top:-5px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.bmi-leg{display:grid;grid-template-columns:14fr 26fr 20fr 40fr;gap:4px;font-size:11px;line-height:1.3;color:var(--muted)}
+.bmi-leg span{display:flex;flex-direction:column}.bmi-leg small{color:var(--muted2);font-size:10px}
+.bmi-hw{margin:0;font-size:14px;color:var(--muted)}.bmi-hw b{color:var(--ink)}
+.goal-warn>div{display:flex;flex-direction:column;gap:10px}
+.gw-btns{display:flex;flex-wrap:wrap;gap:8px}
+.gw-btns .btn{background:#fff}
+.tgt-d{margin:-4px 0 0;font:600 14px var(--f-b);color:var(--green-ink)}
+/* quiz result: maintenance vs goal calories */
+.kpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kp{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.kp b{font:700 34px/1.05 var(--f-d);letter-spacing:-.02em;color:var(--ink)}
+.kp.hot{border-color:#FFC9B4;background:var(--hot-soft)}.kp.hot b{color:var(--hot)}
+.kp .m{font-size:12px;color:var(--muted)}
+.kp-sub{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:4px}
+@media (max-width:420px){.kpair{grid-template-columns:1fr}}
 .js-contact .btn{white-space:normal;height:auto;min-height:52px;padding:10px 20px;text-align:left;line-height:1.25}
 .js-contact .btn .m{flex:none;white-space:nowrap}
 .js-contact .btn .bl{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}

@@ -29,6 +29,8 @@ export interface NutritionInput {
   activityLevel?: number;
   /** kg per week, defaults to 0.5 like the app. */
   speedKgPerWeek?: number;
+  /** kg the customer wants to reach; only for the time-to-goal estimate. */
+  targetWeight?: number;
 }
 
 export interface NutritionResult {
@@ -40,6 +42,41 @@ export interface NutritionResult {
   carbs: number;
   minCalories: number;
   isCaloriesClamped: boolean;
+  /** kcal a day that keeps today's weight (TDEE, rounded to 10). */
+  maintenance: number;
+  /** Real pace at `calories`: kg a week (0 when keeping weight). */
+  weeklyKg: number;
+  /** Weeks to reach `targetWeight` at that pace; null without a target or a pace. */
+  weeksToGoal: number | null;
+  bmi: number;
+  bmiCategory: BmiCategory;
+}
+
+/** Body-mass index (WHO): weight / height², one decimal. */
+export type BmiCategory = "ozgin" | "normal" | "ortiqcha" | "semizlik";
+export const BMI_LIMITS = { underweight: 18.5, overweight: 25, obese: 30 } as const;
+export function bmiOf(weight: number, height: number): number {
+  return Math.round((weight / (height / 100) ** 2) * 10) / 10;
+}
+export function bmiCategory(bmi: number): BmiCategory {
+  return bmi < BMI_LIMITS.underweight ? "ozgin" : bmi < BMI_LIMITS.overweight ? "normal" : bmi < BMI_LIMITS.obese ? "ortiqcha" : "semizlik";
+}
+/** Healthy weight for a height: BMI 18.5–24.9, whole kg inside the range. */
+export function healthyWeight(height: number): { min: number; max: number } {
+  const m2 = (height / 100) ** 2;
+  return { min: Math.ceil(18.5 * m2), max: Math.floor(24.9 * m2) };
+}
+/**
+ * A goal that does not fit the body: gaining weight while overweight (BMI 25–30: a warning, an
+ * athlete may still build muscle) or obese (BMI ≥ 30), or losing it while underweight
+ * (BMI < 18.5). The website does not offer the last two.
+ */
+export type GoalMismatch = "gain_overweight" | "gain_obese" | "lose_underweight";
+export function goalMismatch(goal: Goal | null | undefined, bmi: number): GoalMismatch | null {
+  if (goal === "oshirish" && bmi >= BMI_LIMITS.obese) return "gain_obese";
+  if (goal === "oshirish" && bmi >= BMI_LIMITS.overweight) return "gain_overweight";
+  if (goal === "ozish" && bmi < BMI_LIMITS.underweight) return "lose_underweight";
+  return null;
 }
 
 /** The activity choices the app and the website offer. */
@@ -83,6 +120,10 @@ export function calculateNutrition(input: NutritionInput): NutritionResult {
   calories = Math.round(calories / 10) * 10;
 
   const { protein, carbs, fat } = macrosForCalories(calories, weight, goal);
+  const maintenance = Math.round(tdee / 10) * 10;
+  const weeklyKg = goal === "saqlash" ? 0 : Math.round((Math.abs(calories - maintenance) * 7 / 7700) * 100) / 100;
+  const diff = input.targetWeight != null ? Math.abs(input.targetWeight - weight) : 0;
+  const bmi = bmiOf(weight, height);
   return {
     bmr: Math.round(bmr),
     tdee: Math.round(tdee),
@@ -92,6 +133,11 @@ export function calculateNutrition(input: NutritionInput): NutritionResult {
     carbs,
     minCalories: Math.round(minCal),
     isCaloriesClamped: rawCalories < minCal,
+    maintenance,
+    weeklyKg,
+    weeksToGoal: diff > 0 && weeklyKg >= 0.05 ? Math.ceil(diff / weeklyKg) : null,
+    bmi,
+    bmiCategory: bmiCategory(bmi),
   };
 }
 

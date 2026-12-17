@@ -6,9 +6,17 @@
 
   // Uzbek texts for the quiz (Russian ones live in i18n.js → K.RU).
   var UZ = {
-    back: 'Orqaga', next: 'Davom etish', labelDef: 'Kaloriya yorlig‘i', intro: '5 ta savol, 30 soniya. Ilova yuklash shart emas.',
-    s0k: '1 / 5 savol', s0: 'Jinsingiz', s1k: '2 / 5 savol', s1: 'Maqsadingiz qanday?', s2k: '3 / 5 savol', s2: 'Yosh, bo‘y va vazn',
-    s3k: '4 / 5 savol', s3: 'Kuningiz qanchalik faol?', s4k: '5 / 5 savol', s4: 'Sizda qandli diabet, buyrak kasalligi yoki og‘ir oziq-ovqat allergiyasi bormi?',
+    back: 'Orqaga', next: 'Davom etish', labelDef: 'Kaloriya yorlig‘i', intro: '6 ta savol, 30 soniya. Ilova yuklash shart emas.',
+    s0k: '1 / 6 savol', s0: 'Jinsingiz', s1k: '2 / 6 savol', s1: 'Maqsadingiz qanday?', s2k: '3 / 6 savol', s2: 'Yosh, bo‘y va vazn',
+    stk: '4 / 6 savol', st: 'Vazningiz va maqsadingiz', stKeep: 'Vazningiz holati',
+    bmiL: 'Tana massasi indeksi (TMI)', bmiCats: ['Ozg‘in', 'Normal', 'Ortiqcha vazn', 'Semizlik'],
+    hw: 'Bo‘yingiz ({h} sm) uchun sog‘lom vazn: <b>{a}–{b} kg</b>.',
+    wGain: 'TMI {b} — bu ortiqcha vazn. Massa olish (kaloriyani oshirish) vazningizni yanada oshiradi. Sog‘lig‘ingiz uchun ozish yoki vaznni saqlash tavsiya qilinadi. Sport bilan shug‘ullanib mushak oshirayotgan bo‘lsangiz, davom etishingiz mumkin.',
+    wObese: 'TMI {b} — bu semizlik darajasi. Bunday holatda massa olish sog‘liq uchun xavfli, shuning uchun bu maqsadni taklif qilmaymiz. Ozish yoki vaznni saqlashni tanlang.',
+    wLose: 'Vazningiz sog‘lom oraliqning pastki chegarasida yoki undan past (TMI {b}). Ozish sog‘liq uchun xavfli — vaznni saqlash yoki massa olishni tanlang.',
+    toLose: 'Ozishni tanlash', toKeep: 'Vaznni saqlash', toGain: 'Massa olish',
+    tgtL: 'Maqsad vazningiz', tgtLose: '{d} kg ozish', tgtGain: '{d} kg qo‘shish',
+    s3k: '5 / 6 savol', s3: 'Kuningiz qanchalik faol?', s4k: '6 / 6 savol', s4: 'Sizda qandli diabet, buyrak kasalligi yoki og‘ir oziq-ovqat allergiyasi bormi?',
     s4p: 'Taomlarimiz sog‘lom insonlar uchun. Javobingizga qarab sizga eng xavfsiz yo‘lni taklif qilamiz.',
     near: 'Sizning me’yoringiz {k} kkal — eng yaqin tayyor rasion {sku} kkal (farqi {d} kkal). Menejer kerak bo‘lsa porsiyani moslab beradi.',
     exact: 'Me’yoringiz rasionga to‘liq mos keladi.', result: 'Natija', q: 'Savol',
@@ -26,6 +34,10 @@
     district: 'Tuman', districtPick: 'Tanlang', address: 'Manzil', optional: '(ixtiyoriy)', addressPh: 'Ko‘cha, uy, mo‘ljal',
     noteL: 'Allergiya yoki izoh', notePh: 'Masalan: yong‘oqqa allergiya, domofon 45', thumbHint: 'Taomni bosing — nomi chiqadi',
     slotLabel: 'Yetkazish vaqti', slotM: 'Ertalab', slotE: 'Kechqurun',
+    kMaint: 'Vaznni saqlash uchun', kMaintSub: 'Hozirgi vazningizni ushlab turadigan kaloriya — shuncha yesangiz vazn o‘zgarmaydi.',
+    kLose: 'Ozish uchun', kGain: 'Massa olish uchun', kKeep: 'Vaznni saqlash uchun kunlik me’yor',
+    paceLose: 'Kuniga {d} kkal kam — haftasiga taxminan {w} kg ozasiz.', paceGain: 'Kuniga {d} kkal ko‘p — haftasiga taxminan {w} kg qo‘shasiz.',
+    eta: '{a} → {b} kg: taxminan {n} hafta (~{m} oy).', noPace: 'Me’yoringiz xavfsiz minimumda, shuning uchun vazn sekin o‘zgaradi — menejer qo‘shimcha maslahat beradi.',
     kcalDay: 'kkal / kun', empty: 'Javoblaringiz shu yerda yig‘iladi', okH: 'So‘rovingiz qabul qilindi!', okQ: 'Menejer tez orada qo‘ng‘iroq qilib buyurtmani tasdiqlaydi va Payme, Click yoki Uzum orqali to‘lov havolasini yuboradi.', home: 'Bosh sahifaga'
   };
   // Neutral placeholder: the quiz is for men and women alike.
@@ -42,6 +54,18 @@
     okMenu: 'Менеджер скоро позвонит и расскажет о подходящем меню и ценах.',
     noteL: 'Аллергия или комментарий', notePh: 'Например: аллергия на орехи, домофон 45', thumbHint: 'Нажмите на блюдо — появится название',
     nearBig: 'Ваша норма {k} ккал, а ближайший готовый рацион — {sku} ккал (разница {d} ккал). Менеджер подгонит порции добавками (например, +Белок).',
+    stk: 'Вопрос 4 / 6', st: 'Ваш вес и цель', stKeep: 'Состояние вашего веса',
+    bmiL: 'Индекс массы тела (ИМТ)', bmiCats: ['Дефицит веса', 'Норма', 'Избыточный вес', 'Ожирение'],
+    hw: 'Здоровый вес для вашего роста ({h} см): <b>{a}–{b} кг</b>.',
+    wGain: 'ИМТ {b} — это избыточный вес. Набор массы (больше калорий) ещё увеличит вес. Для здоровья рекомендуем похудеть или держать вес. Если вы тренируетесь и набираете мышцы, можно продолжить.',
+    wObese: 'ИМТ {b} — это ожирение. Набор массы в таком состоянии опасен для здоровья, поэтому эту цель мы не предлагаем. Выберите похудение или поддержание веса.',
+    wLose: 'Ваш вес у нижней границы здорового диапазона или ниже (ИМТ {b}). Худеть опасно для здоровья — выберите поддержание веса или набор массы.',
+    toLose: 'Выбрать похудение', toKeep: 'Держать вес', toGain: 'Набрать массу',
+    tgtL: 'Желаемый вес', tgtLose: 'сбросить {d} кг', tgtGain: 'набрать {d} кг',
+    kMaint: 'Чтобы держать вес', kMaintSub: 'Столько калорий сохраняет ваш нынешний вес — при такой норме вес не меняется.',
+    kLose: 'Чтобы похудеть', kGain: 'Чтобы набрать массу', kKeep: 'Дневная норма, чтобы держать вес',
+    paceLose: 'На {d} ккал в день меньше — примерно {w} кг в неделю.', paceGain: 'На {d} ккал в день больше — примерно +{w} кг в неделю.',
+    eta: '{a} → {b} кг: примерно {n} нед. (~{m} мес.).', noPace: 'Ваша норма на безопасном минимуме, поэтому вес будет меняться медленно — менеджер подскажет, как быть.',
     exact: 'Ваша норма полностью совпадает с рационом.', okQ: 'Менеджер скоро позвонит, подтвердит заказ и пришлёт ссылку на оплату через Payme, Click или Uzum.', result: 'Результат', q: 'Вопрос'
   };
   function tr(k) { return K.lang === 'ru' ? (RUX[k] != null ? RUX[k] : K.RU[k] != null ? K.RU[k] : UZ[k]) : UZ[k]; }
@@ -51,7 +75,9 @@
   var LIM = { age: [16, 80], height: [140, 210], weight: [40, 180] };
   // Age, height and weight start empty: the visitor must enter their own (no silent defaults).
   var DEF = { age: 30, height: 165, weight: 70 };
-  var S = { step: 0, gender: null, goal: null, age: null, height: null, weight: null, start: null, act: null, risk: null, name: '', phone: '', district: '', address: '', note: '', slot: 'morning', meals: 5, lead: null, result: null, sending: false, err: '', done: null };
+  // Steps: 0 gender, 1 goal, 2 body, 3 BMI + target weight, 4 activity, 5 health, 6 result.
+  var T_STEP = 3, ACT_STEP = 4, RISK_STEP = 5, RES = 6;
+  var S = { step: 0, gender: null, goal: null, age: null, height: null, weight: null, target: null, start: null, act: null, risk: null, name: '', phone: '', district: '', address: '', note: '', slot: 'morning', meals: 5, lead: null, result: null, sending: false, err: '', done: null };
 
   // Same formula as @workspace/nutrition (calculateNutrition); the server recomputes it.
   function calc() {
@@ -64,8 +90,43 @@
     // Never below the resting expenditure (BMR) nor 1200 kcal (women) / 1500 kcal (men).
     c = Math.max(c, Math.min(Math.max(bmr, male ? 1500 : 1200), tdee)); c = Math.round(c / 10) * 10;
     var p = Math.round(w * (S.goal === 0 ? 2.0 : 1.8)), f = Math.round((c * 0.25) / 9);
-    return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories: c, protein: p, fat: f, carbs: Math.max(Math.round((c - p * 4 - f * 9) / 4), 0) };
+    // Maintenance (TDEE to 10 kcal), the real weekly pace and the weeks to the target weight.
+    var maint = Math.round(tdee / 10) * 10, wk = S.goal === 1 ? 0 : Math.round(Math.abs(c - maint) * 7 / 7700 * 100) / 100;
+    var tw = target(), diff = tw == null ? 0 : Math.abs(tw - w);
+    return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories: c, protein: p, fat: f, carbs: Math.max(Math.round((c - p * 4 - f * 9) / 4), 0),
+      maintenance: maint, weeklyKg: wk, weeksToGoal: diff > 0 && wk >= 0.05 ? Math.ceil(diff / wk) : null, bmi: bmiOf() };
   }
+  // BMI (WHO): under 18.5 underweight, 18.5–24.9 normal, 25–29.9 overweight, 30+ obese. Same as @workspace/nutrition.
+  function bmiOf() { return Math.round(S.weight / Math.pow(S.height / 100, 2) * 10) / 10; }
+  function bmiCat(b) { return b < 18.5 ? 0 : b < 25 ? 1 : b < 30 ? 2 : 3; }
+  function healthy() { var m2 = Math.pow(S.height / 100, 2); return { min: Math.ceil(18.5 * m2), max: Math.floor(24.9 * m2) }; }
+  /** Target weight limits: healthy minimum … today − 1 when losing, today + 1 … +30 when gaining; null if none fit. */
+  function tLim() {
+    if (!bodySet() || S.goal == null || S.goal === 1) return null;
+    var hw = healthy();
+    var r = S.goal === 0 ? [Math.max(40, hw.min), S.weight - 1] : [S.weight + 1, Math.min(180, S.weight + 30)];
+    return r[1] >= r[0] ? r : null;
+  }
+  function tDef() {
+    var l = tLim(), hw = healthy(); if (!l) return null;
+    // Overweight → the top of the healthy range (at most 20 kg away); normal → 3 kg; gaining → 5 kg.
+    var v = S.goal === 0 ? (S.weight > hw.max ? Math.max(hw.max, S.weight - 20) : S.weight - 3) : S.weight + 5;
+    return Math.max(l[0], Math.min(l[1], Math.round(v)));
+  }
+  /** The target weight in effect (kept inside the limits when weight or goal change), null when keeping weight. */
+  function target() { var l = tLim(); if (!l) return null; return S.target == null ? tDef() : Math.max(l[0], Math.min(l[1], S.target)); }
+  /** gain_overweight (warn) | gain_obese / lose_low (not offered) | null */
+  function mismatch() {
+    if (!bodySet() || S.goal == null) return null;
+    var b = bmiOf();
+    if (S.goal === 2) return b >= 30 ? 'gain_obese' : b >= 25 ? 'gain_overweight' : null;
+    if (S.goal === 0 && !tLim()) return 'lose_low';
+    return null;
+  }
+  function lim(k) { return k === 'target' ? tLim() : LIM[k]; }
+  function def(k) { return k === 'target' ? tDef() : DEF[k]; }
+  /** 28.7 → "28,7" (both languages use a decimal comma). */
+  function fmt1(x) { return String(x).replace('.', ','); }
   // One menu, seven portion sizes: the SKU nearest to the visitor's own calories. The goal only sets the
   // direction: losing weight → at least 10 % under TDEE, gaining → at least 10 % over it.
   // Same rule as the server (matchRationForGoal); the ration is the price tier the SKU belongs to.
@@ -78,8 +139,17 @@
     return { ration: sku <= 1400 ? 'ozish' : sku <= 1900 ? 'balans' : 'sport', sku: sku };
   }
   function bodySet() { return S.age != null && S.height != null && S.weight != null; }
-  function ready() { return S.gender != null && S.goal != null && S.step > 2 && S.act != null; }
-  function canNext() { return S.step === 0 ? S.gender != null : S.step === 1 ? S.goal != null : S.step === 2 ? bodySet() : S.step === 3 ? S.act != null : S.step === 4 ? S.risk != null : true; }
+  function ready() { return S.gender != null && S.goal != null && S.step > T_STEP && S.act != null; }
+  function canNext() {
+    if (S.step === 0) return S.gender != null;
+    if (S.step === 1) return S.goal != null;
+    if (S.step === 2) return bodySet();
+    // A goal the body does not allow (gaining while obese, losing while underweight) is not offered.
+    if (S.step === T_STEP) { var m = mismatch(); return m !== 'gain_obese' && m !== 'lose_low'; }
+    if (S.step === ACT_STEP) return S.act != null;
+    if (S.step === RISK_STEP) return S.risk != null;
+    return true;
+  }
 
   var TICK = '<span class="tick" aria-hidden="true"><svg width="14" height="14"><use href="#i-check"/></svg></span>';
   function opt(group, i, on, inner, cls) { return '<button type="button" class="opt' + (cls ? ' ' + cls : '') + '" data-' + group + '="' + i + '" aria-pressed="' + on + '">' + inner + TICK + '</button>'; }
@@ -101,22 +171,20 @@
         }).join('') + '</div>';
       case 2:
         return head('s2k', 's2') + '<p class="sl-hint">' + tr('slHint') + '</p><div class="sls">' + ['age', 'height', 'weight'].map(function (k, i) {
-          var lo = LIM[k][0], hi = LIM[k][1], v = S[k] == null ? DEF[k] : S[k], pct = Math.round((v - lo) / (hi - lo) * 100), unset = S[k] == null;
-          return '<div class="sl' + (unset ? ' unset' : '') + '"><div class="sl-top"><label for="q-' + k + '">' + D.sl[i] + '</label><span class="val"><input class="numv js-v-' + k + '" type="number" inputmode="numeric" min="' + lo + '" max="' + hi + '" value="' + (unset ? '' : S[k]) + '" placeholder="' + DEF[k] + '" data-num="' + k + '" aria-label="' + D.sl[i] + ', ' + D.units[i] + '"><span class="m" style="font-size:13px"> ' + D.units[i] + '</span></span></div>' +
-            '<div class="sl-row"><button type="button" class="pm" data-dec="' + k + '" aria-label="−"><svg width="16" height="16"><use href="#i-minus"/></svg></button>' +
-            '<input id="q-' + k + '" class="rng" type="range" min="' + lo + '" max="' + hi + '" value="' + v + '" data-range="' + k + '" style="background:linear-gradient(90deg,' + (unset ? '#D9DFD4' : '#2F8A50') + ' ' + pct + '%,#E6EAE2 0)">' +
-            '<button type="button" class="pm" data-inc="' + k + '" aria-label="+"><svg width="16" height="16"><use href="#i-plus"/></svg></button></div></div>';
+          return slider(k, D.sl[i], D.units[i], S[k] == null);
         }).join('') + '</div>';
-      case 3:
+      case T_STEP:
+        return targetHtml(D);
+      case ACT_STEP:
         return head('s3k', 's3') + '<div class="opts g2">' + D.acts.map(function (a, i) {
           var bars = [0, 1, 2, 3].map(function (j) { return '<i class="' + (j <= i ? 'on' : '') + '" style="height:' + (8 + j * 7) + 'px"></i>'; }).join('');
           return opt('act', i, S.act === i, '<span class="actb" aria-hidden="true">' + bars + '</span><span class="tx"><b>' + a[0] + '</b><span class="od">' + a[1] + '</span></span>');
         }).join('') + '</div>';
-      case 4:
+      case RISK_STEP:
         return head('s4k', 's4', true) + '<p class="lead-p" style="font-size:15px">' + tr('s4p') + '</p><div class="opts g2">' + D.health.map(function (h, i) {
           return opt('risk', i, S.risk === i, '<span class="tx"><b>' + h[0] + '</b><span class="od">' + h[1] + '</span></span>');
         }).join('') + '</div>';
-      case 5:
+      case RES:
         r = S.result || calc();
         var m = S.result ? { ration: S.result.ration, sku: S.result.sku } : match(r.calories);
         var price = K.CFG.prices[m.ration], rn = D.rations[m.ration][0];
@@ -133,7 +201,7 @@
         }).join('');
         return '<div class="result"><div style="display:flex;flex-direction:column;gap:14px">' +
           '<span class="kick">' + D.kick + (S.name ? ' · ' + K.esc(S.name) : '') + '</span><h1 class="qh s">' + tr('s6') + '</h1>' +
-          '<div class="big-k" style="border-bottom:0;padding-bottom:0"><b>' + K.fmt(r.calories) + '</b><span class="m" style="font-size:14px">' + tr('kcalDay') + '</span></div>' +
+          kcalHtml(r, D) +
           '<span class="mt">' + tr('macroL') + '</span><div class="bars" style="gap:12px">' + bars + '</div>' + risk +
           // The recommendation sits under the numbers; the contact form has the right column to itself.
           '<div class="rec"><span class="mt">' + tr('match') + '</span><div class="row"><span class="nm">' + rn + '</span><span class="m" style="font-weight:600">' + m.sku + ' ' + D.kcal + '</span></div>' +
@@ -143,6 +211,54 @@
           '</div></div><div style="display:flex;flex-direction:column;gap:16px;min-width:0">' + contactHtml(m) + '</div></div>';
     }
     return '';
+  }
+
+  /** One age / height / weight / target slider: typeable number, −/+ and a range. */
+  function slider(k, label, unit, unset) {
+    var l = lim(k), lo = l[0], hi = l[1], v = S[k] == null ? def(k) : S[k], pct = hi > lo ? Math.round((v - lo) / (hi - lo) * 100) : 100;
+    return '<div class="sl' + (unset ? ' unset' : '') + '"><div class="sl-top"><label for="q-' + k + '">' + label + '</label><span class="val"><input class="numv js-v-' + k + '" type="number" inputmode="numeric" min="' + lo + '" max="' + hi + '" value="' + (unset ? '' : v) + '" placeholder="' + def(k) + '" data-num="' + k + '" aria-label="' + label + ', ' + unit + '"><span class="m" style="font-size:13px"> ' + unit + '</span></span></div>' +
+      '<div class="sl-row"><button type="button" class="pm" data-dec="' + k + '" aria-label="−"><svg width="16" height="16"><use href="#i-minus"/></svg></button>' +
+      '<input id="q-' + k + '" class="rng" type="range" min="' + lo + '" max="' + hi + '" value="' + v + '" data-range="' + k + '" style="background:linear-gradient(90deg,' + (unset ? '#D9DFD4' : '#2F8A50') + ' ' + pct + '%,#E6EAE2 0)">' +
+      '<button type="button" class="pm" data-inc="' + k + '" aria-label="+"><svg width="16" height="16"><use href="#i-plus"/></svg></button></div></div>';
+  }
+  /** Step 4: BMI on the WHO scale, the healthy weight for the height, a goal check and the target weight. */
+  function targetHtml(D) {
+    var b = bmiOf(), c = bmiCat(b), hw = healthy(), mm = mismatch(), cats = tr('bmiCats');
+    // Scale from BMI 15 to 40: 15–18.5 | 18.5–25 | 25–30 | 30–40.
+    var pin = Math.max(1, Math.min(99, (b - 15) / 25 * 100));
+    var out = head('stk', S.goal === 1 ? 'stKeep' : 'st') +
+      '<div class="bmi"><div class="bmi-top"><span class="mt">' + tr('bmiL') + '</span><span class="bmi-v"><b class="d">' + fmt1(b) + '</b><span class="bmi-cat c' + c + '">' + cats[c] + '</span></span></div>' +
+      '<div class="bmi-bar" aria-hidden="true"><i class="c0" style="width:14%"></i><i class="c1" style="width:26%"></i><i class="c2" style="width:20%"></i><i class="c3" style="width:40%"></i><span class="bmi-pin" style="left:' + pin + '%"></span></div>' +
+      '<div class="bmi-leg"><span>' + cats[0] + '<small>&lt; 18,5</small></span><span>' + cats[1] + '<small>18,5–24,9</small></span><span>' + cats[2] + '<small>25–29,9</small></span><span>' + cats[3] + '<small>30+</small></span></div>' +
+      '<p class="bmi-hw">' + tr('hw').replace('{h}', S.height).replace('{a}', hw.min).replace('{b}', hw.max) + '</p></div>';
+    if (mm) {
+      var w = mm === 'gain_overweight' ? 'wGain' : mm === 'gain_obese' ? 'wObese' : 'wLose';
+      var opts = mm === 'lose_low' ? [[1, 'toKeep'], [2, 'toGain']] : [[0, 'toLose'], [1, 'toKeep']];
+      out += '<div class="risk goal-warn" role="alert"><svg width="24" height="24"><use href="#i-warn"/></svg><div><span>' + tr(w).replace('{b}', fmt1(b)) + '</span>' +
+        '<div class="gw-btns">' + opts.map(function (o) { return '<button type="button" class="btn btn-line btn-sm" data-setgoal="' + o[0] + '">' + tr(o[1]) + '</button>'; }).join('') + '</div></div></div>';
+    }
+    var l = tLim();
+    if (l && mm !== 'gain_obese') {
+      S.target = target();
+      var d = Math.abs(S.target - S.weight);
+      out += '<div class="sls">' + slider('target', tr('tgtL'), D.units[2], false) + '</div>' +
+        '<p class="tgt-d js-tgt-d">' + tr(S.goal === 0 ? 'tgtLose' : 'tgtGain').replace('{d}', d) + '</p>';
+    }
+    return out;
+  }
+  /** Result: what keeps today's weight and what reaches the goal, with the pace and the time it takes. */
+  function kcalHtml(r, D) {
+    if (S.goal === 1) {
+      return '<span class="mt">' + tr('kKeep') + '</span><div class="big-k" style="border-bottom:0;padding:0"><b>' + K.fmt(r.calories) + '</b><span class="m" style="font-size:14px">' + tr('kcalDay') + '</span></div>' +
+        '<span class="kp-sub">' + tr('kMaintSub') + '</span>';
+    }
+    var lose = S.goal === 0, tw = target(), d = Math.abs(r.calories - r.maintenance);
+    var pace = r.weeklyKg >= 0.05 ? tr(lose ? 'paceLose' : 'paceGain').replace('{d}', K.fmt(d)).replace('{w}', fmt1(r.weeklyKg)) : tr('noPace');
+    var eta = r.weeksToGoal && tw != null ? ' ' + tr('eta').replace('{a}', S.weight).replace('{b}', tw).replace('{n}', r.weeksToGoal).replace('{m}', Math.max(1, Math.round(r.weeksToGoal / 4.35))) : '';
+    return '<div class="kpair">' +
+      '<div class="kp"><span class="mt">' + tr('kMaint') + '</span><b class="d">' + K.fmt(r.maintenance) + '</b><span class="m">' + tr('kcalDay') + '</span><span class="kp-sub">' + tr('kMaintSub') + '</span></div>' +
+      '<div class="kp hot"><span class="mt">' + tr(lose ? 'kLose' : 'kGain') + '</span><b class="d">' + K.fmt(r.calories) + '</b><span class="m">' + tr('kcalDay') + '</span><span class="kp-sub">' + pace + eta + '</span></div>' +
+      '</div>';
   }
 
   // Optional contact card under the result: name + phone only when the visitor wants to order or get the menu.
@@ -189,20 +305,24 @@
   function subsHref(m) { return '/?plan=' + m.ration + '&kcal=' + m.sku + '&slot=' + (S.slot === 'evening' ? 'evening' : 'morning') + (S.meals !== 5 ? '&meals=' + S.meals : '') + '#narxlar'; }
 
   function actionsHtml() {
-    if (S.step < 5) {
+    if (S.step < RES) {
       return '<button type="button" class="btn btn-ink btn-block wide js-next"' + (canNext() ? '' : ' disabled') + '><span>' + tr('next') + '</span><svg width="18" height="18"><use href="#i-arrow"/></svg></button>';
     }
     return '';
   }
 
   function renderLabel() {
-    var D = K.d(), rd = ready() && bodySet(), r = rd ? calc() : null, unlocked = S.step >= 5 && rd, T = unlocked ? { p: r.protein, f: r.fat, c: r.carbs } : null;
+    var D = K.d(), rd = ready() && bodySet(), r = rd ? calc() : null, unlocked = S.step >= RES && rd, T = unlocked ? { p: r.protein, f: r.fat, c: r.carbs } : null;
+    // Target weight in the label: today's weight when keeping it.
+    var tw = !bodySet() || S.step < T_STEP ? null : S.goal === 1 ? S.weight : target();
     var rows = [
       S.gender == null ? null : D.genders[S.gender],
       S.goal == null ? null : D.goals[S.goal][1],
       S.age != null ? S.age + ' ' + D.units[0] : null,
       S.height != null ? S.height + ' ' + D.units[1] : null,
       S.weight != null ? S.weight + ' ' + D.units[2] : null,
+      bodySet() && S.step >= T_STEP ? fmt1(bmiOf()) + ' · ' + tr('bmiCats')[bmiCat(bmiOf())] : null,
+      tw != null ? tw + ' ' + D.units[2] : null,
       S.act == null ? null : D.acts[S.act][0]
     ];
     $('.js-lrows').innerHTML = rows.map(function (v, i) { return '<div class="lrow"><span>' + D.rows[i] + '</span><span class="v' + (v ? '' : ' e') + '">' + (v ? K.esc(v) : '—') + '</span></div>'; }).join('');
@@ -223,11 +343,11 @@
     $('.js-step').innerHTML = '<div class="qstep">' + stepHtml() + '</div>';
     var ckBox = $('.js-q-ck'); if (ckBox && S.ck) S.ck.render(ckBox);
     $('.js-actions').innerHTML = actionsHtml();
-    document.querySelectorAll('.js-prog i').forEach(function (el, i) { el.classList.toggle('on', i <= Math.min(S.step, 4)); });
-    $('.js-steplbl').textContent = S.step < 5 ? tr('q') + ' ' + (S.step + 1) + ' / 5' : tr('result');
+    document.querySelectorAll('.js-prog i').forEach(function (el, i) { el.classList.toggle('on', i <= Math.min(S.step, RES - 1)); });
+    $('.js-steplbl').textContent = S.step < RES ? tr('q') + ' ' + (S.step + 1) + ' / ' + RES : tr('result');
     var canBack = S.step > 0 && !S.done;
-    document.querySelector('.qz-foot').style.display = S.step >= 5 ? 'none' : '';
-    document.querySelector('.qz-main').style.paddingBottom = S.step >= 5 ? '40px' : '';
+    document.querySelector('.qz-foot').style.display = S.step >= RES ? 'none' : '';
+    document.querySelector('.qz-main').style.paddingBottom = S.step >= RES ? '40px' : '';
     $('.js-back').style.display = canBack ? '' : 'none';
     $('.js-home').style.display = canBack ? 'none' : '';
     $('.js-back2').style.visibility = canBack ? 'visible' : 'hidden';
@@ -241,7 +361,7 @@
     if (!seen[step]) {
       seen[step] = 1;
       K.goal('quiz_step_' + (step + 1));
-      if (step === 5) { K.goal('quiz_result'); K.track('ViewContent', { content_name: 'quiz_result', value: calc().calories }); }
+      if (step === RES) { K.goal('quiz_result'); K.track('ViewContent', { content_name: 'quiz_result', value: calc().calories }); }
     }
   }
   K.goal('quiz_step_1');
@@ -268,7 +388,7 @@
       : K.post('/api/v1/leads', {
           name: S.name, phone: S.phone, lang: K.lang, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, startDate: start, deliverySlot: S.slot,
           district: S.district, address: S.address.trim().slice(0, 200), note: S.note.trim().slice(0, 500), website: hp ? hp.value : '',
-          quiz: { gender: S.gender === 1 ? 'erkak' : 'ayol', goal: GOALS[S.goal], age: S.age, height: S.height, weight: S.weight, activity: ACT[S.act], healthRisk: S.risk === 1 },
+          quiz: { gender: S.gender === 1 ? 'erkak' : 'ayol', goal: GOALS[S.goal], age: S.age, height: S.height, weight: S.weight, targetWeight: target(), activity: ACT[S.act], healthRisk: S.risk === 1 },
           utm: a.utm, referrer: a.referrer, landingPath: a.landingPath
         });
     req.then(function (r) {
@@ -301,7 +421,8 @@
     var t = e.target.closest('button'); if (!t) return;
     var ds = t.dataset;
     if (ds.gender != null) { S.gender = +ds.gender; render(false); return; }
-    if (ds.goal != null) { S.goal = +ds.goal; render(false); return; }
+    if (ds.goal != null) { S.goal = +ds.goal; S.target = null; render(false); return; }
+    if (ds.setgoal != null) { S.goal = +ds.setgoal; S.target = null; render(false); return; }
     if (ds.act != null) { S.act = +ds.act; render(false); return; }
     if (ds.risk != null) { S.risk = +ds.risk; render(false); return; }
     if (ds.th != null) {
@@ -325,15 +446,14 @@
     if (t.dataset && t.dataset.range) {
       var k = t.dataset.range; S[k] = +t.value; var bx = t.closest('.sl'); if (bx) bx.classList.remove('unset');
       var nb = $('.js-next'); if (nb) nb.disabled = !canNext();
-      var lo = LIM[k][0], hi = LIM[k][1];
-      t.style.background = 'linear-gradient(90deg,#2F8A50 ' + Math.round((S[k] - lo) / (hi - lo) * 100) + '%,#E6EAE2 0)';
+      syncRange(k);
       var v = $('.js-v-' + k); if (v) v.value = S[k];
       renderLabel();
     }
     // Typed age / height / weight: applied while inside the limits, clamped when the field is left.
     if (t.dataset && t.dataset.num) {
       var nk = t.dataset.num, nv = parseInt(t.value, 10);
-      if (nv >= LIM[nk][0] && nv <= LIM[nk][1]) { S[nk] = nv; syncRange(nk); renderLabel(); var bx2 = t.closest('.sl'); if (bx2) bx2.classList.remove('unset'); var nb2 = $('.js-next'); if (nb2) nb2.disabled = !canNext(); }
+      if (lim(nk) && nv >= lim(nk)[0] && nv <= lim(nk)[1]) { S[nk] = nv; syncRange(nk); renderLabel(); var bx2 = t.closest('.sl'); if (bx2) bx2.classList.remove('unset'); var nb2 = $('.js-next'); if (nb2) nb2.disabled = !canNext(); }
     }
     if (t.id === 'gPhone') { S.phone = K.phoneDigits(t.value); t.value = K.phoneFmt(S.phone); }
     if (t.id === 'gName') S.name = t.value;
@@ -344,7 +464,7 @@
     var t = e.target;
     if (t.dataset && t.dataset.num) {
       var k = t.dataset.num, v = parseInt(t.value, 10);
-      S[k] = isNaN(v) ? S[k] : Math.max(LIM[k][0], Math.min(LIM[k][1], v));
+      S[k] = isNaN(v) || !lim(k) ? S[k] : Math.max(lim(k)[0], Math.min(lim(k)[1], v));
       t.value = S[k] == null ? '' : S[k]; if (S[k] != null) syncRange(k); renderLabel();
       var nb3 = $('.js-next'); if (nb3) nb3.disabled = !canNext();
     }
@@ -366,7 +486,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.num) e.target.blur(); });
   /** Changes age / height / weight without re-rendering the step (so a held button keeps working). */
   function stepBody(k, d) {
-    S[k] = S[k] == null ? DEF[k] : Math.max(LIM[k][0], Math.min(LIM[k][1], S[k] + d));
+    S[k] = S[k] == null ? def(k) : Math.max(lim(k)[0], Math.min(lim(k)[1], S[k] + d));
     var inp = $('.js-v-' + k); if (inp) inp.value = S[k];
     var box = inp && inp.closest('.sl'); if (box) box.classList.remove('unset');
     syncRange(k); renderLabel();
@@ -386,10 +506,12 @@
   ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, pmStop, true); });
   window.addEventListener('blur', pmStop);
   function syncRange(k) {
-    var rng = $('#q-' + k), lo = LIM[k][0], hi = LIM[k][1];
-    if (!rng) return;
+    var rng = $('#q-' + k), l = lim(k);
+    if (!rng || !l) return;
+    var lo = l[0], hi = l[1];
     rng.value = S[k];
-    rng.style.background = 'linear-gradient(90deg,#2F8A50 ' + Math.round((S[k] - lo) / (hi - lo) * 100) + '%,#E6EAE2 0)';
+    rng.style.background = 'linear-gradient(90deg,#2F8A50 ' + (hi > lo ? Math.round((S[k] - lo) / (hi - lo) * 100) : 100) + '%,#E6EAE2 0)';
+    if (k === 'target') { var td = $('.js-tgt-d'); if (td) td.textContent = tr(S.goal === 0 ? 'tgtLose' : 'tgtGain').replace('{d}', Math.abs(S.target - S.weight)); }
   }
 
   K.onLang(function () { render(false); });

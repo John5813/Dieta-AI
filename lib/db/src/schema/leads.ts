@@ -22,11 +22,15 @@ export const leadsTable = pgTable(
     age: integer("age"),
     height: integer("height"),
     weight: real("weight"),
+    /** kg the visitor wants to reach (website quiz; null when keeping weight). */
+    targetWeight: real("target_weight"),
     activity: real("activity"),
     /** Said yes to diabetes / kidney disease / severe allergy. */
     healthRisk: boolean("health_risk"),
 
     calories: integer("calories"),
+    /** kcal a day that keeps today's weight (TDEE). */
+    maintenance: integer("maintenance"),
     protein: integer("protein"),
     fat: integer("fat"),
     carbs: integer("carbs"),
