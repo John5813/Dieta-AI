@@ -280,15 +280,13 @@ export default function PlanScreen() {
             </View>
             <Text style={[styles.warnDesc, { color: "#78350F" }]}>
               Tanlagan sur'atingiz bilan kunlik kaloriya{" "}
-              <Text style={{ fontFamily: "Inter_700Bold" }}>
-                {profile.currentWeight ?? 75} × 20 = {plan.minCalories} kkal
-              </Text>{" "}
+              <Text style={{ fontFamily: "Inter_700Bold" }}>{plan.minCalories} kkal</Text>{" "}
               xavfsiz chegarasidan pastga tushib ketadi. Shuning uchun reja avtomatik ravishda{" "}
               <Text style={{ fontFamily: "Inter_700Bold" }}>{plan.calories} kkal</Text> ga tuzatildi.
             </Text>
             <View style={[styles.warnBox, { backgroundColor: "#FDE68A", borderColor: "#F59E0B" }]}>
               <Text style={[styles.warnFormula, { color: "#78350F" }]}>
-                Xavfsiz minimum = vazn ({profile.currentWeight ?? 75} kg) × 20 = {plan.minCalories} kkal/kun
+                Xavfsiz minimum: {plan.minCalories} kkal/kun
               </Text>
             </View>
             <Text style={[styles.warnHint, { color: "#92400E" }]}>

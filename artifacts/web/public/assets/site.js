@@ -10,7 +10,7 @@
   var TIMES = ['08:00', '11:00', '13:30', '16:30', '19:30'];
   // kcal per meal and daily macros: one shared table (i18n.js) for cards, menu and the calculator result.
   var KC = K.KC, TOT = K.MACROS;
-  var TIERS = [1200, 1400, 1600, 1900, 2200, 2500];
+  var TIERS = [1200, 1400, 1600, 1900, 2200, 2500, 2800];
   var RATIONS = ['ozish', 'balans', 'sport'];
   var SKUS = K.SKUS;
   // d1 = 1-day prepaid trial; the manager offers a week / a month the next day.

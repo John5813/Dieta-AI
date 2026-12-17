@@ -378,7 +378,10 @@ body.noscroll{overflow:hidden}
 .slot input:focus-visible+span{outline:3px solid var(--green2);outline-offset:2px}
 
 /* calorie options in the price calculator, order summary, form notes */
-.kseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+/* menu calorie tiers: all seven in one row on a phone */
+.tiers{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}
+.seg.tiers button{min-width:0;padding:0 2px;font-size:12px}
 .of-sum{display:flex;flex-direction:column;gap:6px;background:var(--mist);border-radius:14px;padding:12px 14px}
 .of-sum:empty{display:none}
 .of-sum .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--muted)}
@@ -399,8 +402,10 @@ textarea.inp{height:auto;min-height:72px;padding:12px 16px;resize:vertical;font-
 .th-cap{font-size:13px;color:var(--muted2);margin-top:-4px;min-height:18px}
 .th-cap.on{color:var(--ink);font-weight:600}
 @media (min-width:1080px){
-  .kseg{display:inline-grid;align-self:flex-start;grid-template-columns:repeat(2,auto)}
+  .kseg{display:inline-grid;align-self:flex-start;grid-auto-columns:auto}
   .kseg button{padding:0 18px}
+  .tiers{display:inline-grid;width:auto;grid-auto-columns:auto}
+  .seg.tiers button{padding:0 12px;font-size:13px}
 }
 
 /* ───────── phones only (≤640px): compact first screen; tablets and desktop unchanged ───────── */

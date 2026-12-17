@@ -8,7 +8,7 @@
     tab0: 'Рационы', tab1: 'Меню', tab2: 'Цены', tab3: 'Доставка', tab4: 'Вопросы',
     subShort: '5 приёмов пищи, взвешенных до грамма, — каждый день в удобное вам время.',
     f1s: 'приёмов пищи', f2s: 'до этого можно поставить день на паузу', f3s: 'Воскресенье — выходной',
-    heroTag2: 'На каждом контейнере ккал, белки, жиры, углеводы', heroTag: 'Рацион «Баланс» · 1 день',
+    heroTag2: 'На каждом контейнере ккал, белки, жиры, углеводы', heroTag: 'Рацион «Средний» · 1 день',
     sunLine: 'Воскресенье — выходной, доставки нет.', trustH2: 'Качество', footWarn: 'Блюда для здоровых людей, не заменяют лечебное питание.',
     ctaShort: 'Рассчитать', ctaCalc: 'Рассчитать мои калории', sec30: '30 секунд', ctaTest: 'Пробный день',
     eyebrow: 'По всему Ташкенту · Пн–Сб, утром или вечером',
@@ -16,7 +16,7 @@
     sub: '5 приёмов пищи, взвешенных до грамма, — на каждом контейнере этикетка с ккал, белками, жирами и углеводами. Вы просто едите, считаем мы.',
     f1: 'приёмов пищи каждый день', f2: 'до этого — бесплатная пауза', f3b: 'Вс', f3: 'воскресенье — выходной',
     boxTitle: 'Бокс на сегодня', boxSub: 'Выберите калорийность', total: 'Итого за день',
-    k1: '01 — Рационы', rationsH: 'Три рациона под вашу цель', rationsSub: 'Рацион — набор блюд на день. Калькулятор сам подберёт подходящий под вашу цель.',
+    k1: '01 — Рационы', rationsH: 'Три рациона по калорийности', rationsSub: 'Рацион — набор блюд на день; блюда одни и те же, отличается размер порций. Калькулятор подберёт ближайший к вашей норме.',
     k2: '02 — Меню', menuH: 'Меню на один день', menuSub: 'Каждый день новые блюда. В воскресенье отдыхаем.',
     k3: '03 — Распорядок', dayH: 'В 18:00 заказ фиксируется — на следующий день он у вашей двери в выбранное время',
     st1h: 'Заказ фиксируется', st1p: 'До этого времени можно пропустить завтрашний день (пауза) или сменить адрес.',
@@ -76,7 +76,7 @@
       types: ['Nonushta', 'Tamaddi', 'Tushlik', 'Tamaddi', 'Kechki ovqat'],
       dish: { A: 'Avokado-tost va tuxum', Y: 'Yunon yogurti, qulupnay', C: 'Grilda tovuq, sabzavotlar', W: 'Tofu va guruch bouli', S: 'Losos, kinoa, yashil loviya', L: 'Mol go‘shtli iliq salat', V: 'No‘xat va avokado bouli' },
       tick: 'ERTANGI MENYU', meals5: '5 MAHAL',
-      rations: { ozish: ['Ozish', '1200–1400', 'Sarfingizdan biroz kam kaloriya — vazn sekin va xavfsiz kamayadi'], balans: ['Balans', '1600–1900', 'Vaznni ushlab turish va tartibli ovqatlanish uchun'], sport: ['Sport', '2200–2500', 'Mashg‘ulot qiladiganlar va mushak massasi uchun'] },
+      rations: { ozish: ['Yengil', '1200–1400', 'Kunlik me’yori 1500 kkal gacha bo‘lganlar uchun — ko‘pincha ozayotgan ayollar'], balans: ['O‘rta', '1600–1900', 'Me’yori 1500–2000 kkal: vaznini saqlayotgan ayollar, ozayotgan erkaklar'], sport: ['To‘yimli', '2200–2800', 'Me’yori 2000 kkal dan yuqori: erkaklar, faol va sport bilan shug‘ullanuvchilar'] },
       dayTot: 'Jami bir kunda', rationMeta: '5 mahal · 1 kunlik qiymat', kcalWord: 'Kaloriya', choose: 'Menga mosini hisoblash',
       dows: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], off: 'dam',
       plans: { d1: '1 kun', d3: '3 kun', w1: '1 hafta', w2: '2 hafta', w3: '3 hafta', w4: '4 hafta', m1: '1 oy' }, testTag: 'Sinov', daysW: 'kun', perDay: 'kun',
@@ -107,7 +107,7 @@
       types: ['Завтрак', 'Перекус', 'Обед', 'Перекус', 'Ужин'],
       dish: { A: 'Тост с авокадо и яйцом', Y: 'Греческий йогурт с клубникой', C: 'Курица гриль с овощами', W: 'Боул с тофу и рисом', S: 'Лосось, киноа, стручковая фасоль', L: 'Тёплый салат с говядиной', V: 'Боул с нутом и авокадо' },
       tick: 'МЕНЮ НА ЗАВТРА', meals5: '5 ПРИЁМОВ',
-      rations: { ozish: ['Похудение', '1200–1400', 'Чуть меньше калорий, чем вы тратите, — вес снижается плавно'], balans: ['Баланс', '1600–1900', 'Для поддержания веса и режима питания'], sport: ['Спорт', '2200–2500', 'Для тренирующихся и набора мышечной массы'] },
+      rations: { ozish: ['Лёгкий', '1200–1400', 'Для нормы до 1500 ккал в день — чаще всего женщины, которые худеют'], balans: ['Средний', '1600–1900', 'Норма 1500–2000 ккал: женщины, держащие вес, и мужчины, которые худеют'], sport: ['Сытный', '2200–2800', 'Норма выше 2000 ккал: мужчины, активные и занимающиеся спортом'] },
       dayTot: 'Итого за день', rationMeta: '5 приёмов · значения за день', kcalWord: 'Калории', choose: 'Рассчитать подходящий',
       dows: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], off: 'вых',
       plans: { d1: '1 день', d3: '3 дня', w1: '1 неделя', w2: '2 недели', w3: '3 недели', w4: '4 недели', m1: '1 месяц' }, testTag: 'Тест', daysW: 'дн.', perDay: 'день',
@@ -149,11 +149,13 @@
   // and the calculator result all read these (sample menu until the kitchen's real one is in).
   var KC = {
     1200: [280, 120, 380, 110, 310], 1400: [320, 140, 440, 130, 370], 1600: [360, 170, 500, 160, 410],
-    1900: [430, 200, 590, 190, 490], 2200: [480, 250, 680, 240, 550], 2500: [550, 280, 770, 270, 630]
+    1900: [430, 200, 590, 190, 490], 2200: [480, 250, 680, 240, 550], 2500: [550, 280, 770, 270, 630],
+    2800: [615, 315, 860, 300, 710]
   };
   var MACROS = {
     1200: { p: 90, f: 40, c: 120 }, 1400: { p: 100, f: 47, c: 146 }, 1600: { p: 110, f: 53, c: 172 },
-    1900: { p: 130, f: 63, c: 205 }, 2200: { p: 150, f: 70, c: 245 }, 2500: { p: 170, f: 80, c: 280 }
+    1900: { p: 130, f: 63, c: 205 }, 2200: { p: 150, f: 70, c: 245 }, 2500: { p: 170, f: 80, c: 280 },
+    2800: { p: 190, f: 90, c: 310 }
   };
   // First delivery days a customer can pick: tomorrow before 18:00 (Tashkent), else the day after; no Sundays.
   function startDays(n) {
@@ -167,7 +169,7 @@
     return (lang === 'uz' ? d.getUTCDate() + '-' + D.months[d.getUTCMonth()] : d.getUTCDate() + ' ' + D.months[d.getUTCMonth()]) + ', ' + D.wdays[d.getUTCDay()];
   }
   // Calorie options per ration — the same list the quiz recommends from and the CRM sells.
-  var SKUS = { ozish: [1200, 1400], balans: [1600, 1900], sport: [2200, 2500] };
+  var SKUS = { ozish: [1200, 1400], balans: [1600, 1900], sport: [2200, 2500, 2800] };
   CFG.telegram = CFG.telegram || '';
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }

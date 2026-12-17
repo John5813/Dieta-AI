@@ -5,11 +5,12 @@
  * multiplier, ±0.5 kg/week by default, rounding to 10 kcal, protein 2.0/1.8 g
  * per kg, fat 25 %, carbs the rest).
  *
- * The website and the API differ from the app in two safety rules: the daily
- * deficit / surplus is capped at 20 % of TDEE (a flat 550 kcal is a third of a
- * small woman's whole day), and the floor is the BMR, never under 1200 kcal for
- * women / 1500 for men (weight × 20 gave 1100 kcal to a 55 kg woman — below
- * what her body burns at rest).
+ * Safety rules (2026-12): the floor is the BMR, never under 1200 kcal for women /
+ * 1500 for men (weight × 20 gave 1100 kcal to a 55 kg woman — below what her
+ * body burns at rest); the app uses the same floor. The website and the API
+ * also cap the daily deficit / surplus at 20 % of TDEE (a flat 550 kcal is a
+ * third of a small woman's day); the app lets the user pick the pace instead
+ * and its speed screen keeps that pace above the floor.
  */
 
 export type Gender = "erkak" | "ayol";
@@ -95,7 +96,7 @@ export function calculateNutrition(input: NutritionInput): NutritionResult {
 }
 
 export type RationId = "ozish" | "balans" | "sport";
-export type Sku = 1200 | 1400 | 1600 | 1900 | 2200 | 2500;
+export type Sku = 1200 | 1400 | 1600 | 1900 | 2200 | 2500 | 2800;
 
 export interface RationMatch {
   ration: RationId;
@@ -107,23 +108,24 @@ export interface RationMatch {
  * The kitchen cooks one weekly menu; the six SKUs are its portion sizes, and the ration
  * (Ozish / Balans / Sport) is the price tier a SKU belongs to.
  */
-export const SKUS: readonly Sku[] = [1200, 1400, 1600, 1900, 2200, 2500];
+export const SKUS: readonly Sku[] = [1200, 1400, 1600, 1900, 2200, 2500, 2800];
 export function rationOfSku(sku: Sku): RationId {
   return sku <= 1400 ? "ozish" : sku <= 1900 ? "balans" : "sport";
 }
 
-/** How far a SKU may sit on the "wrong" side of the target (over it when losing, under it when gaining). */
-const SKU_TOLERANCE = 50;
+/** A SKU for losing weight stays at least 10 % under TDEE; one for gaining at least 10 % over it. */
+const SKU_MARGIN = 0.1;
 
 /**
- * Website recommendation: the SKU nearest to the customer's own calorie target, from all six.
- * The goal only sets the direction: someone losing weight never gets a SKU more than
- * 50 kcal over their target, someone gaining never one more than 50 kcal under it.
+ * Website recommendation: the SKU nearest to the customer's own calorie target, from all of them.
+ * The goal only sets the direction: someone losing weight gets a SKU at least 10 % under what
+ * they burn (TDEE), someone gaining one at least 10 % over it. Without the TDEE the target
+ * itself is the limit (± 50 kcal).
  */
-export function matchRationForGoal(goal: Goal | null | undefined, calories: number): RationMatch {
+export function matchRationForGoal(goal: Goal | null | undefined, calories: number, tdee?: number): RationMatch {
   let pool: readonly Sku[] = SKUS;
-  if (goal === "ozish") pool = SKUS.filter((k) => k <= calories + SKU_TOLERANCE);
-  else if (goal === "oshirish") pool = SKUS.filter((k) => k >= calories - SKU_TOLERANCE);
+  if (goal === "ozish") pool = SKUS.filter((k) => k <= (tdee ? tdee * (1 - SKU_MARGIN) : calories + 50));
+  else if (goal === "oshirish") pool = SKUS.filter((k) => k >= (tdee ? tdee * (1 + SKU_MARGIN) : calories - 50));
   if (pool.length === 0) pool = goal === "oshirish" ? [SKUS[SKUS.length - 1]!] : [SKUS[0]!];
   const sku = pool.reduce((best, k) => (Math.abs(k - calories) < Math.abs(best - calories) ? k : best));
   return { ration: rationOfSku(sku), sku };

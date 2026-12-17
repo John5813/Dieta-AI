@@ -331,7 +331,7 @@ const VALUE_LABEL: Record<string, string> = {
   unpaid: "To‘lanmagan", pending: "Kutilmoqda", paid: "To‘langan", partial: "Qisman", refunded: "Qaytarilgan",
   delivered: "Yetkazildi", failed: "O‘tkazib yuborildi", scheduled: "Rejada",
   morning: "ertalab 08:00–10:00", evening: "kechki 18:00–22:30", internal: "ichki", external: "tashqi (autsors)",
-  ozish: "Ozish", balans: "Balans", sport: "Sport", d1: "1 kun (sinov)", d3: "3 kun", w1: "1 hafta", w2: "2 hafta", w3: "3 hafta", w4: "4 hafta", m1: "1 oy",
+  ozish: "Yengil", balans: "O‘rta", sport: "To‘yimli", d1: "1 kun (sinov)", d3: "3 kun", w1: "1 hafta", w2: "2 hafta", w3: "3 hafta", w4: "4 hafta", m1: "1 oy",
   web: "sayt", mobile_app: "ilova", phone: "telefon", telegram: "Telegram", instagram: "Instagram",
 };
 const valueLabel = (v: unknown) =>
@@ -628,7 +628,7 @@ async function deliveryRows(day: string) {
 }
 
 type DeliveryRow = Awaited<ReturnType<typeof deliveryRows>>[number];
-const RATION_NAME: Record<string, string> = { ozish: "Ozish", balans: "Balans", sport: "Sport" };
+const RATION_NAME: Record<string, string> = { ozish: "Yengil", balans: "O‘rta", sport: "To‘yimli" };
 const WEEKDAY = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
 const MONTH = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
 /** "2026-11-28" → "28-noyabr 2026, shanba" */

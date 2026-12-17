@@ -17,7 +17,7 @@ const INTENT_LABEL: Record<string, string> = {
   subscription: "📦 OBUNA tanladi",
   manager: "☎️ Menejer bog‘lansin",
 };
-const RATION_LABEL: Record<RationKey, string> = { ozish: "Ozish", balans: "Balans", sport: "Sport" };
+const RATION_LABEL: Record<RationKey, string> = { ozish: "Yengil", balans: "O‘rta", sport: "To‘yimli" };
 const GOAL_LABEL: Record<string, string> = { ozish: "Ozish", saqlash: "Vaznni saqlash", oshirish: "Massa olish" };
 export const DISTRICT_LABEL: Record<string, string> = {
   bektemir: "Bektemir", chilonzor: "Chilonzor", mirobod: "Mirobod", mirzo_ulugbek: "Mirzo Ulug‘bek", olmazor: "Olmazor",

@@ -114,7 +114,7 @@ router.post("/v1/leads", rateLimit("lead-create", 12, 60 * 60 * 1000), async (re
   const result = quiz
     ? calculateNutrition({ gender: quiz.gender, goal: quiz.goal, age: quiz.age, height: quiz.height, weight: quiz.weight, activityLevel: quiz.activity })
     : null;
-  const match = result && quiz ? matchRationForGoal(quiz.goal, result.calories) : null;
+  const match = result && quiz ? matchRationForGoal(quiz.goal, result.calories, result.tdee) : null;
 
   const utm = (b["utm"] && typeof b["utm"] === "object" ? b["utm"] : {}) as Record<string, unknown>;
   const key = randomBytes(24).toString("base64url");

@@ -50,7 +50,7 @@
     lead: { new: 'Yangi', contacted: 'Aloqaga chiqildi', converted: 'Buyurtma bo‘ldi', lost: 'Rad etildi' },
     order: { new: 'Yangi', contacted: 'Aloqaga chiqildi', awaiting_payment: 'To‘lov kutilmoqda', active: 'Faol', frozen: 'Muzlatilgan', ending: 'Tugamoqda', finished: 'Tugadi', cancelled: 'Bekor' },
     pay: { unpaid: 'To‘lanmagan', pending: 'Kutilmoqda', paid: 'To‘langan', partial: 'Qisman', refunded: 'Qaytarilgan' },
-    ration: { ozish: 'Ozish', balans: 'Balans', sport: 'Sport' },
+    ration: { ozish: 'Yengil', balans: 'O‘rta', sport: 'To‘yimli' },
     plan: { d1: '1 kun (sinov)', d3: '3 kun (sinov)', w1: '1 hafta (6 kun)', w2: '2 hafta', w3: '3 hafta', w4: '4 hafta', m1: '1 oy' },
     slot: { morning: 'Ertalab 08:00–10:00', evening: 'Kechki 18:00–22:30' },
     courier: { internal: 'Ichki kuryer', external: 'Tashqi (autsors)' },
