@@ -43,7 +43,7 @@ export const leadsTable = pgTable(
     address: text("address"),
     /** morning (08:00–10:00) | evening (18:00–22:30) */
     deliverySlot: text("delivery_slot"),
-    /** Calories the visitor picked for the chosen plan (1200/1400/1600/1900/2200/2500). */
+    /** Calories the visitor picked for the chosen plan (1200/1400/1600/1900/2200/2500/2800). */
     planSku: integer("plan_sku"),
     /** Meals per day the visitor picked (5 / 4 / 3). */
     meals: integer("meals"),

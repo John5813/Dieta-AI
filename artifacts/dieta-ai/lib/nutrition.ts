@@ -89,8 +89,10 @@ export function calculatePlan(profile: Partial<UserProfile>): NutritionPlan {
     weeklyDeltaKg = 0;
   }
 
-  // Safety floor: weight × 20 (minimal safe calories per day)
-  const minCal = weight * 20;
+  // Safety floor: never below the resting expenditure (BMR), nor 1200 kcal (women) / 1500 kcal (men);
+  // capped by TDEE. Same floor as @workspace/nutrition (website, API). The speed screen keeps the chosen
+  // pace above it, so the app needs no extra deficit cap.
+  const minCal = Math.min(Math.max(bmr, isMale ? 1500 : 1200), tdee);
   const rawCalories = calories;
   calories = Math.max(calories, minCal);
   const isCaloriesClamped = rawCalories < minCal;

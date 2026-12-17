@@ -2,9 +2,15 @@
  * Shared calorie and macro maths for the website, the API and (later) the
  * mobile app. The formulas are the ones the app already ships in
  * `artifacts/dieta-ai/lib/nutrition.ts` (Mifflin-St Jeor BMR, activity
- * multiplier, ±0.5 kg/week by default, weight × 20 safety floor, rounding to
- * 10 kcal, protein 2.0/1.8 g per kg, fat 25 %, carbs the rest), so every
- * channel gives a customer the same number.
+ * multiplier, ±0.5 kg/week by default, rounding to 10 kcal, protein 2.0/1.8 g
+ * per kg, fat 25 %, carbs the rest).
+ *
+ * Safety rules (2026-12): the floor is the BMR, never under 1200 kcal for women /
+ * 1500 for men (weight × 20 gave 1100 kcal to a 55 kg woman — below what her
+ * body burns at rest); the app uses the same floor. The website and the API
+ * also cap the daily deficit / surplus at 20 % of TDEE (a flat 550 kcal is a
+ * third of a small woman's day); the app lets the user pick the pace instead
+ * and its speed screen keeps that pace above the floor.
  */
 
 export type Gender = "erkak" | "ayol";
@@ -52,6 +58,9 @@ export function macrosForCalories(
   return { protein, carbs, fat };
 }
 
+/** The biggest daily deficit / surplus, as a share of TDEE. */
+export const MAX_DELTA_SHARE = 0.2;
+
 export function calculateNutrition(input: NutritionInput): NutritionResult {
   const weight = input.weight;
   const height = input.height;
@@ -64,10 +73,11 @@ export function calculateNutrition(input: NutritionInput): NutritionResult {
   const activity = input.activityLevel && input.activityLevel > 0 ? input.activityLevel : 1.375;
   const tdee = bmr * activity;
 
-  const dailyDelta = (speed * 7700) / 7;
+  const dailyDelta = Math.min((speed * 7700) / 7, tdee * MAX_DELTA_SHARE);
   let calories = goal === "ozish" ? tdee - dailyDelta : goal === "oshirish" ? tdee + dailyDelta : tdee;
 
-  const minCal = weight * 20;
+  // Never below what the body burns at rest, nor the usual 1200 / 1500 kcal minimum (capped by TDEE).
+  const minCal = Math.min(Math.max(bmr, isMale ? 1500 : 1200), tdee);
   const rawCalories = calories;
   calories = Math.max(calories, minCal);
   calories = Math.round(calories / 10) * 10;
@@ -86,31 +96,42 @@ export function calculateNutrition(input: NutritionInput): NutritionResult {
 }
 
 export type RationId = "ozish" | "balans" | "sport";
+export type Sku = 1200 | 1400 | 1600 | 1900 | 2200 | 2500 | 2800;
 
 export interface RationMatch {
   ration: RationId;
   /** The kitchen's calorie SKU the customer gets. */
-  sku: 1200 | 1400 | 1600 | 1900 | 2200 | 2500;
+  sku: Sku;
 }
 
 /**
- * Maps a calorie target to the nearest meal-plan SKU. Ozish 1200–1400,
- * Balans 1600–1900, Sport 2200+; anything under 1200 gets 1200.
+ * The kitchen cooks one weekly menu; the six SKUs are its portion sizes, and the ration
+ * (Ozish / Balans / Sport) is the price tier a SKU belongs to.
  */
-/**
- * Website recommendation: the goal decides the ration (ozish → Ozish, saqlash → Balans,
- * oshirish → Sport), the calories pick the nearer of its two SKUs. Someone who wants to lose
- * weight is never pointed to a bigger ration. `matchRation` (calories only) stays as it was.
- */
-export function matchRationForGoal(goal: Goal | null | undefined, calories: number): RationMatch {
-  if (goal === "ozish") return { ration: "ozish", sku: calories < 1300 ? 1200 : 1400 };
-  if (goal === "saqlash") return { ration: "balans", sku: calories < 1750 ? 1600 : 1900 };
-  if (goal === "oshirish") return { ration: "sport", sku: calories < 2350 ? 2200 : 2500 };
-  return matchRation(calories);
+export const SKUS: readonly Sku[] = [1200, 1400, 1600, 1900, 2200, 2500, 2800];
+export function rationOfSku(sku: Sku): RationId {
+  return sku <= 1400 ? "ozish" : sku <= 1900 ? "balans" : "sport";
 }
 
+/** A SKU for losing weight stays at least 10 % under TDEE; one for gaining at least 10 % over it. */
+const SKU_MARGIN = 0.1;
+
+/**
+ * Website recommendation: the SKU nearest to the customer's own calorie target, from all of them.
+ * The goal only sets the direction: someone losing weight gets a SKU at least 10 % under what
+ * they burn (TDEE), someone gaining one at least 10 % over it. Without the TDEE the target
+ * itself is the limit (± 50 kcal).
+ */
+export function matchRationForGoal(goal: Goal | null | undefined, calories: number, tdee?: number): RationMatch {
+  let pool: readonly Sku[] = SKUS;
+  if (goal === "ozish") pool = SKUS.filter((k) => k <= (tdee ? tdee * (1 - SKU_MARGIN) : calories + 50));
+  else if (goal === "oshirish") pool = SKUS.filter((k) => k >= (tdee ? tdee * (1 + SKU_MARGIN) : calories - 50));
+  if (pool.length === 0) pool = goal === "oshirish" ? [SKUS[SKUS.length - 1]!] : [SKUS[0]!];
+  const sku = pool.reduce((best, k) => (Math.abs(k - calories) < Math.abs(best - calories) ? k : best));
+  return { ration: rationOfSku(sku), sku };
+}
+
+/** Calories only, no goal: the nearest SKU. */
 export function matchRation(calories: number): RationMatch {
-  if (calories < 1500) return { ration: "ozish", sku: calories < 1300 ? 1200 : 1400 };
-  if (calories < 2050) return { ration: "balans", sku: calories < 1750 ? 1600 : 1900 };
-  return { ration: "sport", sku: calories < 2350 ? 2200 : 2500 };
+  return matchRationForGoal(null, calories);
 }

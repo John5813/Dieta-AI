@@ -11,7 +11,7 @@ const TZ_OFFSET_MS = 5 * 60 * 60 * 1000;
 /** After this hour (Tashkent) tomorrow's deliveries are locked. */
 export const CUTOFF_HOUR = 18;
 
-export const SKUS: Record<RationKey, number[]> = { ozish: [1200, 1400], balans: [1600, 1900], sport: [2200, 2500] };
+export const SKUS: Record<RationKey, number[]> = { ozish: [1200, 1400], balans: [1600, 1900], sport: [2200, 2500, 2800] };
 export const SLOT_LABEL: Record<DeliverySlot, string> = { morning: "08:00–10:00", evening: "18:00–22:30" };
 
 /** YYYY-MM-DD for a moment, in Tashkent time. */

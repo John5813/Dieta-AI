@@ -12,7 +12,7 @@
     s4p: 'Taomlarimiz sog‘lom insonlar uchun. Javobingizga qarab sizga eng xavfsiz yo‘lni taklif qilamiz.',
     near: 'Sizning me’yoringiz {k} kkal — eng yaqin tayyor rasion {sku} kkal (farqi {d} kkal). Menejer kerak bo‘lsa porsiyani moslab beradi.',
     exact: 'Me’yoringiz rasionga to‘liq mos keladi.', result: 'Natija', q: 'Savol',
-    nearBig: 'Me’yoringiz {k} kkal, maqsadingizga mos {r} rasioni esa {sku} kkal (farqi {d} kkal). Menejer porsiyani qo‘shimchalar bilan (masalan, +Oqsil) moslab beradi.',
+    nearBig: 'Me’yoringiz {k} kkal, eng yaqin tayyor rasion esa {sku} kkal (farqi {d} kkal). Menejer porsiyani qo‘shimchalar bilan (masalan, +Oqsil) moslab beradi.',
     s5k: 'Natija tayyor', s5: 'Kunlik me’yoringiz hisoblandi', gateHint: 'Oqsil, yog‘, uglevod, sizga mos menyu va narxni ko‘rish uchun ma’lumot qoldiring.', gateBtn: 'Menyu va narxni ko‘rish',
     name: 'Ismingiz', phone: 'Telefon raqamingiz', consent: 'Tugmani bosib, ma’lumotlarim qayta ishlanishiga rozilik beraman.', privacy: 'Maxfiylik siyosati',
     s6: 'Sizga mos rasion tayyor', match: 'Sizga mos rasion', from: 'Narx', payTest: '1 kunlik sinov — buyurtma', subs: 'Uzoqroq obuna narxlari (1 hafta – 1 oy) →', mgr: 'Menejer bog‘lansin',
@@ -21,7 +21,7 @@
     contactH: 'Davom etamizmi?', contactHint: 'Ism va telefon faqat buyurtma berish yoki menyuni yuborish uchun kerak — natijani ko‘rish uchun shart emas.',
     sendMenu: 'Menejer qo‘ng‘iroq qilsin', sendMenuSub: 'menyu va narxlarni tushuntiradi',
     slHint: 'Raqamni bosib yozing yoki surgichni suring.', needVals: 'Yosh, bo‘y va vazningizni kiriting',
-    macroL: 'Rasion bo‘yicha kunlik', startL: 'Birinchi yetkazish kuni', addrHint: 'Buyurtma uchun tuman va manzil kerak — faqat Toshkent shahri ichida yetkazamiz.',
+    macroL: 'Kunlik me’yoringiz', startL: 'Birinchi yetkazish kuni', addrHint: 'Buyurtma uchun tuman va manzil kerak — faqat Toshkent shahri ichida yetkazamiz.',
     okMenu: 'Menejer tez orada telefon orqali bog‘lanib, sizga mos menyu va narxlarni tushuntirib beradi.',
     district: 'Tuman', districtPick: 'Tanlang', address: 'Manzil', optional: '(ixtiyoriy)', addressPh: 'Ko‘cha, uy, mo‘ljal',
     noteL: 'Allergiya yoki izoh', notePh: 'Masalan: yong‘oqqa allergiya, domofon 45', thumbHint: 'Taomni bosing — nomi chiqadi',
@@ -38,10 +38,10 @@
     contactH: 'Продолжим?', contactHint: 'Имя и телефон нужны только чтобы оформить заказ или получить меню — результат виден и без них.',
     sendMenu: 'Пусть менеджер позвонит', sendMenuSub: 'расскажет о меню и ценах', subs: 'Цены на подписку (неделя – месяц) →',
     slHint: 'Нажмите на число и введите или двигайте ползунок.', needVals: 'Укажите возраст, рост и вес',
-    macroL: 'По рациону в день', startL: 'Первый день доставки', addrHint: 'Для заказа нужны район и адрес — доставляем только по городу Ташкенту.',
+    macroL: 'Ваша норма в день', startL: 'Первый день доставки', addrHint: 'Для заказа нужны район и адрес — доставляем только по городу Ташкенту.',
     okMenu: 'Менеджер скоро позвонит и расскажет о подходящем меню и ценах.',
     noteL: 'Аллергия или комментарий', notePh: 'Например: аллергия на орехи, домофон 45', thumbHint: 'Нажмите на блюдо — появится название',
-    nearBig: 'Ваша норма {k} ккал, а рацион «{r}» под вашу цель — {sku} ккал (разница {d} ккал). Менеджер подгонит порции добавками (например, +Белок).',
+    nearBig: 'Ваша норма {k} ккал, а ближайший готовый рацион — {sku} ккал (разница {d} ккал). Менеджер подгонит порции добавками (например, +Белок).',
     exact: 'Ваша норма полностью совпадает с рационом.', okQ: 'Менеджер скоро позвонит, подтвердит заказ и пришлёт ссылку на оплату через Payme, Click или Uzum.', result: 'Результат', q: 'Вопрос'
   };
   function tr(k) { return K.lang === 'ru' ? (RUX[k] != null ? RUX[k] : K.RU[k] != null ? K.RU[k] : UZ[k]) : UZ[k]; }
@@ -53,23 +53,29 @@
   var DEF = { age: 30, height: 165, weight: 70 };
   var S = { step: 0, gender: null, goal: null, age: null, height: null, weight: null, start: null, act: null, risk: null, name: '', phone: '', district: '', address: '', note: '', slot: 'morning', meals: 5, lead: null, result: null, sending: false, err: '', done: null };
 
-  // Same formula as @workspace/nutrition (and the mobile app); the server recomputes it.
+  // Same formula as @workspace/nutrition (calculateNutrition); the server recomputes it.
   function calc() {
-    var w = S.weight, h = S.height, a = S.age;
-    var bmr = S.gender === 1 ? 10 * w + 6.25 * h - 5 * a + 5 : 10 * w + 6.25 * h - 5 * a - 161;
+    var w = S.weight, h = S.height, a = S.age, male = S.gender === 1;
+    var bmr = male ? 10 * w + 6.25 * h - 5 * a + 5 : 10 * w + 6.25 * h - 5 * a - 161;
     var tdee = bmr * (S.act == null ? 1.375 : ACT[S.act]);
-    var delta = (0.5 * 7700) / 7;
+    // ±0.5 kg a week, but never more than 20 % of the day's expenditure.
+    var delta = Math.min((0.5 * 7700) / 7, tdee * 0.2);
     var c = S.goal === 0 ? tdee - delta : S.goal === 2 ? tdee + delta : tdee;
-    c = Math.max(c, w * 20); c = Math.round(c / 10) * 10;
+    // Never below the resting expenditure (BMR) nor 1200 kcal (women) / 1500 kcal (men).
+    c = Math.max(c, Math.min(Math.max(bmr, male ? 1500 : 1200), tdee)); c = Math.round(c / 10) * 10;
     var p = Math.round(w * (S.goal === 0 ? 2.0 : 1.8)), f = Math.round((c * 0.25) / 9);
     return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories: c, protein: p, fat: f, carbs: Math.max(Math.round((c - p * 4 - f * 9) / 4), 0) };
   }
-  // The goal decides the ration (lose weight → Ozish, keep → Balans, gain → Sport); calories pick its nearer
-  // option. Same rule as the server (matchRationForGoal) — someone losing weight never gets a bigger ration.
-  function match(k) {
-    if (S.goal === 0) return { ration: 'ozish', sku: k < 1300 ? 1200 : 1400 };
-    if (S.goal === 1) return { ration: 'balans', sku: k < 1750 ? 1600 : 1900 };
-    return { ration: 'sport', sku: k < 2350 ? 2200 : 2500 };
+  // One menu, seven portion sizes: the SKU nearest to the visitor's own calories. The goal only sets the
+  // direction: losing weight → at least 10 % under TDEE, gaining → at least 10 % over it.
+  // Same rule as the server (matchRationForGoal); the ration is the price tier the SKU belongs to.
+  var ALL = [1200, 1400, 1600, 1900, 2200, 2500, 2800];
+  function match(k, tdee) {
+    if (tdee == null) tdee = calc().tdee;
+    var pool = S.goal === 0 ? ALL.filter(function (x) { return x <= tdee * 0.9; }) : S.goal === 2 ? ALL.filter(function (x) { return x >= tdee * 1.1; }) : ALL;
+    if (!pool.length) pool = [S.goal === 2 ? 2800 : 1200];
+    var sku = pool.reduce(function (b, x) { return Math.abs(x - k) < Math.abs(b - k) ? x : b; });
+    return { ration: sku <= 1400 ? 'ozish' : sku <= 1900 ? 'balans' : 'sport', sku: sku };
   }
   function bodySet() { return S.age != null && S.height != null && S.weight != null; }
   function ready() { return S.gender != null && S.goal != null && S.step > 2 && S.act != null; }
@@ -114,7 +120,7 @@
         r = S.result || calc();
         var m = S.result ? { ration: S.result.ration, sku: S.result.sku } : match(r.calories);
         var price = K.CFG.prices[m.ration], rn = D.rations[m.ration][0];
-        var T = K.MACROS[m.sku];
+        var T = { p: r.protein, f: r.fat, c: r.carbs };
         var bars = [[D.P, T.p, '#1E6B3A'], [D.F, T.f, '#FF6A3D'], [D.C, T.c, '#8FA898']].map(function (b) {
           return '<div class="brow" style="grid-template-columns:96px minmax(0,1fr) 60px;font-size:14px"><b style="font-weight:600">' + b[0] + '</b><span class="bar" style="height:10px"><i style="width:' + Math.min(100, Math.round(b[1] / 300 * 100)) + '%;background:' + b[2] + '"></i></span><span class="m" style="text-align:right;font-weight:600">' + b[1] + ' ' + D.g + '</span></div>';
         }).join('');
@@ -128,7 +134,7 @@
         return '<div class="result"><div style="display:flex;flex-direction:column;gap:14px">' +
           '<span class="kick">' + D.kick + (S.name ? ' · ' + K.esc(S.name) : '') + '</span><h1 class="qh s">' + tr('s6') + '</h1>' +
           '<div class="big-k" style="border-bottom:0;padding-bottom:0"><b>' + K.fmt(r.calories) + '</b><span class="m" style="font-size:14px">' + tr('kcalDay') + '</span></div>' +
-          '<span class="mt">' + tr('macroL') + ' (' + rn + ' ' + m.sku + ' ' + D.kcal + ')</span><div class="bars" style="gap:12px">' + bars + '</div>' + risk +
+          '<span class="mt">' + tr('macroL') + '</span><div class="bars" style="gap:12px">' + bars + '</div>' + risk +
           // The recommendation sits under the numbers; the contact form has the right column to itself.
           '<div class="rec"><span class="mt">' + tr('match') + '</span><div class="row"><span class="nm">' + rn + '</span><span class="m" style="font-weight:600">' + m.sku + ' ' + D.kcal + '</span></div>' +
           '<span class="near">' + (Math.abs(r.calories - m.sku) <= 20 ? tr('exact') : (Math.abs(r.calories - m.sku) > 300 ? tr('nearBig') : tr('near')).replace('{k}', K.fmt(r.calories)).replace('{sku}', m.sku).replace('{d}', K.fmt(Math.abs(r.calories - m.sku))).replace('{r}', rn)) + '</span>' +
@@ -190,7 +196,7 @@
   }
 
   function renderLabel() {
-    var D = K.d(), rd = ready() && bodySet(), r = rd ? calc() : null, unlocked = S.step >= 5 && rd, T = unlocked ? K.MACROS[match(r.calories).sku] : null;
+    var D = K.d(), rd = ready() && bodySet(), r = rd ? calc() : null, unlocked = S.step >= 5 && rd, T = unlocked ? { p: r.protein, f: r.fat, c: r.carbs } : null;
     var rows = [
       S.gender == null ? null : D.genders[S.gender],
       S.goal == null ? null : D.goals[S.goal][1],

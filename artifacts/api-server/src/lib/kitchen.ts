@@ -7,7 +7,7 @@ import { db, kitchenExtrasTable, kitchenMenuTable, type ExtraItem, type KitchenE
 import { logger } from "./logger";
 import { MEAL_SETS, mealsText, type MealCount } from "./meals";
 
-export const SKU_LIST = [1200, 1400, 1600, 1900, 2200, 2500] as const;
+export const SKU_LIST = [1200, 1400, 1600, 1900, 2200, 2500, 2800] as const;
 export const MEALS = [
   { label: "Nonushta", time: "08:00" },
   { label: "Perekus", time: "11:00" },
@@ -23,6 +23,7 @@ export const ROLE_LABEL: Record<string, string> = { protein: "Asosiy oqsil", sid
 const KC: Record<number, number[]> = {
   1200: [280, 120, 380, 110, 310], 1400: [320, 140, 440, 130, 370], 1600: [360, 170, 500, 160, 410],
   1900: [430, 200, 590, 190, 490], 2200: [480, 250, 680, 240, 550], 2500: [550, 280, 770, 270, 630],
+  2800: [615, 315, 860, 300, 710],
 };
 
 // ── seed: special portions ──
@@ -61,6 +62,16 @@ const WEEK: string[][] = [
   ["omlet", "yog", "beef", "tofu", "salmon"], // Juma
   ["oat", "tvo", "turkey", "nut", "chick2"], // Shanba
 ];
+/**
+ * Grams of a product for a SKU. Menus saved before a SKU existed (2800 was added later) have no
+ * grams for it: scale the nearest smaller SKU that has them by the calories.
+ */
+export function gramsFor(grams: Record<string, number>, sku: number): number {
+  const own = Number(grams[String(sku)]);
+  if (Number.isFinite(own) && String(sku) in grams) return own;
+  const base = [...SKU_LIST].reverse().find((k) => k < sku && Number(grams[String(k)]) > 0);
+  return base ? Math.round((Number(grams[String(base)]) * sku) / base / 5) * 5 : 0;
+}
 export function seedGrams(base: number, ref: number, meal: number): Record<string, number> {
   const g: Record<string, number> = {};
   for (const sku of SKU_LIST) g[String(sku)] = Math.max(5, Math.round((base * KC[sku]![meal]!) / ref / 5) * 5);
@@ -86,8 +97,13 @@ export async function seedKitchen(): Promise<void> {
 export async function loadExtras(): Promise<KitchenExtra[]> {
   return db.select().from(kitchenExtrasTable).orderBy(asc(kitchenExtrasTable.sort), asc(kitchenExtrasTable.code));
 }
+/** The weekly menu; a SKU added after a dish was saved gets grams scaled from the nearest smaller one. */
 export async function loadMenu(): Promise<KitchenMeal[]> {
-  return db.select().from(kitchenMenuTable).orderBy(asc(kitchenMenuTable.weekday), asc(kitchenMenuTable.meal));
+  const rows = await db.select().from(kitchenMenuTable).orderBy(asc(kitchenMenuTable.weekday), asc(kitchenMenuTable.meal));
+  return rows.map((m) => ({
+    ...m,
+    items: m.items.map((it) => ({ ...it, grams: Object.fromEntries(SKU_LIST.map((k) => [String(k), gramsFor(it.grams, k)])) })),
+  }));
 }
 
 export function extraLabel(e: ExtraItem): string {
@@ -200,7 +216,7 @@ export function kitchenReport(day: string, rowsIn: KitchenRow[], menu: KitchenMe
       for (const r of rows.filter((x) => mealSet(x.meals).includes(m.meal))) {
         const f = portionFactor(it.role, r.extras, catalog);
         bump(p.portions, r.deliverySlot, f);
-        bump(p.grams, r.deliverySlot, f * (Number(it.grams[String(r.sku)]) || 0));
+        bump(p.grams, r.deliverySlot, f * gramsFor(it.grams, r.sku));
       }
       pmap.set(key, p);
     }

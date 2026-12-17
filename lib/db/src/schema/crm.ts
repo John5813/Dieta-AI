@@ -133,7 +133,7 @@ export const ordersTable = pgTable(
     source: text("source").notNull(),
     /** ozish | balans | sport */
     ration: text("ration").notNull(),
-    /** Kitchen calorie SKU: 1200, 1400, 1600, 1900, 2200, 2500. */
+    /** Kitchen calorie SKU: 1200, 1400, 1600, 1900, 2200, 2500, 2800. */
     sku: integer("sku").notNull(),
     /** d3 | w1 | w2 | w3 | w4 | m1 */
     plan: text("plan").notNull(),
