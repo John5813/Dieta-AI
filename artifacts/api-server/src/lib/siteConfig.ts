@@ -13,7 +13,7 @@ import { paymentsForSite } from "./checkout/providers";
  *   MERCHANT_LEGAL_NAME, MERCHANT_INN, MERCHANT_ADDRESS               seller details (footer, offer)
  *   SITE_DELIVERY_UZ / SITE_DELIVERY_RU                               delivery area and price text
  *   SITE_KITCHEN_UZ/RU, SITE_DIETITIAN_UZ/RU, SITE_INSTAGRAM_URL       trust block; hidden while empty
- *   SITE_REVIEWS='[{"name":"Dilnoza","text":"...","textRu":"...","result":"-6 kg","photo":"https://..."}]'
+ *   SITE_REVIEWS='[{"name":"Dilnoza","text":"...","textRu":"...","result":"-6 kg","photo":"https://..."},{"name":"Aziz","shot":"https://...chat.jpg"}]'
  *                                                                      real customer reviews (with their consent);
  *                                                                      the "Mijozlarimiz fikri" block is hidden while empty
  */
@@ -65,7 +65,8 @@ function cleanUrl(v: string | undefined): string {
   return /^https:\/\/[^\s"'<>]+$/.test(s) ? s : "";
 }
 
-export interface SiteReview { name: string; text: string; textRu: string; result: string; photo: string }
+/** A real review: text (with an optional photo) or `shot`, a screenshot of the real chat with the customer. */
+export interface SiteReview { name: string; text: string; textRu: string; result: string; photo: string; shot: string }
 
 /** Real customer reviews from SITE_REVIEWS (JSON array). Anything malformed is dropped; at most 6. */
 export function readReviews(raw = process.env["SITE_REVIEWS"]): SiteReview[] {
@@ -80,8 +81,8 @@ export function readReviews(raw = process.env["SITE_REVIEWS"]): SiteReview[] {
   };
   return list
     .map((r) => (r && typeof r === "object" ? (r as Record<string, unknown>) : {}))
-    .map((r) => ({ name: str(r["name"], 40), text: str(r["text"], 300), textRu: str(r["textRu"], 300), result: str(r["result"], 20), photo: photo(r["photo"]) }))
-    .filter((r) => r.name && (r.text || r.textRu))
+    .map((r) => ({ name: str(r["name"], 40), text: str(r["text"], 300), textRu: str(r["textRu"], 300), result: str(r["result"], 20), photo: photo(r["photo"]), shot: photo(r["shot"]) }))
+    .filter((r) => r.name && (r.text || r.textRu || r.shot))
     .slice(0, 6);
 }
 
