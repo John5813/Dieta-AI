@@ -6,6 +6,7 @@
 
   // Uzbek texts for the quiz (Russian ones live in i18n.js → K.RU).
   var UZ = {
+    ofHint: 'Administratorimiz qo‘ng‘iroq qilib, manzil va yetkazish vaqtini o‘zi aniqlaydi.',
     back: 'Orqaga', next: 'Davom etish', labelDef: 'Kaloriya yorlig‘i', intro: '6 ta savol, 30 soniya. Ilova yuklash shart emas.',
     s0k: '1 / 6 savol', s0: 'Jinsingiz', s1k: '2 / 6 savol', s1: 'Maqsadingiz qanday?', s2k: '3 / 6 savol', s2: 'Yosh, bo‘y va vazn',
     stk: '4 / 6 savol', st: 'Vazningiz va maqsadingiz', stKeep: 'Vazningiz holati',
@@ -298,21 +299,7 @@
       '<span style="font-size:13px;line-height:1.45;color:var(--muted)">' + tr('contactHint') + '</span>' +
       '<div class="fld"><label for="gName">' + tr('name') + '</label><input id="gName" class="inp" name="name" autocomplete="given-name" maxlength="60" value="' + K.esc(S.name) + '" placeholder="' + NAME_PH[K.lang] + '"></div>' +
       '<div class="fld"><label for="gPhone">' + tr('phone') + '</label><div class="pfx"><span>+998</span><input id="gPhone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="90 123 45 67" value="' + K.phoneFmt(S.phone) + '"></div></div>' +
-      '<fieldset class="slots"><legend>' + tr('slotLabel') + '</legend>' +
-        '<label class="slot"><input type="radio" name="deliverySlot" value="morning"' + (S.slot !== 'evening' ? ' checked' : '') + '><span><b>' + tr('slotM') + '</b><small>08:00–10:00</small></span></label>' +
-        '<label class="slot"><input type="radio" name="deliverySlot" value="evening"' + (S.slot === 'evening' ? ' checked' : '') + '><span><b>' + tr('slotE') + '</b><small>18:00–22:30</small></span></label></fieldset>' +
-      // 5 meals is the standard; 4 drops the 16:30 snack, 3 drops both snacks.
-      '<fieldset class="q-meals"><legend>' + D.mRow + '</legend>' + [5, 4, 3].map(function (n) {
-        return '<label class="slot"><input type="radio" name="meals" value="' + n + '"' + (S.meals === n ? ' checked' : '') + '><span><b>' + D.mOpt[n] + '</b><small>' + D.mSub[n] + '</small></span></label>';
-      }).join('') + '</fieldset>' +
-      '<p class="m-note js-qm-note"' + (S.meals === 5 ? ' hidden' : '') + '>' + K.esc(K.mealNote(S.meals)) + '</p>' +
-      '<p class="fld-hint">' + tr(K.online() ? 'addrHint' : 'addrHintOpt') + '</p>' +
-      '<div class="fld"><label for="gDistrict">' + tr('district') + '</label><select id="gDistrict" class="inp" name="district"><option value="">' + tr('districtPick') + '</option>' +
-        DISTRICTS.map(function (d) { return '<option value="' + d[0] + '"' + (S.district === d[0] ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('') + '</select></div>' +
-      '<div class="fld"><label for="gStart">' + tr('startL') + '</label><select id="gStart" class="inp" name="startDate">' +
-        days.map(function (d, i) { return '<option value="' + d + '"' + (S.start === d ? ' selected' : '') + '>' + K.esc(K.dayLabel(d)) + (i === 0 ? ' — ' + D.nearest : '') + '</option>'; }).join('') + '</select></div>' +
-      '<div class="fld"><label for="gAddress">' + tr('address') + '</label><input id="gAddress" class="inp" name="address" autocomplete="street-address" maxlength="200" value="' + K.esc(S.address) + '" placeholder="' + tr('addressPh') + '"></div>' +
-      '<div class="fld"><label for="gNote">' + tr('noteL') + ' <span class="opt-l">' + tr('optional') + '</span></label><textarea id="gNote" class="inp" name="note" maxlength="500" rows="2" placeholder="' + tr('notePh') + '">' + K.esc(S.note) + '</textarea></div>' +
+      '<p class="of-hint">' + tr('ofHint') + '</p>' +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<span class="err js-err" role="alert">' + K.esc(S.err) + '</span>' + btns +
       '<span class="consent">' + tr('consent') + ' <a href="/privacy">' + tr('privacy') + '</a></span></form>';
@@ -391,18 +378,15 @@
     var slotEl = document.querySelector('.js-contact input[name=deliverySlot]:checked');
     if (slotEl) S.slot = slotEl.value;
     if (S.name.length < 2 || S.phone.length !== 9) { S.err = D.errContact; var e = $('.js-err'); if (e) e.textContent = S.err; if (nameEl && S.name.length < 2) nameEl.focus(); else if (phoneEl) phoneEl.focus(); return; }
-    if (K.online() && intent !== 'manager' && (!S.district || S.address.trim().length < 3)) {
-      S.err = D.errAddr; var e2 = $('.js-err'); if (e2) e2.textContent = S.err; var f2 = S.district ? $('#gAddress') : $('#gDistrict'); if (f2) f2.focus(); return;
-    }
     if (S.sending) return;
     S.sending = true; S.err = ''; render(false);
     var mm = S.result ? { ration: S.result.ration, sku: S.result.sku } : match(calc().calories), ration = mm.ration;
     var plan = intent === 'test_drive' ? 'd1' : undefined, start = intent === 'manager' ? undefined : S.start;
     var a = K.attribution(), hp = document.querySelector('.js-contact input[name=website]');
     var req = S.lead
-      ? K.post('/api/v1/leads/' + S.lead.id + '/intent', { key: S.lead.key, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, startDate: start, deliverySlot: S.slot, district: S.district, address: S.address, note: S.note })
+      ? K.post('/api/v1/leads/' + S.lead.id + '/intent', { key: S.lead.key, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, district: S.district, address: S.address, note: S.note })
       : K.post('/api/v1/leads', {
-          name: S.name, phone: S.phone, lang: K.lang, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, startDate: start, deliverySlot: S.slot,
+          name: S.name, phone: S.phone, lang: K.lang, intent: intent, plan: plan, planRation: ration, planSku: mm.sku, meals: S.meals, 
           district: S.district, address: S.address.trim().slice(0, 200), note: S.note.trim().slice(0, 500), website: hp ? hp.value : '',
           quiz: { gender: S.gender === 1 ? 'erkak' : 'ayol', goal: GOALS[S.goal], age: S.age, height: S.height, weight: S.weight, targetWeight: target(), activity: ACT[S.act], healthRisk: S.risk === 1 },
           utm: a.utm, ad: a.ad, referrer: a.referrer, landingPath: a.landingPath
@@ -418,7 +402,8 @@
         K.goal('quiz_lead');
       }
       S.done = intent;
-      if (intent === 'test_drive' && S.lead && K.online()) {
+      // Name + phone only: the administrator calls back, so no online checkout step here.
+      if (false) {
         var Dk = K.d(), pt = K.planTotal(ration, 'd1', S.meals);
         S.ck = K.checkout.create({
           leadId: S.lead.id, key: S.lead.key,

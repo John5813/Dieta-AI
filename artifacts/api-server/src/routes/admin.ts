@@ -528,8 +528,12 @@ adminApi.patch("/admin/orders/:id", async (req, res) => {
   if (!Object.keys(data).length) { bad(res, "O‘zgarish yo‘q"); return; }
 
   // New meal count or ration without a typed price → the standard day price for it (5-meal price minus the 3/4-meal discount).
-  if (("meals" in data || "ration" in data) && !("pricePerDay" in data)) {
-    data["pricePerDay"] = mealPrice(getSiteConfig().prices[(data["ration"] ?? order.ration) as RationKey], (data["meals"] ?? order.meals) as number);
+  // A 1-day trial (d1) keeps the fixed trial price instead.
+  const isTrial = ((data["plan"] ?? order.plan) as PlanKey) === "d1";
+  if (("meals" in data || "ration" in data || ("plan" in data && isTrial)) && !("pricePerDay" in data)) {
+    data["pricePerDay"] = isTrial
+      ? getSiteConfig().trialPrice
+      : mealPrice(getSiteConfig().prices[(data["ration"] ?? order.ration) as RationKey], (data["meals"] ?? order.meals) as number);
   }
   // Price follows plan / days / ration / price / special-portion / meal changes. A new plan resets the day count unless days are given.
   if ("plan" in data || "ration" in data || "pricePerDay" in data || "daysTotal" in data || "extrasPerDay" in data || "meals" in data) {

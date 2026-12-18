@@ -8,12 +8,12 @@
     navHow: 'Как это работает', orderNow: 'Заказать', heroH: '5 диетических блюд каждый день — до вашей двери',
     heroSub: 'Калории посчитаны до грамма. Доставляем каждый день по Ташкенту.',
     trialL: 'Пробный день', firstOrder: 'Первый заказ', tgWrite: 'Написать в Telegram',
-    t1: '5 приёмов пищи', t2: 'Привозим утром', t3: 'На каждом контейнере ккал / белки / жиры / углеводы',
+    t1: '5 приёмов пищи', t2: 'Привозим утром и вечером', t3: 'На каждом контейнере ккал / белки / жиры / углеводы',
     rationsQ: 'Какой рацион вам подходит?', rationsSub2: 'Блюда одни и те же — размер порции зависит от вашей нормы калорий.',
     notSure: 'Не знаете, какой подходит? Рассчитайте свою норму', howH: 'Как это работает?',
     h1t: 'Выберите рацион', h1p: 'По калорийности: лёгкий, средний или сытный. Не знаете — посчитаем за 30 секунд.',
     h2t: 'Оставьте номер — менеджер позвонит', h2p: 'Подтвердим адрес и дату начала. Заказ на завтра — до 18:00.',
-    h3t: 'Утром еда у вашей двери', h3p: '08:00–10:00 или 18:00–22:30 — в термосумке, с этикеткой на каждом контейнере.',
+    h3t: 'Утром или вечером еда у вашей двери', h3p: '08:00–10:00 или 18:00–22:30 — в термосумке, с этикеткой на каждом контейнере.',
     fact1: 'До 18:00 можно поставить завтрашний день на паузу — день переносится в конец подписки',
     fact2: 'Кухня-партнёр готовит свежее каждый день', revH: 'Отзывы клиентов',
     calcH: 'Рассчитайте свою норму калорий за 30 секунд', calcP: 'Приложение скачивать не нужно. Вместе с результатом покажем подходящий рацион.',
@@ -21,7 +21,7 @@
     cAge: 'Возраст', cW: 'Вес', calcBtn: 'Рассчитать',
     fq1: 'Доставляете в воскресенье?', fa1: 'Нет, воскресенье — выходной. С понедельника по субботу доставляем утром 08:00–10:00 или вечером 18:00–22:30. Поэтому 1 неделя = 6 дней доставки.',
     fq2: 'Можно поставить день на паузу?', fq3: 'Как оплатить?',
-    bandH: 'Начните завтра с утра', bandP: 'Оставьте номер — оформим заказ за минуту.', bandBtn: 'Оставить заявку',
+    bandH: 'Начните завтра с утра', bandP: 'Оставьте номер — наш администратор сам вам позвонит.', bandBtn: 'Оставить заявку', ofHint: 'Наш администратор позвонит и сам уточнит адрес и время доставки.',
     fromW: '', perDayL: 'пробный день', pickH: 'Изменить рацион, калории и срок',
     nav0: 'Рационы', nav1: 'Меню', nav2: 'Цены', nav3: 'Пауза', nav4: 'Вопросы',
     tab0: 'Рационы', tab1: 'Меню', tab2: 'Цены', tab3: 'Доставка', tab4: 'Вопросы',
@@ -156,6 +156,7 @@
 
   var CFG = window.KALORIA || {};
   CFG.prices = CFG.prices || { ozish: 159000, balans: 179000, sport: 209000 };
+  CFG.trialPrice = +CFG.trialPrice || 120000;
   CFG.discounts = CFG.discounts || { d1: 0, d3: 0, w1: 0, w2: 3, w3: 5, w4: 7, m1: 10 };
   CFG.planDays = CFG.planDays || { d1: 1, d3: 3, w1: 6, w2: 12, w3: 18, w4: 24, m1: 26 };
   // 4 / 3 meals: percent off the 5-meal day price (−10% / −20%; set in the CRM).
@@ -309,7 +310,8 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fdate(d) { var D = DATA[lang]; return lang === 'uz' ? d.getDate() + '-' + D.months[d.getMonth()] : d.getDate() + ' ' + D.months[d.getMonth()]; }
   function planTotal(ration, plan, meals) {
-    var days = CFG.planDays[plan], price = mealPrice(CFG.prices[ration], meals || 5), disc = CFG.discounts[plan] || 0;
+    // The 1-day trial has one fixed price for any ration (SITE_TRIAL_PRICE on the server).
+    var days = CFG.planDays[plan], price = plan === 'd1' ? CFG.trialPrice : mealPrice(CFG.prices[ration], meals || 5), disc = CFG.discounts[plan] || 0;
     var gross = days * price; var total = Math.round(gross * (1 - disc / 100) / 1000) * 1000;
     return { days: days, price: price, disc: disc, gross: gross, total: total, meals: +meals || 5, mealPct: (+meals === 4 || +meals === 3) ? (+CFG.mealDiscounts[meals] || 0) : 0 };
   }

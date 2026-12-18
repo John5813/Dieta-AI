@@ -74,23 +74,6 @@
     }).join('');
   }
 
-  // Ration, calories, meals and term live inside the order form ("o‘zgartirish").
-  function renderPick() {
-    var D = K.d(), plan = PLANS[S.plan], ration = RATIONS[S.ration], pt = K.planTotal(ration, plan, S.meals);
-    $('.js-rseg').innerHTML = RATIONS.map(function (id, i) { return '<button type="button" data-ration="' + i + '" aria-pressed="' + (S.ration === i) + '">' + D.rations[id][0] + '</button>'; }).join('');
-    $('.js-kseg').innerHTML = SKUS[ration].map(function (k) { return '<button type="button" data-psku="' + k + '" aria-pressed="' + (S.sku === k) + '">' + k + '</button>'; }).join('');
-    // 5 meals is the standard; 4 / 3 meals show the configured discount.
-    $('.js-mseg').innerHTML = [5, 4, 3].map(function (n) { return '<button type="button" data-meals="' + n + '" aria-pressed="' + (S.meals === n) + '">' + D.mOpt[n] + '</button>'; }).join('');
-    var mn = $('.js-m-note'); mn.textContent = K.mealNote(S.meals); mn.hidden = S.meals === 5;
-    $('.js-tiles').innerHTML = PLANS.map(function (p, i) {
-      var disc = K.CFG.discounts[p] || 0, trial = p === 'd1';
-      return '<button type="button" class="tile" data-plan="' + i + '" aria-pressed="' + (S.plan === i) + '"><b>' + D.plans[p] + '</b>' + (trial ? '<span class="tag">' + D.testTag + '</span>' : '') +
-        '<span class="ts">' + (trial ? K.fmt(K.planTotal(ration, 'd1', S.meals).total) + ' ' + D.sum : K.CFG.planDays[p] + ' ' + D.daysW + (disc ? ' · −' + disc + '%' : '')) + '</span></button>';
-    }).join('');
-    $('.js-test-note').style.display = plan === 'd1' ? '' : 'none';
-    return pt;
-  }
-
   // ── order modal ──
   var lastFocus = null;
   function openModal(m) {
@@ -112,7 +95,7 @@
   }
   // Texts that depend on the request type and the current selection (also re-run on language change).
   function orderTexts() {
-    renderPick(); syncCtx();
+    syncCtx();
     var D = K.d(), intent = orderCtx.intent, pt = K.planTotal(orderCtx.planRation, orderCtx.plan, orderCtx.meals);
     $('.js-of-kicker').textContent = D.ofKick[intent];
     $('.js-of-title').textContent = D.ofTitle[intent];
@@ -129,16 +112,7 @@
     if (opts.trial) S.plan = 0;
     orderCtx = { intent: intent };
     orderTexts();
-    $('.js-pick').open = !!opts.openPick;
     $('.js-of-fields').style.display = ''; $('.js-of-ok').style.display = 'none'; $('.js-of-err').textContent = '';
-    var ck = $('.js-of-checkout'); ck.style.display = 'none'; ck.innerHTML = '';
-    var sel = $('#ofStart'), keep = sel.value;
-    sel.innerHTML = K.startDays(7).map(function (d, i) { return '<option value="' + d + '">' + K.esc(K.dayLabel(d)) + (i === 0 ? ' — ' + K.d().nearest : '') + '</option>'; }).join('');
-    if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
-    // Name + phone are enough to leave a request. District and address are required only when the order
-    // goes straight to online payment (K.online()); otherwise the manager confirms them on the call.
-    var mgr = intent === 'manager', pay = K.online() && !mgr;
-    $('.js-start-fld').hidden = mgr; $('.js-addr-opt').hidden = pay; $('.js-dist-opt').hidden = pay;
     var last = K.lastLead();
     if (last && !$('#ofName').value) { $('#ofName').value = last.name || ''; $('#ofPhone').value = K.phoneFmt(K.phoneDigits(last.phone)); }
     if (opts.phone) $('#ofPhone').value = K.phoneFmt(opts.phone);
@@ -156,38 +130,22 @@
     K.goal('band_submit');
     openOrder('test_drive', { trial: true, phone: d.length ? d : '' });
   });
+  // Name + phone only: the administrator calls back and agrees the address, delivery time and payment.
   $('.js-order-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var D = K.d(), f = e.target, name = f.name.value.trim(), digits = K.phoneDigits(f.phone.value), btn = $('.js-of-submit');
-    var district = f.district.value, address = f.address.value.trim().slice(0, 200), note = f.note.value.trim().slice(0, 500);
-    var slot = (f.querySelector('input[name=deliverySlot]:checked') || {}).value || 'morning';
     if (name.length < 2 || digits.length !== 9) { $('.js-of-err').textContent = D.errContact; return; }
-    var pay = K.online() && orderCtx.intent !== 'manager';
-    if (pay && (!district || address.length < 3)) { $('.js-of-err').textContent = D.errAddr; (district ? f.address : f.district).focus(); return; }
-    var startDate = orderCtx.intent !== 'manager' ? f.startDate.value : undefined;
     btn.disabled = true; $('.js-of-err').textContent = '';
     var a = K.attribution(), last = K.lastLead();
+    var choice = { intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals };
     var req = last && last.phone === '+998' + digits
-      ? K.post('/api/v1/leads/' + last.id + '/intent', { key: last.key, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, startDate: startDate, district: district, address: address, note: note, deliverySlot: slot })
-      : K.post('/api/v1/leads', { name: name, phone: digits, lang: K.lang, intent: orderCtx.intent, plan: orderCtx.plan, planRation: orderCtx.planRation, planSku: orderCtx.planSku, meals: orderCtx.meals, startDate: startDate, district: district, address: address, note: note, deliverySlot: slot, website: f.website.value, utm: a.utm, ad: a.ad, referrer: a.referrer, landingPath: a.landingPath });
+      ? K.post('/api/v1/leads/' + last.id + '/intent', Object.assign({ key: last.key }, choice))
+      : K.post('/api/v1/leads', Object.assign({ name: name, phone: digits, lang: K.lang, website: f.website.value, utm: a.utm, ad: a.ad, referrer: a.referrer, landingPath: a.landingPath }, choice));
     req.then(function (r) {
       btn.disabled = false;
       if (!r.ok) { $('.js-of-err').textContent = (r.data && r.data.error) || D.errNet; return; }
       if (r.data && r.data.key) K.saveLead({ id: r.data.id, key: r.data.key, name: name, phone: '+998' + digits });
-      $('.js-of-fields').style.display = 'none';
-      // No online payment yet: the request is with the manager, who calls back.
-      if (!pay) { $('.js-of-ok').style.display = ''; }
-      else {
-        // Test box / subscription: check the delivery point, then pay online (Payme / Click / Uzum).
-        var lead = r.data && r.data.key ? r.data : last, pt = K.planTotal(orderCtx.planRation, orderCtx.plan, orderCtx.meals);
-        var ckBox = $('.js-of-checkout'); ckBox.style.display = '';
-        K.checkout.create({
-          leadId: lead.id, key: lead.key,
-          summary: [[D.ofChoice, D.rations[orderCtx.planRation][0] + ' · ' + orderCtx.planSku + ' ' + D.kcal + ' · ' + D.mOpt[orderCtx.meals]], [D.plans[orderCtx.plan], pt.days + ' ' + D.daysW], [D.start, K.dayLabel(startDate)]],
-          total: K.fmt(pt.total) + ' ' + D.sum,
-          onDone: function () { K.goal('checkout_paid'); }
-        }).render(ckBox);
-      }
+      $('.js-of-fields').style.display = 'none'; $('.js-of-ok').style.display = '';
       // Shown together with "So‘rovingiz qabul qilindi": the conversion Facebook ads optimise for.
       var leadId = r.data && r.data.key ? r.data.id : last && last.id;
       K.track('Lead', { content_name: orderCtx.intent, content_category: orderCtx.planRation + '_' + orderCtx.plan }, leadId ? 'lead-' + leadId : undefined);
@@ -221,11 +179,6 @@
     if (t.dataset.cgo != null) { C.goal = +t.dataset.cgo; calcSync(); return; }
     if (t.dataset.tier != null) { S.tier = +t.dataset.tier; renderMenu(); return; }
     if (t.classList.contains('js-pick-r')) { var i = +t.dataset.pr; S.sku = SKUS[RATIONS[i]][0]; openOrder('test_drive', { ration: i, trial: true }); K.goal('ration_pick_' + RATIONS[i]); return; }
-    // Choices inside the order form
-    if (t.dataset.psku != null) { S.sku = +t.dataset.psku; orderTexts(); return; }
-    if (t.dataset.meals != null) { S.meals = +t.dataset.meals; orderTexts(); return; }
-    if (t.dataset.ration != null && t.closest('.js-pick')) { S.ration = +t.dataset.ration; S.sku = SKUS[RATIONS[S.ration]][0]; orderTexts(); return; }
-    if (t.dataset.plan != null) { S.plan = +t.dataset.plan; orderTexts(); return; }
     if (t.classList.contains('js-order')) { openOrder('test_drive', t.dataset.trial ? { trial: true, ration: t.dataset.ration != null ? +t.dataset.ration : null } : {}); return; }
     if (t.classList.contains('js-mgr')) { openOrder('manager'); return; }
   });
@@ -250,24 +203,22 @@
 
   function renderAll() {
     renderHero(); renderRations(); renderMenu(); renderReviews();
-    if ($('.js-order-modal').classList.contains('open')) orderTexts(); else renderPick();
+    if ($('.js-order-modal').classList.contains('open')) orderTexts();
   }
   K.onLang(renderAll);
   K.initLinks();
   K.applyLang();
   calcSync();
   // /?plan=sport&kcal=2500&slot=evening#narxlar (from the quiz result) preselects the ration, its calories,
-  // the 1-week plan and the delivery time, and opens the order form on that choice.
+  // and the 1-week plan, and opens the order form on that choice.
   var qs = new URLSearchParams(location.search), pi = RATIONS.indexOf(qs.get('plan'));
   var qm = +qs.get('meals');
   if (qm === 4 || qm === 3) S.meals = qm;
-  var slotIn = document.querySelector('.js-order-form input[name=deliverySlot][value="' + (qs.get('slot') === 'evening' ? 'evening' : 'morning') + '"]');
-  if (slotIn) slotIn.checked = true;
   if (pi >= 0) {
     var kc = +qs.get('kcal');
     S.ration = pi; S.sku = SKUS[RATIONS[pi]].indexOf(kc) >= 0 ? kc : SKUS[RATIONS[pi]][0]; S.tier = S.sku;
     S.plan = PLANS.indexOf('w1'); renderMenu();
-    openOrder('subscription', { openPick: true });
+    openOrder('subscription');
   } else {
     S.sku = SKUS[RATIONS[S.ration]][0];
     goHash();

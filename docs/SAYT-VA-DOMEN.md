@@ -25,6 +25,7 @@ Sayt alohida server talab qilmaydi: mavjud API server (`Dockerfile`) `/` manzild
 |---|---|---|
 | `PUBLIC_BASE_URL` | `https://kaloria.uz` | Domen ulangandan keyin |
 | `SITE_PRICES` | `{"ozish":159000,"balans":179000,"sport":209000}` | **Majburiy** — o'rnatilmaguncha saytda "Namuna narxlar" yozuvi chiqadi |
+| `SITE_TRIAL_PRICE` | `120000` | 1 kunlik sinov narxi, hamma rasion uchun bir xil. Bo'sh bo'lsa 120 000 so'm |
 | `SITE_DISCOUNTS` | `{"d3":0,"w1":0,"w2":3,"w3":5,"w4":7,"m1":10}` | Foizda |
 | `MANAGER_TELEGRAM_URL` | `https://t.me/kaloria_uz` | Saytdagi barcha Telegram tugmalari |
 | `MANAGER_PHONE` | `+998901234567` | Footer'da chiqadi |
@@ -34,6 +35,7 @@ Sayt alohida server talab qilmaydi: mavjud API server (`Dockerfile`) `/` manzild
 | `SITE_DELIVERY_UZ` / `_RU` | `Toshkent shahri bo‘ylab bepul` | Yetkazish hududi va narxi (bo'sh bo'lsa blok ko'rinmaydi) |
 | `SITE_KITCHEN_UZ` / `_RU`, `SITE_DIETITIAN_UZ` / `_RU` | | Ishonch bloki: oshxona va dietolog haqida (bo'sh bo'lsa ko'rinmaydi) |
 | `SITE_INSTAGRAM_URL` | `https://instagram.com/...` | Real qutilar / sharhlar uchun havola |
+| `SITE_REVIEWS` | `[{"name":"Dilnoza","text":"...","textRu":"...","result":"-6 kg","photo":"https://..."}]` | Faqat haqiqiy mijoz sharhlari (roziligi bilan). Bo'sh bo'lsa «Mijozlarimiz fikri» bloki ko'rinmaydi |
 
 Telegram tugmalari `MANAGER_TELEGRAM_URL` (yoki `MERCHANT_TELEGRAM`) o'rnatilmaguncha saytda ko'rinmaydi.
 SEO: `/robots.txt`, `/sitemap.xml`, canonical va absolyut `og:image` `PUBLIC_BASE_URL` (sukut bo'yicha `https://kaloria.uz`) asosida.
