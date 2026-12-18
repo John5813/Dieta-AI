@@ -53,7 +53,8 @@ export function quote(ration: RationKey, plan: PlanKey, pricePerDay?: number, da
   const cfg = getSiteConfig();
   const days = daysOverride ?? PLAN_DAYS[plan];
   // No manual price → the standard 5-meal price, minus the 3/4-meal discount.
-  const price = pricePerDay ?? mealPrice(cfg.prices[ration], meals);
+  // The 1-day trial has one fixed price (SITE_TRIAL_PRICE) unless the manager set a price or days.
+  const price = pricePerDay ?? (plan === "d1" && daysOverride == null ? cfg.trialPrice : mealPrice(cfg.prices[ration], meals));
   const discountPct = cfg.discounts[plan] ?? 0;
   const amount = Math.round((days * (price + extrasPerDay) * (1 - discountPct / 100)) / 1000) * 1000;
   return { days, pricePerDay: price, discountPct, amount };

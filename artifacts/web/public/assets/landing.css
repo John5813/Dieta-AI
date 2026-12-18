@@ -278,3 +278,5 @@
 /* one button when Telegram is not configured: it takes the full row */
 .hero-cta2{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 @media (max-width:370px){.hero-cta2{grid-template-columns:1fr}}
+/* order form: name + phone only */
+.of-hint{margin:0;font-size:13px;line-height:1.45;color:var(--muted);background:var(--green-soft);border-radius:12px;padding:10px 12px}

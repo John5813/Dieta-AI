@@ -533,3 +533,4 @@ textarea.inp{height:auto;min-height:72px;padding:12px 16px;resize:vertical;font-
 .icon-btn[hidden]{display:none}
 @media (max-width:640px){.numv{font-size:24px}}
 .fld[hidden]{display:none}
+.of-hint{margin:0;font-size:13px;line-height:1.45;color:var(--muted);background:var(--green-soft);border-radius:12px;padding:10px 12px}

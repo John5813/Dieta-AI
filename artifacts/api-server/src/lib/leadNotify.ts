@@ -65,7 +65,8 @@ export function buildLeadMessage(l: Lead, kind: "new" | "intent"): string {
     if (ration && RATION_LABEL[ration]) {
       const cfg = getSiteConfig();
       const days = PLAN_DAYS[plan];
-      const total = Math.round((days * mealPrice(cfg.prices[ration], l.meals ?? 5) * (1 - (cfg.discounts[plan] ?? 0) / 100)) / 1000) * 1000;
+      const dayPrice = plan === "d1" ? cfg.trialPrice : mealPrice(cfg.prices[ration], l.meals ?? 5);
+      const total = Math.round((days * dayPrice * (1 - (cfg.discounts[plan] ?? 0) / 100)) / 1000) * 1000;
       const meals = l.meals === 4 || l.meals === 3 ? l.meals : 5;
       line += ` · ${RATION_LABEL[ration]}${l.planSku ? " " + l.planSku : ""} · ${mealsText(meals)} · ${days} kun · ≈ ${total.toLocaleString("ru-RU")} so‘m`;
     }

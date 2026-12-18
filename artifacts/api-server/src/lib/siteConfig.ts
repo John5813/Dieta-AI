@@ -5,6 +5,7 @@ import { paymentsForSite } from "./checkout/providers";
  * so prices and contacts change without a code deploy.
  *
  *   SITE_PRICES='{"ozish":159000,"balans":179000,"sport":209000}'   so'm per delivery day
+ *   SITE_TRIAL_PRICE=120000                                          1-day trial (d1) price, any ration; default 120 000
  *   SITE_DISCOUNTS='{"d3":0,"w1":0,"w2":3,"w3":5,"w4":7,"m1":10}'    percent per plan
  *   MANAGER_TELEGRAM_URL=https://t.me/kaloria_uz
  *   MANAGER_PHONE=+998901234567
@@ -25,6 +26,14 @@ export type PlanKey = "d1" | "d3" | "w1" | "w2" | "w3" | "w4" | "m1";
 export const PLAN_DAYS: Record<PlanKey, number> = { d1: 1, d3: 3, w1: 6, w2: 12, w3: 18, w4: 24, m1: 26 };
 
 const DEFAULT_PRICES: Record<RationKey, number> = { ozish: 159_000, balans: 179_000, sport: 209_000 };
+const DEFAULT_TRIAL_PRICE = 120_000;
+
+/** Price of the 1-day trial (plan d1): one fixed price for any ration and meal count. */
+export function trialPrice(): number {
+  const v = Number(process.env["SITE_TRIAL_PRICE"]?.trim());
+  return Number.isFinite(v) && v >= 1_000 && v <= 10_000_000 ? Math.round(v) : DEFAULT_TRIAL_PRICE;
+}
+
 const DEFAULT_DISCOUNTS: Record<PlanKey, number> = { d1: 0, d3: 0, w1: 0, w2: 3, w3: 5, w4: 7, m1: 10 };
 
 function readJson<T extends Record<string, number>>(name: string, fallback: T, min: number, max: number): T {
@@ -81,6 +90,8 @@ export interface SiteConfig {
   mealDiscounts: MealPricing;
   payments: ReturnType<typeof paymentsForSite>;
   prices: Record<RationKey, number>;
+  /** 1-day trial price (plan d1), the same for every ration. */
+  trialPrice: number;
   discounts: Record<PlanKey, number>;
   planDays: Record<PlanKey, number>;
   telegram: string;
@@ -112,6 +123,7 @@ export function getSiteConfig(): SiteConfig {
   return {
     baseUrl: siteBaseUrl(),
     prices: readJson("SITE_PRICES", DEFAULT_PRICES, 1_000, 10_000_000),
+    trialPrice: trialPrice(),
     discounts: readJson("SITE_DISCOUNTS", DEFAULT_DISCOUNTS, 0, 90),
     planDays: { ...PLAN_DAYS },
     // Empty until a real channel is configured — the site then hides every Telegram button.

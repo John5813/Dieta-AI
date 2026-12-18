@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=13">
-<link rel="stylesheet" href="/assets/landing.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=14">
+<link rel="stylesheet" href="/assets/landing.css?v=2">
 <link rel="preload" as="image" href="/assets/img/m1-breakfast.webp">
 <!--KALORIA:HEAD-->
 </head>
@@ -77,7 +77,7 @@
     </div>
     <ul class="trust3">
       <li><span class="ti"><svg width="18" height="18"><use href="#i-bowl"/></svg></span><span data-i18n="t1">5 mahal taom</span></li>
-      <li><span class="ti"><svg width="18" height="18"><use href="#i-truck"/></svg></span><span data-i18n="t2">Ertalab yetkazamiz</span></li>
+      <li><span class="ti"><svg width="18" height="18"><use href="#i-truck"/></svg></span><span data-i18n="t2">Ertalab va kechqurun yetkazamiz</span></li>
       <li><span class="ti"><svg width="18" height="18"><use href="#i-scale"/></svg></span><span data-i18n="t3">Har idishda kkal / oqsil / yog‘ / uglevod</span></li>
     </ul>
   </div>
@@ -112,7 +112,7 @@
   <ol class="how">
     <li class="card"><span class="n">1</span><b data-i18n="h1t">Rasionni tanlang</b><span data-i18n="h1p">Kaloriyasiga qarab: yengil, o‘rta yoki to‘yimli. Bilmasangiz — 30 soniyada hisoblaymiz.</span></li>
     <li class="card"><span class="n">2</span><b data-i18n="h2t">Raqamingizni qoldiring — menejer qo‘ng‘iroq qiladi</b><span data-i18n="h2p">Manzil va boshlanish kunini tasdiqlaymiz. Ertangi kun uchun buyurtma 18:00 gacha.</span></li>
-    <li class="card"><span class="n">3</span><b data-i18n="h3t">Ertalab taomlar eshigingizda</b><span data-i18n="h3p">08:00–10:00 yoki 18:00–22:30 — termosumkada, har idishda yorliq bilan.</span></li>
+    <li class="card"><span class="n">3</span><b data-i18n="h3t">Ertalab yoki kechqurun taomlar eshigingizda</b><span data-i18n="h3p">08:00–10:00 yoki 18:00–22:30 — termosumkada, har idishda yorliq bilan.</span></li>
   </ol>
   <div class="facts2">
     <span><svg width="18" height="18"><use href="#i-clock"/></svg><span data-i18n="fact1">18:00 gacha ertangi kunni pauza qilish mumkin — kun obuna oxiriga qo‘shiladi</span></span>
@@ -161,7 +161,7 @@
   <form class="band js-band" novalidate>
     <div class="band-t">
       <h2 data-i18n="bandH">Ertaga ertalabdan boshlang</h2>
-      <p data-i18n="bandP">Raqamingizni qoldiring — buyurtmani bir daqiqada rasmiylashtiramiz.</p>
+      <p data-i18n="bandP">Raqamingizni qoldiring — administratorimiz o‘zi qo‘ng‘iroq qiladi.</p>
     </div>
     <div class="band-f">
       <label class="sr" for="bandPhone" data-i18n="phone">Telefon raqamingiz</label>
@@ -208,43 +208,14 @@
       </div>
       <div class="js-of-fields" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
         <div class="of-sum js-of-sum"></div>
-        <details class="pick js-pick">
-          <summary><span data-i18n="pickH">Rasion, kaloriya va muddatni o‘zgartirish</span><svg width="18" height="18"><use href="#i-plus"/></svg></summary>
-          <div class="pick-b">
-            <div class="pk"><span class="ctrl-l" data-i18n="rLabel">Rasion</span><div class="seg js-rseg" role="group" aria-label="Rasion"></div></div>
-            <div class="pk"><span class="ctrl-l" data-i18n="kLabel">Kaloriya</span><div class="seg js-kseg" role="group" aria-label="kkal"></div></div>
-            <div class="pk"><span class="ctrl-l" data-i18n="mLabel">Kunlik mahal soni</span><div class="seg mseg js-mseg" role="group" aria-label="Mahal soni"></div></div>
-            <div class="pk"><span class="ctrl-l" data-i18n="dLabel">Muddat</span><div class="tiles js-tiles" role="group" aria-label="Muddat"></div></div>
-            <span class="m-note js-m-note" hidden></span>
-            <p class="note"><svg width="18" height="18"><use href="#i-clock"/></svg><span data-i18n="sundayNote">Yakshanba yetkazilmaydi, shuning uchun 1 hafta = 6 ta yetkazish kuni. Pauza qilingan (o‘tkazib yuborilgan) kunlar obunangiz oxiriga qo‘shiladi.</span></p>
-          </div>
-        </details>
-        <span class="small-c js-test-note" data-i18n="testNote">1 kunlik sinov oldindan to‘lanadi. Ertasi kuni menejer qo‘ng‘iroq qilib, 1 hafta yoki 1 oyga rasmiylashtirishni taklif qiladi.</span>
         <div class="fld"><label for="ofName" data-i18n="name">Ismingiz</label><input id="ofName" class="inp" name="name" autocomplete="given-name" maxlength="60" required></div>
         <div class="fld"><label for="ofPhone" data-i18n="phone">Telefon raqamingiz</label><div class="pfx"><span>+998</span><input id="ofPhone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="90 123 45 67" required></div></div>
-        <div class="fld"><label for="ofDistrict"><span data-i18n="district">Tuman</span> <span class="js-dist-opt" style="font-weight:400;color:var(--muted2)" data-i18n="optional">(ixtiyoriy)</span></label>
-          <select id="ofDistrict" class="inp" name="district">
-            <option value="" data-i18n="districtPick">Tanlang</option>
-            <option value="bektemir">Bektemir</option><option value="chilonzor">Chilonzor</option><option value="mirobod">Mirobod</option>
-            <option value="mirzo_ulugbek">Mirzo Ulug‘bek</option><option value="olmazor">Olmazor</option><option value="sergeli">Sergeli</option>
-            <option value="shayxontohur">Shayxontohur</option><option value="uchtepa">Uchtepa</option><option value="yakkasaroy">Yakkasaroy</option>
-            <option value="yangihayot">Yangihayot</option><option value="yashnobod">Yashnobod</option><option value="yunusobod">Yunusobod</option>
-          </select>
-          <p class="fld-hint" data-i18n="onlyTashkent">Faqat Toshkent shahri ichida yetkazamiz.</p></div>
-        <div class="fld"><label for="ofAddress"><span data-i18n="address">Manzil</span> <span class="js-addr-opt" style="font-weight:400;color:var(--muted2)" data-i18n="optional">(ixtiyoriy)</span></label><input id="ofAddress" class="inp" name="address" autocomplete="street-address" maxlength="200" data-i18n-ph="addressPh" placeholder="Ko‘cha, uy, mo‘ljal"></div>
-        <div class="fld js-start-fld"><label for="ofStart" data-i18n="startL">Birinchi yetkazish kuni</label><select id="ofStart" class="inp" name="startDate"></select></div>
-        <fieldset class="slots"><legend data-i18n="slotLabel">Yetkazish vaqti</legend>
-          <label class="slot"><input type="radio" name="deliverySlot" value="morning" checked><span><b data-i18n="slotM">Ertalab</b><small>08:00–10:00</small></span></label>
-          <label class="slot"><input type="radio" name="deliverySlot" value="evening"><span><b data-i18n="slotE">Kechqurun</b><small>18:00–22:30</small></span></label>
-        </fieldset>
-        <div class="fld"><label for="ofNote"><span data-i18n="noteL">Allergiya yoki izoh</span> <span style="font-weight:400;color:var(--muted2)" data-i18n="optional">(ixtiyoriy)</span></label><textarea id="ofNote" class="inp" name="note" maxlength="500" rows="2" data-i18n-ph="notePh" placeholder="Masalan: yong‘oqqa allergiya, domofon 45"></textarea></div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <span class="consent"><span data-i18n="consent">Tugmani bosib, ma’lumotlarim qayta ishlanishiga rozilik beraman.</span> <a href="/privacy" data-i18n="privacy">Maxfiylik siyosati</a></span>
+        <p class="of-hint" data-i18n="ofHint">Administratorimiz qo‘ng‘iroq qilib, manzil va yetkazish vaqtini o‘zi aniqlaydi.</p>
         <span class="err js-of-err" role="alert"></span>
         <button type="submit" class="btn btn-hot btn-block js-of-submit">Buyurtma qoldirish</button>
       </div>
-      <!-- delivery point check + online payment (assets/checkout.js) -->
-      <div class="js-of-checkout" style="display:none;margin-top:16px"></div>
       <div class="ok-box js-of-ok" style="display:none">
         <span class="ok-ic"><svg width="24" height="24"><use href="#i-check"/></svg></span>
         <span class="d" style="font-size:20px;font-weight:700;color:var(--ink)" data-i18n="okH">So‘rovingiz qabul qilindi!</span>
@@ -260,8 +231,7 @@
   </div>
 </div>
 
-<script src="/assets/i18n.js?v=13"></script>
-<script src="/assets/checkout.js?v=3"></script>
-<script src="/assets/site.js?v=13"></script>
+<script src="/assets/i18n.js?v=14"></script>
+<script src="/assets/site.js?v=14"></script>
 </body>
 </html>
