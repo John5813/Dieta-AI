@@ -12,6 +12,9 @@ import { paymentsForSite } from "./checkout/providers";
  *   MERCHANT_LEGAL_NAME, MERCHANT_INN, MERCHANT_ADDRESS               seller details (footer, offer)
  *   SITE_DELIVERY_UZ / SITE_DELIVERY_RU                               delivery area and price text
  *   SITE_KITCHEN_UZ/RU, SITE_DIETITIAN_UZ/RU, SITE_INSTAGRAM_URL       trust block; hidden while empty
+ *   SITE_REVIEWS='[{"name":"Dilnoza","text":"...","textRu":"...","result":"-6 kg","photo":"https://..."}]'
+ *                                                                      real customer reviews (with their consent);
+ *                                                                      the "Mijozlarimiz fikri" block is hidden while empty
  */
 
 export type RationKey = "ozish" | "balans" | "sport";
@@ -53,6 +56,26 @@ function cleanUrl(v: string | undefined): string {
   return /^https:\/\/[^\s"'<>]+$/.test(s) ? s : "";
 }
 
+export interface SiteReview { name: string; text: string; textRu: string; result: string; photo: string }
+
+/** Real customer reviews from SITE_REVIEWS (JSON array). Anything malformed is dropped; at most 6. */
+export function readReviews(raw = process.env["SITE_REVIEWS"]): SiteReview[] {
+  if (!raw?.trim()) return [];
+  let list: unknown;
+  try { list = JSON.parse(raw); } catch { return []; }
+  if (!Array.isArray(list)) return [];
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[<>]/g, "").trim().slice(0, max) : "");
+  const photo = (v: unknown) => {
+    const s = str(v, 400);
+    return /^\/assets\/[\w./-]+$/.test(s) && !s.includes("..") ? s : cleanUrl(s);
+  };
+  return list
+    .map((r) => (r && typeof r === "object" ? (r as Record<string, unknown>) : {}))
+    .map((r) => ({ name: str(r["name"], 40), text: str(r["text"], 300), textRu: str(r["textRu"], 300), result: str(r["result"], 20), photo: photo(r["photo"]) }))
+    .filter((r) => r.name && (r.text || r.textRu))
+    .slice(0, 6);
+}
+
 export interface SiteConfig {
   baseUrl: string;
   mealDiscounts: MealPricing;
@@ -72,6 +95,7 @@ export interface SiteConfig {
     dietitian: { uz: string; ru: string };
   };
   instagram: string;
+  reviews: SiteReview[];
 }
 
 const envText = (k: string, max = 300) => (process.env[k] ?? "").replace(/[<>]/g, "").trim().slice(0, max);
@@ -97,6 +121,7 @@ export function getSiteConfig(): SiteConfig {
     company: { name: envText("MERCHANT_LEGAL_NAME", 120), inn: envText("MERCHANT_INN", 20), address: envText("MERCHANT_ADDRESS", 200) },
     text: { delivery: pair("SITE_DELIVERY"), kitchen: pair("SITE_KITCHEN"), dietitian: pair("SITE_DIETITIAN") },
     instagram: cleanUrl(process.env["SITE_INSTAGRAM_URL"]),
+    reviews: readReviews(),
     /** Percent off the day price for 4 and 3 meals (−10% / −20% by default; edited in the CRM). */
     mealDiscounts: mealPricing(),
     /** Online checkout: demo (default) or live, and the providers that can take a payment. */
