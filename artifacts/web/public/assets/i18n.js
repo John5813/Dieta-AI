@@ -21,7 +21,7 @@
     cAge: 'Возраст', cW: 'Вес', calcBtn: 'Рассчитать',
     fq1: 'Доставляете в воскресенье?', fa1: 'Нет, воскресенье — выходной. С понедельника по субботу доставляем утром 08:00–10:00 или вечером 18:00–22:30. Поэтому 1 неделя = 6 дней доставки.',
     fq2: 'Можно поставить день на паузу?', fq3: 'Как оплатить?',
-    bandH: 'Начните завтра с утра', bandP: 'Оставьте номер — наш администратор сам вам позвонит.', bandBtn: 'Оставить заявку', ofHint: 'Наш администратор позвонит и сам уточнит адрес и время доставки.',
+    bandH: 'Начните завтра с утра', bandP: 'Оставьте номер — наш администратор сам вам позвонит.', bandBtn: 'Оставить заявку', anyRation: 'Любой рацион', firstDay: 'Первый день', ofHint: 'Наш администратор позвонит и сам уточнит адрес и время доставки.',
     fromW: '', perDayL: 'пробный день', pickH: 'Изменить рацион, калории и срок',
     nav0: 'Рационы', nav1: 'Меню', nav2: 'Цены', nav3: 'Пауза', nav4: 'Вопросы',
     tab0: 'Рационы', tab1: 'Меню', tab2: 'Цены', tab3: 'Доставка', tab4: 'Вопросы',
@@ -96,7 +96,7 @@
       dish: { A: 'Avokado-tost va tuxum', Y: 'Yunon yogurti, qulupnay', C: 'Grilda tovuq, sabzavotlar', W: 'Tofu va guruch bouli', S: 'Losos, kinoa, yashil loviya', L: 'Mol go‘shtli iliq salat', V: 'No‘xat va avokado bouli' },
       tick: 'ERTANGI MENYU', meals5: '5 MAHAL',
       rations: { ozish: ['Yengil', '1200–1400', 'Kunlik me’yori 1500 kkal gacha bo‘lganlar uchun — ko‘pincha ozayotgan ayollar'], balans: ['O‘rta', '1600–1900', 'Me’yori 1500–2000 kkal: vaznini saqlayotgan ayollar, ozayotgan erkaklar'], sport: ['To‘yimli', '2200–2800', 'Me’yori 2000 kkal dan yuqori: erkaklar, faol va sport bilan shug‘ullanuvchilar'] },
-      dayTot: 'Jami bir kunda', rationMeta: '5 mahal · 1 kunlik qiymat', kcalWord: 'Kaloriya', choose: 'Menga mosini hisoblash', popular: 'Eng ko‘p tanlanadi', pick: 'Tanlash', perDayS: ' / kun',
+      dayTot: 'Jami bir kunda', rationMeta: '5 mahal · 1 kunlik qiymat', kcalWord: 'Kaloriya', choose: 'Menga mosini hisoblash', firstDay: 'Birinchi kun', afterL: 'keyin {p} so‘mdan / kun', afterS: 'birinchi kun · keyin {p} so‘mdan', popular: 'Eng ko‘p tanlanadi', pick: 'Tanlash', perDayS: ' / kun',
       dows: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], off: 'dam',
       plans: { d1: '1 kun', d3: '3 kun', w1: '1 hafta', w2: '2 hafta', w3: '3 hafta', w4: '4 hafta', m1: '1 oy' }, testTag: 'Sinov', daysW: 'kun', perDay: 'kun',
       months: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'],
@@ -127,7 +127,7 @@
       dish: { A: 'Тост с авокадо и яйцом', Y: 'Греческий йогурт с клубникой', C: 'Курица гриль с овощами', W: 'Боул с тофу и рисом', S: 'Лосось, киноа, стручковая фасоль', L: 'Тёплый салат с говядиной', V: 'Боул с нутом и авокадо' },
       tick: 'МЕНЮ НА ЗАВТРА', meals5: '5 ПРИЁМОВ',
       rations: { ozish: ['Лёгкий', '1200–1400', 'Для нормы до 1500 ккал в день — чаще всего женщины, которые худеют'], balans: ['Средний', '1600–1900', 'Норма 1500–2000 ккал: женщины, держащие вес, и мужчины, которые худеют'], sport: ['Сытный', '2200–2800', 'Норма выше 2000 ккал: мужчины, активные и занимающиеся спортом'] },
-      dayTot: 'Итого за день', rationMeta: '5 приёмов · значения за день', kcalWord: 'Калории', choose: 'Рассчитать подходящий', popular: 'Чаще всего выбирают', pick: 'Выбрать', perDayS: ' / день',
+      dayTot: 'Итого за день', rationMeta: '5 приёмов · значения за день', kcalWord: 'Калории', choose: 'Рассчитать подходящий', firstDay: 'Первый день', afterL: 'далее от {p} сум / день', afterS: 'первый день · далее от {p} сум', popular: 'Чаще всего выбирают', pick: 'Выбрать', perDayS: ' / день',
       dows: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], off: 'вых',
       plans: { d1: '1 день', d3: '3 дня', w1: '1 неделя', w2: '2 недели', w3: '3 недели', w4: '4 недели', m1: '1 месяц' }, testTag: 'Тест', daysW: 'дн.', perDay: 'день',
       months: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
@@ -335,7 +335,8 @@
     });
     if (CFG.phone) document.querySelectorAll('.js-phone').forEach(function (a) { a.href = 'tel:' + CFG.phone; a.textContent = CFG.phone; a.style.display = ''; });
     var co = CFG.company || {};
-    var coText = [co.name, co.inn ? (lang === 'ru' ? 'ИНН ' : 'STIR ') + co.inn : '', co.address].filter(Boolean).join(' · ');
+    // The footer shows the city we serve; the full legal address stays in the offer (oferta).
+    var coText = [co.name, co.inn ? (lang === 'ru' ? 'ИНН ' : 'STIR ') + co.inn : '', co.name || co.inn ? (lang === 'ru' ? 'г. Ташкент' : 'Toshkent sh.') : ''].filter(Boolean).join(' · ');
     document.querySelectorAll('.js-company').forEach(function (e) { e.textContent = coText; e.style.display = coText ? '' : 'none'; });
     var T = CFG.text || {};
     var pick = function (o) { return o ? (lang === 'ru' ? o.ru || o.uz : o.uz) || '' : ''; };

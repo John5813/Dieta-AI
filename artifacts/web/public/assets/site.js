@@ -23,7 +23,7 @@
   // tier = kcal shown in the menu; ration + sku + plan + meals = what the order form sends.
   var S = { tier: 1600, ration: 0, sku: 1200, plan: 0, meals: 5 };
 
-  function cheapest() { return RATIONS.reduce(function (a, r) { return Math.min(a, K.planTotal(r, 'd1', 5).total); }, Infinity); }
+  function minDay() { return RATIONS.reduce(function (a, r) { return Math.min(a, K.CFG.prices[r]); }, Infinity); }
 
   function renderHero() {
     var D = K.d();
@@ -31,8 +31,11 @@
       return '<figure class="hpic"><img src="/assets/img/' + IMG[c] + '.webp" alt="' + K.esc(D.dish[c]) + '" width="360" height="360"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
         '<figcaption><b>' + KC[1600][i] + '</b> ' + D.kcal + '</figcaption></figure>';
     }).join('');
-    var from = K.fmt(cheapest());
-    $$('.js-trial-price, .js-dock-from').forEach(function (e) { e.textContent = from; });
+    // First day = fixed trial price for any ration; after it the ration's own day price applies.
+    var trial = K.fmt(K.CFG.trialPrice), after = K.fmt(minDay());
+    $$('.js-trial-price, .js-dock-from').forEach(function (e) { e.textContent = trial; });
+    $$('.js-after').forEach(function (e) { e.textContent = D.afterL.replace('{p}', after); });
+    $$('.js-after-s').forEach(function (e) { e.textContent = D.afterS.replace('{p}', after); });
     $$('.js-sumw').forEach(function (e) { e.textContent = D.sum; });
   }
 
@@ -44,6 +47,7 @@
         '<div class="rpic"><img src="/assets/img/' + R_IMG[i] + '.webp" alt="" width="360" height="270" loading="lazy"></div>' +
         '<div class="rbd"><span class="rnm">' + K.esc(r[0]) + '</span><span class="rkc">' + r[1] + ' ' + D.kcal + '</span>' +
         '<span class="rpr"><b>' + K.fmt(price) + '</b> ' + D.sum + D.perDayS + '</span>' +
+        '<span class="rtr">' + D.firstDay + ': <b>' + K.fmt(K.CFG.trialPrice) + '</b></span>' +
         '<button type="button" class="btn btn-sm ' + (pop ? 'btn-hot' : 'btn-hot2') + ' btn-block js-pick-r" data-pr="' + i + '">' + D.pick + '</button></div></article>';
     }).join('');
   }
@@ -63,11 +67,13 @@
 
   // Real reviews only: SITE_REVIEWS in the server config. Without them the block stays hidden.
   function renderReviews() {
-    var list = (K.CFG.reviews || []).filter(function (r) { return r && r.name && (r.text || r.textRu); });
+    var list = (K.CFG.reviews || []).filter(function (r) { return r && r.name && (r.text || r.textRu || r.shot); });
     var sec = $('.js-reviews'); if (!sec) return;
     sec.hidden = !list.length; if (!list.length) return;
     var ru = K.lang === 'ru', star = '<svg width="16" height="16"><use href="#i-star"/></svg>';
     $('.js-revs').innerHTML = list.map(function (r) {
+      // A screenshot of the real chat with the customer, shown as it is.
+      if (r.shot && !(r.text || r.textRu)) return '<figure class="card rev shot"><img src="' + K.esc(r.shot) + '" alt="" loading="lazy"><figcaption>— ' + K.esc(r.name) + (r.result ? ' <span class="res">' + K.esc(r.result) + '</span>' : '') + '</figcaption></figure>';
       return '<figure class="card rev">' + (r.photo ? '<img src="' + K.esc(r.photo) + '" alt="" width="72" height="72" loading="lazy">' : '') +
         '<div><div class="stars">' + star + star + star + star + star + '</div><blockquote>' + K.esc(ru ? r.textRu || r.text : r.text || r.textRu) + '</blockquote>' +
         '<figcaption>— ' + K.esc(r.name) + (r.result ? ' <span class="res">' + K.esc(r.result) + '</span>' : '') + '</figcaption></div></figure>';
