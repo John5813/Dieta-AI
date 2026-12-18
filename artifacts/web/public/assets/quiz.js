@@ -530,6 +530,15 @@
     if (k === 'target') { var td = $('.js-tgt-d'); if (td) td.textContent = tr(S.goal === 0 ? 'tgtLose' : 'tgtGain').replace('{d}', Math.abs(S.target - S.weight)); }
   }
 
+  // /hisoblash?g=0&goal=0&age=28&w=70 — answers from the home page mini calculator: continue from height.
+  (function () {
+    var q = new URLSearchParams(location.search), g = q.get('g'), gl = q.get('goal');
+    if ((g !== '0' && g !== '1') || ['0', '1', '2'].indexOf(gl) < 0) return;
+    var num = function (k, v) { v = parseInt(v, 10); return isNaN(v) ? null : Math.max(LIM[k][0], Math.min(LIM[k][1], v)); };
+    S.gender = +g; S.goal = +gl; S.age = num('age', q.get('age')); S.weight = num('weight', q.get('w'));
+    S.step = 2; seen[0] = seen[1] = 1;
+    K.goal('quiz_from_home');
+  })();
   K.onLang(function () { render(false); });
   K.applyLang();
 })();
